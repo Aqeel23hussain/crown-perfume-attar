@@ -221,3 +221,4 @@ sequenceDiagram
 - **Input Sanitization:** All user inputs (chat concierge, checkout address fields) sanitized against XSS and SQL injection via Zod schemas.
 - **Constant-Time Verification:** All signature verifications employ `crypto.timingSafeEqual` to eliminate timing attack vectors.
 - **Audit Logging:** Every administrative action, agent tool invocation, and approval decision is immutably logged with timestamp, actor ID, and IP address hash.
+

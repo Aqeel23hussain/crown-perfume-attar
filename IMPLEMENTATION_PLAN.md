@@ -205,3 +205,4 @@ To prevent parallel agents from creating merge conflicts, each role operates wit
 | **Backend & Commerce Agent** | Integer paise math, checkout, database, payment webhooks | `packages/commerce-domain/`, `apps/api/`, `database/` |
 | **Agent Engineer** | Crown Agent v1, policies, task queue, HITL approvals | `packages/agent-core/`, `packages/agent-tools/`, `apps/admin/` |
 | **QA & Security Agent** | Independent testing, vulnerability challenges, browser inspection | `tests/`, `docs/ACCEPTANCE_TESTS.md`, `SECURITY.md` |
+

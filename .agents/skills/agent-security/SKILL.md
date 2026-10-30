@@ -25,3 +25,4 @@ This skill enforces security boundaries, execution isolation, and operational sa
    Any such proposed action must be staged in `agent_pending_approvals` with an expiry timestamp and require cryptographic admin approval.
 4. **Untrusted Model Invariance:**
    - Treat all model completions as untrusted input. Validate through deterministic policy rules before touching external systems.
+

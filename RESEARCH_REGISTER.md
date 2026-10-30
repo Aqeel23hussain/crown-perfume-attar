@@ -98,3 +98,4 @@ The virtual boutique models the authentic ambience of traditional Madina Sharif 
 1. All external UI patterns will be vendor-copied into `packages/design-system/` and `packages/motion-system/` following the shadcn component-ownership pattern, rather than importing bloated monolithic npm packages.
 2. Every component copied into the repository retains its original MIT/Apache-2.0 author attribution header in accordance with legal requirements.
 3. `THIRD_PARTY_NOTICES.md` will catalog all upstream copyrights prior to production release.
+

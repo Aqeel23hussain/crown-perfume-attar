@@ -23,3 +23,4 @@ This skill governs the implementation of product catalog, inventory management, 
    - Payment status may only transition from `PENDING` to `PAID` after verifying gateway webhook cryptographic signatures using `crypto.timingSafeEqual` with HMAC-SHA256.
 6. **WhatsApp Assisted Order Integrity:**
    - WhatsApp order links must contain an HMAC signature of the cart payload to detect URL tampering.
+

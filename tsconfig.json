@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/design-system" },
+    { "path": "./packages/motion-system" },
+    { "path": "./packages/commerce-domain" },
+    { "path": "./apps/storefront" }
+  ]
+}

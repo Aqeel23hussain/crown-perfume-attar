@@ -20,3 +20,4 @@ This skill governs the investigation, licensing validation, and commercial clear
 3. **Check for Commons Clause:** Inspect for riders, restrictions on commercial redistribution, or dual licensing.
 4. **Evaluate Dependencies:** Ensure the library does not pull in unvetted nested dependencies or heavy runtimes.
 5. **Record in `RESEARCH_REGISTER.md`:** Document official source, version, license, commercial clearance, bundle impact, accessibility support, and intended placement in Crown.
+

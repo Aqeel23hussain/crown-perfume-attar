@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Montserrat", -apple-system, sans-serif;
+
+    /* Theme Tokens */
+    --color-emerald-50: #F0F7F4;
+    --color-emerald-100: #DCEFE8;
+    --color-emerald-500: #3A8C76;
+    --color-emerald-700: #205548;
+    --color-emerald-800: #144234;
+    --color-emerald-900: #0B3026;
+    --color-emerald-950: #06231A;
+
+    --color-gold-50: #FAF7EE;
+    --color-gold-100: #F4ECD4;
+    --color-gold-400: #D4AF37;
+    --color-gold-500: #C5A059;
+    --color-gold-600: #A9833D;
+    --color-gold-700: #87652D;
+
+    --color-ivory-50: #FDFBF7;
+    --color-ivory-100: #FBF9F4;
+    --color-ivory-200: #F5F0E6;
+    --color-ivory-300: #EDE4D3;
+    --color-ivory-900: #44382D;
+
+    --color-walnut-800: #31241B;
+    --color-walnut-900: #1F1610;
+    --color-walnut-950: #1A120B;
+
+    --bg-primary: #FBF9F4;
+    --text-primary: #1A120B;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Luxury Arabian Glass Panel */
+.glass-panel {
+  background: rgba(251, 249, 244, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(6, 35, 26, 0.08);
+}
+
+.dark .glass-panel {
+  background: rgba(6, 35, 26, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Gold Shimmer Animation */
+@keyframes goldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(197, 160, 89, 0.2) 0%,
+    rgba(212, 175, 55, 0.8) 50%,
+    rgba(197, 160, 89, 0.2) 100%
+  );
+  background-size: 200% 100%;
+  animation: goldShimmer 4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer {
+    animation: none;
+    background: #C5A059;
+  }
+}
+
+/* Subtle Mashrabiya Lattice Background Pattern */
+.mashrabiya-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(197, 160, 89, 0.18) 1px, transparent 0);
+  background-size: 24px 24px;
+}

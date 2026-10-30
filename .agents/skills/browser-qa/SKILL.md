@@ -23,3 +23,4 @@ This skill defines the multi-viewport browser testing, visual inspection, and ac
    - Verify `prefers-reduced-motion` compliance.
 4. **Evidence Capture:**
    - Document actual test execution output, browser screenshots, and console logs. A feature is not done until visual evidence is recorded.
+

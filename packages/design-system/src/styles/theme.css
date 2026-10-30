@@ -1,0 +1,106 @@
+@layer base {
+  :root {
+    /* Emerald Scale */
+    --color-emerald-50: #F0F7F4;
+    --color-emerald-100: #DCEFE8;
+    --color-emerald-500: #3A8C76;
+    --color-emerald-700: #205548;
+    --color-emerald-800: #144234;
+    --color-emerald-900: #0B3026;
+    --color-emerald-950: #06231A;
+
+    /* Antique Gold Scale */
+    --color-gold-50: #FAF7EE;
+    --color-gold-100: #F4ECD4;
+    --color-gold-400: #D4AF37;
+    --color-gold-500: #C5A059;
+    --color-gold-600: #A9833D;
+    --color-gold-700: #87652D;
+
+    /* Warm Ivory Scale */
+    --color-ivory-50: #FDFBF7;
+    --color-ivory-100: #FBF9F4;
+    --color-ivory-200: #F5F0E6;
+    --color-ivory-300: #EDE4D3;
+    --color-ivory-900: #44382D;
+
+    /* Dark Walnut Scale */
+    --color-walnut-800: #31241B;
+    --color-walnut-900: #1F1610;
+    --color-walnut-950: #1A120B;
+
+    /* Functional semantic mappings */
+    --bg-primary: var(--color-ivory-100);
+    --bg-surface: var(--color-ivory-50);
+    --bg-dark: var(--color-emerald-950);
+    --text-primary: var(--color-walnut-950);
+    --text-secondary: var(--color-walnut-800);
+    --text-light: var(--color-ivory-100);
+    --accent-gold: var(--color-gold-500);
+    --border-gold: rgba(197, 160, 89, 0.3);
+    --border-gold-strong: rgba(197, 160, 89, 0.7);
+
+    /* Fonts */
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Montserrat", -apple-system, sans-serif;
+  }
+
+  .dark {
+    --bg-primary: var(--color-emerald-950);
+    --bg-surface: var(--color-emerald-900);
+    --bg-dark: #03140F;
+    --text-primary: var(--color-ivory-100);
+    --text-secondary: var(--color-ivory-300);
+    --text-light: #FFFFFF;
+    --accent-gold: var(--color-gold-400);
+    --border-gold: rgba(212, 175, 55, 0.35);
+    --border-gold-strong: rgba(212, 175, 55, 0.85);
+  }
+}
+
+/* Luxury Arabian Glass Panel */
+.glass-panel {
+  background: rgba(251, 249, 244, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 8px 32px 0 rgba(6, 35, 26, 0.08);
+}
+
+.dark .glass-panel {
+  background: rgba(6, 35, 26, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle Shimmer Effect for Gold Borders */
+@keyframes goldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(197, 160, 89, 0.2) 0%,
+    rgba(212, 175, 55, 0.8) 50%,
+    rgba(197, 160, 89, 0.2) 100%
+  );
+  background-size: 200% 100%;
+  animation: goldShimmer 4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer {
+    animation: none;
+    background: var(--color-gold-500);
+  }
+}
+
+/* Subtle Mashrabiya Lattice Background Pattern */
+.mashrabiya-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(197, 160, 89, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+}

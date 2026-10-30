@@ -18,3 +18,4 @@ This skill defines the technical standards, choreography rules, and accessibilit
 - **Primary Engine:** `motion` (Framer Motion v12 / Motion for React) under MIT licence.
 - **CSS Transitions:** Standard hardware-accelerated CSS keyframes for ambient loops and pulse indicators.
 - **Prohibited:** Proprietary commercial GSAP Club plugins.
+
