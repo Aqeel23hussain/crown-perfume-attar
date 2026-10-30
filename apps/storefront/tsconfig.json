@@ -12,7 +12,9 @@
     "paths": {
       "@/*": ["./src/*"],
       "@crown/design-system": ["../../packages/design-system/src"],
-      "@crown/motion-system": ["../../packages/motion-system/src"]
+      "@crown/motion-system": ["../../packages/motion-system/src"],
+      "@crown/commerce-domain": ["../../packages/commerce-domain/src"],
+      "@crown/commerce-domain/server": ["../../packages/commerce-domain/src/server.ts"]
     }
   },
   "include": [

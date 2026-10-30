@@ -13,14 +13,17 @@ import {
   PAN_INDIA_FREE_SHIPPING_THRESHOLD_PAISE,
   PAN_INDIA_STANDARD_SHIPPING_PAISE,
   SIGNATURE_FRAGRANCES,
-  SQLiteCrownDatabase,
-  SQLiteProductRepository,
-  SQLiteOrderRepository,
-  SQLiteInventoryRepository,
   InMemoryProductRepository,
   InMemoryInventoryRepository,
   InMemoryOrderRepository,
 } from '../packages/commerce-domain/src/index.ts';
+
+import {
+  SQLiteCrownDatabase,
+  SQLiteProductRepository,
+  SQLiteOrderRepository,
+  SQLiteInventoryRepository,
+} from '../packages/commerce-domain/src/server.ts';
 
 test('Product & Variant Entities: Invariants and data models', () => {
   const prod = new Product({
@@ -146,7 +149,7 @@ test('Indian Address & Phone Validation: Pincode and 10-digit mobile', () => {
   assert.equal(validateIndianMobile('98765'), false); // Too short
 });
 
-test('WhatsApp Assisted Order: Cryptographic tamper-proofing with HMAC-SHA256', () => {
+test('WhatsApp Assisted Order: Cryptographic tamper-proofing with HMAC-SHA256', async () => {
   const secret = 'super-secret-crown-hmac-key';
   const order = new Order({
     id: 'ord_123',
@@ -182,11 +185,11 @@ test('WhatsApp Assisted Order: Cryptographic tamper-proofing with HMAC-SHA256', 
     paymentMethod: 'WHATSAPP_ASSISTED',
   });
 
-  const signature = order.generateWhatsAppSignature(secret);
+  const signature = await order.generateWhatsAppSignature(secret);
   assert.ok(signature.length === 64, 'HMAC-SHA256 signature must be 64 hex characters');
 
   // Verification succeeds with unaltered data
-  const isValid = Order.verifyWhatsAppSignature(
+  const isValid = await Order.verifyWhatsAppSignature(
     order.orderNumber,
     order.total.amount,
     order.customerPhone,
@@ -197,7 +200,7 @@ test('WhatsApp Assisted Order: Cryptographic tamper-proofing with HMAC-SHA256', 
   assert.equal(isValid, true, 'Original signature must be verified as valid');
 
   // Verification fails if customer maliciously alters price from ₹6,499 to ₹100
-  const isTamperedTotal = Order.verifyWhatsAppSignature(
+  const isTamperedTotal = await Order.verifyWhatsAppSignature(
     order.orderNumber,
     10000, // tampered total
     order.customerPhone,
@@ -208,7 +211,7 @@ test('WhatsApp Assisted Order: Cryptographic tamper-proofing with HMAC-SHA256', 
   assert.equal(isTamperedTotal, false, 'Tampered price must be rejected');
 
   // Verification fails if phone number is altered
-  const isTamperedPhone = Order.verifyWhatsAppSignature(
+  const isTamperedPhone = await Order.verifyWhatsAppSignature(
     order.orderNumber,
     order.total.amount,
     '9876543211', // tampered phone
@@ -259,9 +262,10 @@ test('SQLite Database & Repositories: Drizzle schema, seeding, and atomic transa
 
   // Test Batch Atomic Reservation (rolls back if one item fails)
   const otherVariant = variants.find(v => v.format === 'spray_flacon');
+  const otherVariantId = otherVariant?.id ?? '';
   const batchSuccess = await inventoryRepo.batchReserve([
     { variantId: tolaVariant.id, quantity: 2 },
-    { variantId: otherVariant.id, quantity: 9999 }, // impossible quantity
+    { variantId: otherVariantId, quantity: 9999 }, // impossible quantity
   ]);
   assert.equal(batchSuccess, false, 'Batch must fail atomically if any item cannot be fulfilled');
   assert.equal(await inventoryRepo.getStock(tolaVariant.id), 45, 'tolaVariant stock must roll back cleanly');
@@ -312,6 +316,7 @@ test('SQLite Database & Repositories: Drizzle schema, seeding, and atomic transa
   // Transition status to PAID
   await orderRepo.updateStatus(fetched.id, 'PAID', 'pay_rzp_test_12345');
   const paidOrder = await orderRepo.findById(fetched.id);
+  assert.ok(paidOrder !== null);
   assert.equal(paidOrder.status, 'PAID');
   assert.equal(paidOrder.paymentId, 'pay_rzp_test_12345');
 

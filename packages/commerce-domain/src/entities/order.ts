@@ -1,11 +1,14 @@
 /**
  * Crown Perfume & Attar — Order Entity & Cryptographic WhatsApp Tamper-Proofing
  * Enforces server-authoritative integrity and strict Indian shipping address validation.
+ * 100% Isomorphic: uses Web Crypto API (globalThis.crypto.subtle) without node:crypto.
  */
 
 import { Money, type Paise } from '../value-objects/money.ts';
 import { type CartItemProps } from './cart.ts';
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { validateIndianPincode, validateIndianMobile } from '../value-objects/validators.ts';
+
+export { validateIndianPincode, validateIndianMobile };
 
 export type OrderStatus =
   | 'PENDING'
@@ -29,20 +32,6 @@ export interface ShippingAddress {
   city: string;
   state: string;
   pincode: string;
-}
-
-export function validateIndianPincode(pincode: string): boolean {
-  // Indian PIN codes are strictly 6 digits, first digit 1-9
-  return /^[1-9][0-9]{5}$/.test(pincode.trim());
-}
-
-export function validateIndianMobile(phone: string): boolean {
-  // Standard Indian 10-digit mobile number, first digit 6-9
-  const cleaned = phone.replace(/[\s\-\+]/g, '');
-  const tenDigit = cleaned.length === 12 && cleaned.startsWith('91') 
-    ? cleaned.slice(2) 
-    : cleaned;
-  return /^[6-9]\d{9}$/.test(tenDigit);
 }
 
 export interface OrderProps {
@@ -165,33 +154,58 @@ export class Order {
 
   /**
    * Generates a tamper-proof HMAC-SHA256 signature for WhatsApp Assisted Checkout payloads.
+   * Uses Web Crypto API (globalThis.crypto.subtle).
    */
-  public generateWhatsAppSignature(secret: string): string {
+  public async generateWhatsAppSignature(secret: string): Promise<string> {
     const payload = `${this.orderNumber}:${this.total.amount}:${this.customerPhone}:${this.idempotencyKey}`;
-    return createHmac('sha256', secret).update(payload).digest('hex');
+    return Order.computeHmacSha256(payload, secret);
   }
 
   /**
    * Cryptographically verifies WhatsApp Assisted Checkout order payload with constant-time equality.
    */
-  public static verifyWhatsAppSignature(
+  public static async verifyWhatsAppSignature(
     orderNumber: string,
     totalPaise: number,
     customerPhone: string,
     idempotencyKey: string,
     providedSignature: string,
     secret: string
-  ): boolean {
+  ): Promise<boolean> {
     const payload = `${orderNumber}:${totalPaise}:${customerPhone}:${idempotencyKey}`;
-    const expectedSignature = createHmac('sha256', secret).update(payload).digest('hex');
+    const expectedSignature = await Order.computeHmacSha256(payload, secret);
 
-    const expectedBuffer = Buffer.from(expectedSignature, 'utf-8');
-    const providedBuffer = Buffer.from(providedSignature, 'utf-8');
-
-    if (expectedBuffer.length !== providedBuffer.length) {
+    if (expectedSignature.length !== providedSignature.length) {
       return false;
     }
-    return timingSafeEqual(expectedBuffer, providedBuffer);
+
+    // Constant-time comparison to prevent timing attacks
+    let mismatch = 0;
+    for (let i = 0; i < expectedSignature.length; i++) {
+      mismatch |= expectedSignature.charCodeAt(i) ^ providedSignature.charCodeAt(i);
+    }
+    return mismatch === 0;
+  }
+
+  private static async computeHmacSha256(data: string, secret: string): Promise<string> {
+    const enc = new TextEncoder();
+    const cryptoSubtle = globalThis.crypto?.subtle;
+    if (!cryptoSubtle) {
+      throw new Error('Web Crypto API is not available in the current environment');
+    }
+
+    const key = await cryptoSubtle.importKey(
+      'raw',
+      enc.encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    );
+
+    const sig = await cryptoSubtle.sign('HMAC', key, enc.encode(data));
+    return Array.from(new Uint8Array(sig))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
   }
 
   public toJSON(): OrderProps {

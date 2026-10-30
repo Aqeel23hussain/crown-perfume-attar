@@ -1,0 +1,28 @@
+name = "crown-perfume-storefront"
+main = "apps/storefront/.next"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[site]
+bucket = "apps/storefront/out"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crown-commerce-db"
+database_id = "local-d1-placeholder"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "crown-assets"
+
+[vars]
+CROWN_STORE_NAME = "Crown Perfume & Attar"
+CROWN_STORE_ORIGIN = "https://crownperfumes.pages.dev"
+CROWN_CURRENCY = "INR"
+CROWN_FREE_SHIPPING_THRESHOLD_PAISE = "199900"
+CROWN_STANDARD_SHIPPING_PAISE = "15000"
+CROWN_WHATSAPP_PHONE = "919876543210"
+
+# Daily 24/7 Operations Watcher Cron
+[triggers]
+crons = ["0 4 * * *"] # 04:00 UTC daily inventory health scan

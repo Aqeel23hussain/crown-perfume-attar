@@ -1,4 +1,5 @@
 export * from './value-objects/money.ts';
+export * from './value-objects/validators.ts';
 export * from './entities/product.ts';
 export * from './entities/variant.ts';
 export * from './entities/cart.ts';
@@ -11,4 +12,3 @@ export * from './repositories/in-memory-order-repository.ts';
 export * from './repositories/in-memory-inventory-repository.ts';
 export * from './database/schema.ts';
 export * from './database/seed.ts';
-export * from './database/sqlite-database.ts';

@@ -1,19 +1,23 @@
 {
   "name": "@crown/commerce-domain",
   "version": "1.0.0",
-  "type": "module",
   "private": true,
-  "description": "Pure Domain Entities, Integer Paise Value Objects, and Repository Contracts for Crown Perfume",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "type": "module",
+  "description": "Crown Perfume & Attar — Pure Commerce Domain Layer & Repository Contracts",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.39.3"
   },
   "devDependencies": {
     "typescript": "^5.7.3"
   },
-  "license": "MIT",
-  "dependencies": {
-    "drizzle-orm": "^0.45.4"
-  }
+  "license": "MIT"
 }
