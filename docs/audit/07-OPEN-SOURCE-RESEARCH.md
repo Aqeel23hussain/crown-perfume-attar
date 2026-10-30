@@ -134,3 +134,4 @@ In production commerce, 90% of business tasks (order lookup, stock alerts, pinco
 - **Rate Limits on Free Plan:** 15 Requests Per Minute (RPM), 1,000,000 Tokens Per Minute (TPM), 1,500 Requests Per Day (RPD).
 - **Suitability for Crown:** Perfectly suited for conversational fragrance recommendations (Customer Concierge) and qualitative growth analysis reports.
 - **Safety Protocol:** Strictly isolated behind Zod-validated tool contracts; zero direct access to database mutations or financial triggers.
+

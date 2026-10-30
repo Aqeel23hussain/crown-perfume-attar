@@ -103,3 +103,4 @@
 - **Consequences:**
   - *Positive:* Zero monthly cost; GDPR/DPDP Act compliant; 100% first-party data ownership.
   - *Negative:* Database writes must be batched to respect D1 free-tier write allowances.
+

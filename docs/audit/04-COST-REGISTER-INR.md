@@ -49,3 +49,4 @@ Crown Perfume & Attar achieves a **true 100% Zero-Fixed-Cost operating threshold
 - **Fixed Monthly Burn Rate:** **₹0.00 INR**
 - **Hosting & Infrastructure Risk:** **Zero**
 - **Autonomous Spend Vulnerability:** **Zero** (no recurring credits or unbounded cloud APIs connected).
+

@@ -56,3 +56,4 @@
 - Full keyboard focus navigation with high-visibility luxury gold focus rings (`focus-visible:ring-2 focus-visible:ring-gold-500`).
 - Screen reader ARIA roles (`role="dialog"`, `role="region"`, `aria-live="polite"`).
 - Universal support for `prefers-reduced-motion: reduce`.
+

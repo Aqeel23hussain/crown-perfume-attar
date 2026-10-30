@@ -70,3 +70,4 @@ No legacy catalogue or brand imagery was provided in the repository. In accordan
 6. **Bakhoor Al-Rawdah** (Hand-pressed incense chips infused with pure attar oils and natural resins).
 
 All product specifications, notes hierarchies (Top, Heart, Base), pricing in integer paise, and inventory levels will be modeled with high fidelity.
+
