@@ -48,3 +48,6 @@ coverage/
 *.sln
 *.sw?
 
+
+# TypeScript build cache
+*.tsbuildinfo

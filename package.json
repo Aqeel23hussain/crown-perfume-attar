@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "npm run dev --workspace=@crown/storefront",
     "build": "npm run build --workspaces --if-present",
-    "test": "node --experimental-strip-types tests/design-tokens.test.mjs && node --experimental-strip-types tests/money.test.mjs",
+    "test": "node --experimental-strip-types tests/design-tokens.test.mjs && node --experimental-strip-types tests/money.test.mjs && node --experimental-strip-types tests/commerce-domain.test.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
   },
