@@ -3,6 +3,9 @@
  */
 
 export type FragranceCategory = 
+  | 'perfume_50ml'
+  | 'attar_10ml'
+  | 'combo_offer'
   | 'pure_dehn_oud'
   | 'luxury_attar'
   | 'signature_blend'
@@ -14,7 +17,12 @@ export type OlfactoryFamily =
   | 'Spicy Oud'
   | 'Musk & Amber'
   | 'Floral Musk'
-  | 'Gourmand Leather';
+  | 'Gourmand Leather'
+  | 'Fresh Aquatic'
+  | 'Aromatic Fougere'
+  | 'Fruity Woody'
+  | 'Floral Citrus'
+  | 'Spicy Oriental';
 
 export type SillageProfile =
   | 'Intimate'

@@ -230,21 +230,21 @@ test('SQLite Database & Repositories: Drizzle schema, seeding, and atomic transa
   const inventoryRepo = new SQLiteInventoryRepository(dbWrapper.db);
   const orderRepo = new SQLiteOrderRepository(dbWrapper.db);
 
-  // 1. Verify 6 Signature Fragrances seeded
+  // 1. Verify 21 Products (11 perfumes, 9 attars, 1 combo) seeded
   const allProds = await productRepo.listAll();
-  assert.equal(allProds.length, 6, 'Exactly 6 signature fragrances must be present');
+  assert.equal(allProds.length, 21, 'Exactly 21 official products must be present');
 
-  const mukhallat = await productRepo.findBySlug('mukhallat-madina');
-  assert.ok(mukhallat !== null, 'Mukhallat Madina must be found by slug');
-  assert.equal(mukhallat.arabicName, 'مخلط المدينة');
-  assert.equal(mukhallat.notes.top.includes('Saffron Stigmas'), true);
+  const crownImperial = await productRepo.findBySlug('crown-imperial-786-perfume-50ml');
+  assert.ok(crownImperial !== null, 'Crown Imperial 786 must be found by slug');
+  assert.equal(crownImperial.arabicName, 'عطر كراون امبريال 786');
+  assert.equal(crownImperial.notes.top.includes('Kashmiri Saffron Threads'), true);
 
   // 2. Verify variants retrieval
-  const variants = await productRepo.getVariantsByProductId(mukhallat.id);
-  assert.equal(variants.length, 3, 'Mukhallat Madina must have 3 formats');
+  const variants = await productRepo.getVariantsByProductId(crownImperial.id);
+  assert.equal(variants.length, 1, 'Crown Imperial 786 has 1 flacon variant');
 
   // 3. Test Atomic Inventory Reservations
-  const tolaVariant = variants.find(v => v.sku === 'CROWN-MKH-12ML');
+  const tolaVariant = variants[0];
   assert.ok(tolaVariant !== undefined);
 
   const initialStock = await inventoryRepo.getStock(tolaVariant.id);
@@ -261,8 +261,8 @@ test('SQLite Database & Repositories: Drizzle schema, seeding, and atomic transa
   assert.equal(await inventoryRepo.getStock(tolaVariant.id), 45, 'Stock must not decrement on failed reservation');
 
   // Test Batch Atomic Reservation (rolls back if one item fails)
-  const otherVariant = variants.find(v => v.format === 'spray_flacon');
-  const otherVariantId = otherVariant?.id ?? '';
+  const cr7Variants = await productRepo.getVariantsByProductId('prod_cr7');
+  const otherVariantId = cr7Variants[0]?.id ?? '';
   const batchSuccess = await inventoryRepo.batchReserve([
     { variantId: tolaVariant.id, quantity: 2 },
     { variantId: otherVariantId, quantity: 9999 }, // impossible quantity
@@ -276,21 +276,21 @@ test('SQLite Database & Repositories: Drizzle schema, seeding, and atomic transa
     orderNumber: 'CRN-2026-SQL01',
     idempotencyKey: 'idemp_key_999',
     customerName: 'Fatima Al-Zahra',
-    customerPhone: '9876543210',
+    customerPhone: '9825140115',
     shippingAddress: {
       fullName: 'Fatima Al-Zahra',
-      phone: '9876543210',
+      phone: '9825140115',
       addressLine1: 'Villa 7, Green Glen',
-      city: 'Hyderabad',
-      state: 'Telangana',
-      pincode: '500001',
+      city: 'Ahmedabad',
+      state: 'Gujarat',
+      pincode: '380001',
     },
     items: [
       {
-        productId: mukhallat.id,
+        productId: crownImperial.id,
         variantId: tolaVariant.id,
-        productSlug: mukhallat.slug,
-        productName: mukhallat.name,
+        productSlug: crownImperial.slug,
+        productName: crownImperial.name,
         variantTitle: tolaVariant.title,
         format: tolaVariant.format,
         unitPriceInPaise: tolaVariant.priceInPaise,

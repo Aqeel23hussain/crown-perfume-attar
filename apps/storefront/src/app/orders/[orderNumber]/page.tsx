@@ -114,7 +114,7 @@ export default function OrderTrackingPage({ params }: OrderTrackingPageProps) {
             </div>
 
             <a
-              href={`https://wa.me/919876543210?text=Salam%2C%20inquiring%20about%20order%20status%20for%20${orderNumber}`}
+              href={`https://wa.me/919825140115?text=Hello%20Crown%20Perfume%20%26%20Attar%2C%20inquiring%20about%20order%20status%20for%20${orderNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-[#25D366] bg-[#25D366]/15 px-5 py-2.5 text-xs font-bold text-[#25D366] hover:bg-[#25D366] hover:text-white transition-colors"

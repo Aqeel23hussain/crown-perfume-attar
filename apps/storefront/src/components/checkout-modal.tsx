@@ -136,7 +136,7 @@ ${summary.discountInPaise > 0 ? `• Discount: -${formatINR(summary.discountInPa
 Salam! I would like to confirm and pay for this order via WhatsApp Concierge.`;
 
     const encoded = encodeURIComponent(message);
-    const waUrl = `https://wa.me/919876543210?text=${encoded}`;
+    const waUrl = `https://wa.me/919825140115?text=${encoded}`;
 
     // Open WhatsApp
     window.open(waUrl, '_blank');

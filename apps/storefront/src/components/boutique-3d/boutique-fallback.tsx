@@ -11,9 +11,9 @@ export function BoutiqueFallback() {
 
   const zoneProducts = SIGNATURE_FRAGRANCES.filter((item) => {
     if (activeZone === 'entrance') return true;
-    if (activeZone === 'perfume_gallery') return item.variants.some((v) => v.format === 'spray_flacon');
-    if (activeZone === 'attar_counter') return item.product.category === 'pure_dehn_oud' || item.product.category === 'luxury_attar';
-    if (activeZone === 'sanctuary_vault') return item.product.category === 'sanctuary_incense' || item.product.category === 'signature_blend';
+    if (activeZone === 'perfume_gallery') return item.product.category === 'perfume_50ml';
+    if (activeZone === 'attar_counter') return item.product.category === 'attar_10ml';
+    if (activeZone === 'sanctuary_vault') return item.product.category === 'combo_offer' || item.product.isSignature;
     return true;
   });
 
@@ -77,6 +77,16 @@ export function BoutiqueFallback() {
                 <span className="rounded border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--color-gold)]">
                   {product.olfactoryFamily}
                 </span>
+              </div>
+
+              {/* Product Visual */}
+              <div className="relative my-3 flex h-40 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--color-gold)]/20 bg-black/40 p-2">
+                <img
+                  src={product.imageUrl}
+                  alt={product.name}
+                  className="h-full w-full object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
               </div>
 
               <p className="mt-2 text-xs text-[var(--color-ivory)]/70 line-clamp-2">

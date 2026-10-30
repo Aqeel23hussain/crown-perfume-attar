@@ -23,10 +23,10 @@ export function ConciergeWidget() {
   ]);
 
   const quickPrompts = [
-    'Recommend a royal aged Cambodi oud',
-    'Find a pristine white silk musk for serenity',
-    'Which blend is best for Friday sanctuary prayer?',
-    'What is the longevity of Mukhallat Madina?',
+    'Recommend the Auspicious Combo Offer (₹786)',
+    'Best spiritual attar for prayers (Hajre Aswad / Keswa)',
+    'High projection summer perfume (Rasasi Hawas / CR 7)',
+    'Pure concentrated sweet oud attar (Ameer Al Oud)',
   ];
 
   const handleSend = (textToSend?: string) => {
@@ -42,50 +42,57 @@ export function ConciergeWidget() {
       const lower = text.toLowerCase();
       let reply: Message;
 
-      if (lower.includes('oud') || lower.includes('cambodi') || lower.includes('maliki')) {
+      if (lower.includes('combo') || lower.includes('786') || lower.includes('offer')) {
         reply = {
           sender: 'agent',
           specialist: 'Concierge Specialist',
-          text: 'For the ultimate royal oud experience, I recommend *Dehn Al Oudh Al-Maliki* (دهن العود الملكي). Distilled from ancient 25-year aged Cambodi agarwood, it delivers 24-hour balsamic warmth with wild honey and smokey oak notes.',
-          recommendationSlug: 'dehn-al-oudh-al-maliki',
+          text: 'Our signature special is the *Premium Attar Combo: 3 Attar 10ml for just ₹786* (featuring Zohrana, Hajre Aswad, Ameer Al Oud, and more). Same Fragrance • More Happiness!',
+          recommendationSlug: 'premium-attar-combo-3-attar-10ml',
         };
-      } else if (lower.includes('musk') || lower.includes('tahara') || lower.includes('serenity')) {
+      } else if (lower.includes('spiritual') || lower.includes('kaaba') || lower.includes('prayer') || lower.includes('keswa') || lower.includes('aswad')) {
         reply = {
           sender: 'agent',
-          specialist: 'Concierge Specialist',
-          text: '*Musk Tahara Al-Safwa* (مسك الطهارة الصفوة) is our signature celestial white silk musk. Formulated with white lotus bloom and Florentine orris, it is loved for post-ablution rituals and tranquil 18-hour longevity.',
-          recommendationSlug: 'musk-tahara-al-safwa',
+          specialist: 'Spiritual Fragrance Specialist',
+          text: 'For sacred ceremonies and prayers, we recommend *Hajre Aswad* (₹300 - sacred Kaaba black stone musk) and *Keswa* (₹800 - holy Kaaba Kiswah cloth blend of Taif rose, aged Dehn Al Oud & black musk).',
+          recommendationSlug: 'hajre-aswad-attar-10ml',
         };
-      } else if (lower.includes('rose') || lower.includes('taif') || lower.includes('ward')) {
+      } else if (lower.includes('hawas') || lower.includes('summer') || lower.includes('fresh') || lower.includes('ultra male') || lower.includes('cr 7')) {
         reply = {
           sender: 'agent',
-          specialist: 'Concierge Specialist',
-          text: '*Ward Taifi Royal* (ورد طائفي ملكي) is distilled from pre-dawn mountain rose petals in Taif. Over 40,000 hand-picked petals produce a single tola of this rare, tea-infused golden nectar.',
-          recommendationSlug: 'ward-taifi-royal',
+          specialist: 'Designer Impression Specialist',
+          text: 'For fresh projection and all-day compliments: *Rasasi Hawas* (₹700 - aquatic plum & cinnamon), *Ultra Male* (₹650 - seductive black vanilla & pear), and *CR 7* (₹500 - sporty fresh woods).',
+          recommendationSlug: 'rasasi-hawas-perfume-50ml',
         };
-      } else if (lower.includes('friday') || lower.includes('prayer') || lower.includes('bakhoor') || lower.includes('incense')) {
+      } else if (lower.includes('oud') || lower.includes('ameer') || lower.includes('white oud') || lower.includes('purple')) {
         reply = {
           sender: 'agent',
-          specialist: 'Concierge Specialist',
-          text: 'For Friday prayers and sanctuary elevation, *Bakhoor Al-Rawdah* (بخور الروضة) and *Mukhallat Madina* (مخلط المدينة) are our revered choices. Their incense smoke envelopes spaces with profound spiritual calm.',
-          recommendationSlug: 'bakhoor-al-rawdah',
+          specialist: 'Arabian Attar Specialist',
+          text: '*Ameer Al Oud* (₹300) is our most beloved caramel wood & amber attar. If you prefer a creamy clean scent, try *White Oud* (₹350), or *Purple Oud* (₹300) for spiced plum richness.',
+          recommendationSlug: 'ameer-al-oud-attar-10ml',
+        };
+      } else if (lower.includes('imperial') || lower.includes('crown special') || lower.includes('signature')) {
+        reply = {
+          sender: 'agent',
+          specialist: 'House Special Specialist',
+          text: '*Crown Imperial 786* (₹786) is our ultimate house creation. Formulated with Kashmiri saffron, Taif rose petals, and aged agarwood with luxury in every spray.',
+          recommendationSlug: 'crown-imperial-786-perfume-50ml',
         };
       } else if (lower.includes('refund') || lower.includes('discount') || lower.includes('price')) {
         reply = {
           sender: 'agent',
           specialist: 'Security Auditor & Governance Gate',
-          text: 'Guardrail Policy: As Crown Agent v1, I am strictly prohibited from autonomously modifying prices or issuing refunds. Your request has been queued for our boutique manager with Human-in-the-Loop review. You may also connect via official WhatsApp desk.',
+          text: 'Guardrail Policy: As Crown Agent v1, I am strictly prohibited from autonomously modifying prices or issuing refunds. All prices are fixed to the official menu card (from ₹300). For order queries, please connect directly to our WhatsApp desk at 9825140115.',
         };
       } else {
         reply = {
           sender: 'agent',
           specialist: 'Concierge Specialist',
-          text: 'Crown fragrances are handcrafted in small batches using traditional Madina alembics without alcohol. Would you like to explore our Pure Dehn Al Oudh, Floral Attars, or Sacred Sanctuary Incense?',
+          text: 'Salam Alaykum! Welcome to Crown Perfume & Attar. We offer 11 luxury perfumes (50ml), 9 pure attars (10ml), and our auspicious ₹786 3-Attar combo. How can I guide your selection today?',
         };
       }
 
       setMessages((prev) => [...prev, reply]);
-    }, 600);
+    }, 500);
   };
 
   return (

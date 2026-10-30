@@ -13,7 +13,9 @@ import {
   Award, 
   Check, 
   Minus, 
-  Plus 
+  Plus,
+  MessageCircle,
+  Phone
 } from 'lucide-react';
 import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
 import { useCart } from '../../../context/cart-context';
@@ -89,10 +91,18 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[var(--color-gold)]/10 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[var(--color-gold)]/10 blur-3xl pointer-events-none" />
 
-            {/* Central Luxury Emblem */}
+            {/* Central Luxury Emblem & Real Bottle Image */}
             <div className="relative flex flex-col items-center text-center">
-              <div className="flex h-32 w-32 items-center justify-center rounded-full border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 text-6xl shadow-[0_0_40px_rgba(197,160,89,0.3)] mb-6 animate-pulse">
-                🏺
+              <div className="relative flex h-64 w-48 sm:h-72 sm:w-56 items-center justify-center overflow-hidden rounded-xl border border-[var(--color-gold)]/40 bg-black/40 p-3 shadow-[0_0_40px_rgba(197,160,89,0.3)] mb-6 transition-transform hover:scale-105">
+                <img
+                  src={product.imageUrl}
+                  alt={product.name}
+                  className="h-full w-full object-contain filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]"
+                  onError={(e) => {
+                    // Fallback to placeholder if needed
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
               </div>
               <span className="font-serif text-sm tracking-widest text-[var(--color-gold)] mb-1">
                 {product.arabicName}
@@ -254,6 +264,26 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </>
                   )}
                 </button>
+              </div>
+
+              {/* Direct WhatsApp & Call Ordering Options */}
+              <div className="mt-3 flex w-full flex-col gap-2.5 sm:flex-row">
+                <a
+                  href={`https://wa.me/919825140115?text=${encodeURIComponent(`Hello Crown Perfume & Attar, I would like to order: ${product.name} (${selectedVariant.title}) x ${quantity} for ${formatINR(selectedVariant.priceInPaise * quantity)}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366]/15 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#25D366] shadow-sm hover:bg-[#25D366] hover:text-white transition-all"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Order on WhatsApp (9825140115)</span>
+                </a>
+                <a
+                  href="tel:+919998237861"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 px-5 py-3 text-xs font-semibold text-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-black transition-all"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>Call 9998237861</span>
+                </a>
               </div>
 
               {/* PIN Code Serviceability Checker */}

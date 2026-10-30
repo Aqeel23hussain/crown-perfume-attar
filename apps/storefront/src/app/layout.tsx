@@ -3,17 +3,21 @@ import './globals.css';
 import { LayoutShell } from '../components/layout-shell';
 
 export const metadata: Metadata = {
-  title: 'Crown Perfume & Attar | Royal Arabian Fragrances from Madina Sharif',
+  title: 'Crown Perfume & Attar | Original Fragrance For Every Moment',
   description:
-    'Experience pure Dehn Al Oudh, Musk Tahara, and Royal Taif Rose. An immersive virtual 3D boutique and conventional luxury fragrance shopping with pan-India delivery.',
+    'Crown Perfume & Attar: Royal Fragrance, Timeless Elegance, and Luxury in Every Spray. Pure concentrated 10ml attars and 50ml perfumes with Pan-India doorstep delivery. WhatsApp: 9825140115.',
   keywords: [
+    'Crown Perfume & Attar',
     'Crown Perfume',
     'Attar',
-    'Dehn Al Oudh',
-    'Madina Sharif',
-    'Musk Tahara',
-    'Taif Rose',
-    'Bakhoor',
+    'Ameer Al Oud',
+    'Hajre Aswad',
+    'Zohrana',
+    'Keswa',
+    'Rasasi Hawas',
+    'Ultra Male',
+    'Crown Imperial 786',
+    'Saiyed Mohammed Faizan',
     'Pure Perfume Oil',
     'Virtual 3D Boutique',
   ],

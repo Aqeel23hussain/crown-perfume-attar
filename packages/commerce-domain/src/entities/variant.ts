@@ -5,7 +5,7 @@
 
 import { Money, type Paise } from '../value-objects/money.ts';
 
-export type ProductFormat = 'tola_oil' | 'spray_flacon' | 'bakhoor_chips';
+export type ProductFormat = 'tola_oil' | 'spray_flacon' | 'bakhoor_chips' | 'combo_set';
 
 export interface VariantProps {
   id: string;

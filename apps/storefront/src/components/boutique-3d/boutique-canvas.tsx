@@ -190,13 +190,15 @@ export function BoutiqueCanvas({
       interactiveMeshes.push(bottleMesh);
     };
 
-    // Place 6 Podiums
-    createPodium(0, 0, 0); // Dehn Al Oudh (Center)
-    createPodium(-3.5, 0, 1); // Musk Tahara (Left)
-    createPodium(3.5, 0, 2); // Ward Taifi (Right)
-    createPodium(-2.5, -2.5, 3); // Amber Al-Haramain
-    createPodium(2.5, -2.5, 4); // Mukhallat Madina
-    createPodium(0, -3.5, 5); // Bakhoor Al-Rawdah (Back Sanctuary)
+    // Place Podiums for authentic Crown fragrance collection
+    createPodium(0, 0, 10); // Crown Imperial 786 (Center Flagship)
+    createPodium(-3.5, 0, 2); // Ultra Male (Left Gallery Front)
+    createPodium(-4.5, -2, 6); // Rasasi Hawas (Left Gallery Back)
+    createPodium(-2.5, -3.5, 8); // Creed Avanters (Left Gallery Deep)
+    createPodium(3.5, 0, 11); // Ameer Al Oud (Right Attar Counter Front)
+    createPodium(4.5, -2, 13); // Hajre Aswad (Right Attar Counter Back)
+    createPodium(2.5, -3.5, 18); // Keswa (Right Attar Counter Deep)
+    createPodium(0, -4, 20); // Premium Attar Combo 3x10ml (Back Sanctuary Vault)
 
     // 6. Floating Gold Dust Particle System
     const particleCount = 280;
@@ -328,8 +330,16 @@ export function BoutiqueCanvas({
       {selectedProduct && (
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-4">
           <div className="rounded-xl border border-[var(--color-gold)]/40 bg-[var(--color-emerald)]/95 p-5 text-[var(--color-ivory)] shadow-[0_0_30px_rgba(197,160,89,0.3)] backdrop-blur-md">
-            <div className="flex items-start justify-between">
-              <div>
+            <div className="flex items-start gap-3">
+              <div className="h-16 w-12 shrink-0 overflow-hidden rounded border border-[var(--color-gold)]/40 bg-black/50 p-1">
+                <img
+                  src={selectedProduct.product.imageUrl}
+                  alt={selectedProduct.product.name}
+                  className="h-full w-full object-contain"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
+              </div>
+              <div className="flex-1">
                 <span className="font-serif text-xs text-[var(--color-gold)]">
                   {selectedProduct.product.arabicName}
                 </span>
