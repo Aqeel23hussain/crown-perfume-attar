@@ -155,48 +155,48 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/products/cr-7-perfume-50ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  CR 7 (₹500)
+                <Link href="/products/crown-legend-7-perfume-50ml" className="hover:text-[var(--color-gold)] transition-colors">
+                  Crown Legend No. 7 (₹500)
                 </Link>
               </li>
               <li>
-                <Link href="/products/ultra-male-perfume-50ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Ultra Male (₹650)
+                <Link href="/products/ultra-seduction-perfume-50ml" className="hover:text-[var(--color-gold)] transition-colors">
+                  Ultra Seduction (₹650)
                 </Link>
               </li>
               <li>
-                <Link href="/products/rasasi-hawas-perfume-50ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Rasasi Hawas (₹700)
+                <Link href="/products/hawas-al-bahr-perfume-50ml" className="hover:text-[var(--color-gold)] transition-colors">
+                  Hawas Al-Bahr (₹700)
                 </Link>
               </li>
               <li>
                 <Link href="/products/ameer-al-oud-attar-10ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Ameer Al Oud Attar (₹300)
+                  Ameer Al Oudh Attar (₹300)
                 </Link>
               </li>
               <li>
                 <Link href="/products/hajre-aswad-attar-10ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Hajre Aswad Attar (₹300)
+                  Hajr Al-Aswad Attar (₹300)
                 </Link>
               </li>
               <li>
                 <Link href="/products/zohrana-attar-10ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Zohrana Attar (₹350)
+                  Zohrana Nectar (₹350)
                 </Link>
               </li>
               <li>
                 <Link href="/products/keswa-attar-10ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Keswa Holy Attar (₹800)
+                  Kiswat Al-Kaaba Attar (₹800)
                 </Link>
               </li>
               <li>
                 <Link href="/products/chishtya-bland-attar-10ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Chishtya Bland Attar (₹550)
+                  Chishtiya Darbar Blend (₹550)
                 </Link>
               </li>
               <li>
                 <Link href="/products/premium-attar-combo-3-attar-10ml" className="font-semibold text-[var(--color-gold)] hover:underline">
-                  ★ 3 Attar Combo Offer (₹786)
+                  ★ Majlis-e-Crown 3-Attar Trio (₹786)
                 </Link>
               </li>
             </ul>

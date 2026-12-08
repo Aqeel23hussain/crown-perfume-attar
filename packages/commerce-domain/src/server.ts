@@ -1,6 +1,5 @@
-/**
- * Crown Perfume & Attar — Server-Side Persistence Adapters
- * Node.js / Cloudflare D1 environment only.
- */
+// @crown/commerce-domain/server
+// Server-side only exports. No payment, no order processing.
+// This file exists to satisfy the import in the now-removed orders/route.ts
 
-export * from './database/sqlite-database.ts';
+export { validateIndianPincode, validateIndianMobile } from './index';

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sparkles, X, Send, Bot, User, MessageCircle, ShieldAlert } from 'lucide-react';
 import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
 
@@ -13,6 +13,12 @@ interface Message {
 
 export function ConciergeWidget() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpen = () => setIsOpen(true);
+    window.addEventListener('crown:open-concierge', onOpen);
+    return () => window.removeEventListener('crown:open-concierge', onOpen);
+  }, []);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -25,7 +31,7 @@ export function ConciergeWidget() {
   const quickPrompts = [
     'Recommend the Auspicious Combo Offer (₹786)',
     'Best spiritual attar for prayers (Hajre Aswad / Keswa)',
-    'High projection summer perfume (Rasasi Hawas / CR 7)',
+    'High projection aquatic perfume (Hawas Al-Bahr / Aqua Azzurra)',
     'Pure concentrated sweet oud attar (Ameer Al Oud)',
   ];
 
@@ -46,42 +52,42 @@ export function ConciergeWidget() {
         reply = {
           sender: 'agent',
           specialist: 'Concierge Specialist',
-          text: 'Our signature special is the *Premium Attar Combo: 3 Attar 10ml for just ₹786* (featuring Zohrana, Hajre Aswad, Ameer Al Oud, and more). Same Fragrance • More Happiness!',
+          text: 'Our signature special is the *Majlis-e-Crown 3-Attar Royal Gift Set: 3 Attar 10ml for just ₹786* (choose any 3 from Zohrana, Hajre Aswad, Ameer Al Oud, Kiswat Al-Kaaba, and more). Same Fragrance • More Happiness!',
           recommendationSlug: 'premium-attar-combo-3-attar-10ml',
         };
       } else if (lower.includes('spiritual') || lower.includes('kaaba') || lower.includes('prayer') || lower.includes('keswa') || lower.includes('aswad')) {
         reply = {
           sender: 'agent',
           specialist: 'Spiritual Fragrance Specialist',
-          text: 'For sacred ceremonies and prayers, we recommend *Hajre Aswad* (₹300 - sacred Kaaba black stone musk) and *Keswa* (₹800 - holy Kaaba Kiswah cloth blend of Taif rose, aged Dehn Al Oud & black musk).',
+          text: 'For sacred ceremonies and prayers, we recommend *Hajr Al-Aswad* (₹300 - sacred Kaaba black stone musk) and *Kiswat Al-Kaaba* (₹800 - holy Kaaba Kiswah cloth blend of Taif rose, aged Dehn Al Oud & black musk).',
           recommendationSlug: 'hajre-aswad-attar-10ml',
         };
-      } else if (lower.includes('hawas') || lower.includes('summer') || lower.includes('fresh') || lower.includes('ultra male') || lower.includes('cr 7')) {
+      } else if (lower.includes('hawas') || lower.includes('summer') || lower.includes('fresh') || lower.includes('ultra') || lower.includes('aqua') || lower.includes('legend') || lower.includes('cr')) {
         reply = {
           sender: 'agent',
-          specialist: 'Designer Impression Specialist',
-          text: 'For fresh projection and all-day compliments: *Rasasi Hawas* (₹700 - aquatic plum & cinnamon), *Ultra Male* (₹650 - seductive black vanilla & pear), and *CR 7* (₹500 - sporty fresh woods).',
-          recommendationSlug: 'rasasi-hawas-perfume-50ml',
+          specialist: 'Haute Parfumerie Specialist',
+          text: 'For fresh projection and all-day compliments: *Hawas Al-Bahr* (₹700 - oceanic plum & ambergris), *Ultra Seduction* (₹650 - magnetic dark vanilla & spicy woods), and *Crown Legend No. 7* (₹500 - sporty cedar & bergamot).',
+          recommendationSlug: 'hawas-al-bahr-perfume-50ml',
         };
       } else if (lower.includes('oud') || lower.includes('ameer') || lower.includes('white oud') || lower.includes('purple')) {
         reply = {
           sender: 'agent',
           specialist: 'Arabian Attar Specialist',
-          text: '*Ameer Al Oud* (₹300) is our most beloved caramel wood & amber attar. If you prefer a creamy clean scent, try *White Oud* (₹350), or *Purple Oud* (₹300) for spiced plum richness.',
+          text: '*Ameer Al Oudh* (₹300) is our most beloved caramel wood & amber attar. If you prefer a creamy clean scent, try *Al-Oudh Al-Abyad* (White Oud, ₹350), or *Al-Oudh Al-Banafsaj* (Purple Oud, ₹300) for spiced plum richness.',
           recommendationSlug: 'ameer-al-oud-attar-10ml',
         };
       } else if (lower.includes('imperial') || lower.includes('crown special') || lower.includes('signature')) {
         reply = {
           sender: 'agent',
-          specialist: 'House Special Specialist',
-          text: '*Crown Imperial 786* (₹786) is our ultimate house creation. Formulated with Kashmiri saffron, Taif rose petals, and aged agarwood with luxury in every spray.',
+          specialist: 'House Masterpiece Specialist',
+          text: '*Crown Imperial 786* (₹786) is our ultimate house creation. Formulated with Kashmiri saffron, Taif rose petals, and aged Cambodian agarwood with luxury in every spray.',
           recommendationSlug: 'crown-imperial-786-perfume-50ml',
         };
       } else if (lower.includes('refund') || lower.includes('discount') || lower.includes('price')) {
         reply = {
           sender: 'agent',
           specialist: 'Security Auditor & Governance Gate',
-          text: 'Guardrail Policy: As Crown Agent v1, I am strictly prohibited from autonomously modifying prices or issuing refunds. All prices are fixed to the official menu card (from ₹300). For order queries, please connect directly to our WhatsApp desk at 9825140115.',
+          text: 'Guardrail Policy: As Crown Agent v1, I am strictly prohibited from autonomously modifying prices or issuing refunds. All prices are fixed to the official menu card (from ₹300 to ₹800). For order assistance, connect directly to our WhatsApp desk at 9825140115.',
         };
       } else {
         reply = {

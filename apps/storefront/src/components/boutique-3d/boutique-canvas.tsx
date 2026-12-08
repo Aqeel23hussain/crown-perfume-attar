@@ -12,6 +12,8 @@ interface BoutiqueCanvasProps {
   activeZone: BoutiqueZone;
   isTourActive?: boolean;
   onZoneChange?: (zone: BoutiqueZone) => void;
+  onProductSelect?: (product: typeof SIGNATURE_FRAGRANCES[0]) => void;
+  onComboCustomizerOpen?: () => void;
 }
 
 const ZONE_CAMERA_TARGETS: Record<
@@ -40,10 +42,21 @@ export function BoutiqueCanvas({
   activeZone,
   isTourActive,
   onZoneChange,
+  onProductSelect,
+  onComboCustomizerOpen,
 }: BoutiqueCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedProduct, setSelectedProduct] = useState<typeof SIGNATURE_FRAGRANCES[0] | null>(null);
   const { addItem } = useCart();
+  const cameraTargetsRef = useRef<{ pos: THREE.Vector3; lookAt: THREE.Vector3 }>({
+    pos: ZONE_CAMERA_TARGETS[activeZone].pos.clone(),
+    lookAt: ZONE_CAMERA_TARGETS[activeZone].lookAt.clone(),
+  });
+
+  useEffect(() => {
+    cameraTargetsRef.current.pos.copy(ZONE_CAMERA_TARGETS[activeZone].pos);
+    cameraTargetsRef.current.lookAt.copy(ZONE_CAMERA_TARGETS[activeZone].lookAt);
+  }, [activeZone]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -148,57 +161,187 @@ export function BoutiqueCanvas({
       const podiumGroup = new THREE.Group();
       podiumGroup.position.set(x, 0, z);
 
-      // Marble Base
-      const baseGeo = new THREE.CylinderGeometry(0.8, 0.9, 1.2, 32);
+      // Multi-tier Marble & Gold Base
+      const baseGeo = new THREE.CylinderGeometry(0.8, 0.95, 1.1, 32);
       const baseMesh = new THREE.Mesh(baseGeo, floorMat);
-      baseMesh.position.y = 0.6;
+      baseMesh.position.y = 0.55;
       baseMesh.castShadow = true;
       baseMesh.receiveShadow = true;
       podiumGroup.add(baseMesh);
 
-      // Gold Trim Ring
-      const trimGeo = new THREE.TorusGeometry(0.82, 0.04, 16, 64);
+      // Gold Inlaid Calligraphy Trim Ring
+      const trimGeo = new THREE.TorusGeometry(0.85, 0.05, 16, 64);
       const trimMesh = new THREE.Mesh(trimGeo, goldMat);
       trimMesh.rotation.x = Math.PI / 2;
-      trimMesh.position.y = 1.2;
+      trimMesh.position.y = 1.1;
       podiumGroup.add(trimMesh);
 
-      // Floating Bottle / Crystal Vial Geometry
-      const bottleGeo = new THREE.CylinderGeometry(0.2, 0.25, 0.65, 8);
-      const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        transmission: 0.9,
-        opacity: 1,
-        transparent: true,
-        roughness: 0.05,
-        ior: 1.5,
-        reflectivity: 0.9,
+      // Glowing Velvet Dais
+      const daisGeo = new THREE.CylinderGeometry(0.65, 0.65, 0.1, 32);
+      const daisMat = new THREE.MeshStandardMaterial({
+        color: 0x0a3325, // Deep emerald velvet
+        roughness: 0.9,
       });
-      const bottleMesh = new THREE.Mesh(bottleGeo, glassMat);
-      bottleMesh.position.y = 1.65;
-      bottleMesh.castShadow = true;
+      const daisMesh = new THREE.Mesh(daisGeo, daisMat);
+      daisMesh.position.y = 1.15;
+      podiumGroup.add(daisMesh);
+
+      const isAttar = fragranceIndex >= 11 && fragranceIndex < 20;
+      const isCombo = fragranceIndex === 20;
+
+      let bottleMesh: THREE.Mesh;
+
+      if (isCombo) {
+        // Presentation Box with 3 miniature tolas
+        const boxGeo = new THREE.BoxGeometry(0.7, 0.18, 0.45);
+        const boxMat = new THREE.MeshStandardMaterial({ color: 0x2b1704, roughness: 0.3 }); // Mahogany wood
+        bottleMesh = new THREE.Mesh(boxGeo, boxMat);
+        bottleMesh.position.y = 1.3;
+        bottleMesh.castShadow = true;
+        podiumGroup.add(bottleMesh);
+
+        // 3 Golden Tolas inside
+        for (let i = -1; i <= 1; i++) {
+          const tolaGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.28, 6);
+          const tolaMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 0.9, roughness: 0.1 });
+          const tola = new THREE.Mesh(tolaGeo, tolaMat);
+          tola.position.set(i * 0.2, 0.12, 0);
+          bottleMesh.add(tola);
+
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 8), goldMat);
+          cap.position.y = 0.18;
+          tola.add(cap);
+        }
+      } else if (isAttar) {
+        // Authentic Hexagonal Crystal Tola (10ml)
+        const tolaGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.6, 6);
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          transmission: 0.94,
+          roughness: 0.05,
+          ior: 1.52,
+          reflectivity: 0.9,
+        });
+        bottleMesh = new THREE.Mesh(tolaGeo, glassMat);
+        bottleMesh.position.y = 1.55;
+        bottleMesh.castShadow = true;
+        podiumGroup.add(bottleMesh);
+
+        // Amber Nectar Core
+        const innerGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.5, 6);
+        const liquidMat = new THREE.MeshPhysicalMaterial({
+          color: fragranceIndex === 18 ? 0x111111 : 0xd4a017,
+          transmission: 0.8,
+          roughness: 0.1,
+        });
+        const innerMesh = new THREE.Mesh(innerGeo, liquidMat);
+        bottleMesh.add(innerMesh);
+
+        // Gold Wand Cap Dome
+        const capGeo = new THREE.SphereGeometry(0.12, 16, 16);
+        const capMesh = new THREE.Mesh(capGeo, goldMat);
+        capMesh.position.y = 0.38;
+        bottleMesh.add(capMesh);
+      } else {
+        // 50ml Faceted Spray Flacon
+        const bottleGeo = new THREE.CylinderGeometry(0.24, 0.28, 0.75, 8);
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: fragranceIndex === 7 ? 0x88ccff : 0xffffff,
+          transmission: 0.95,
+          roughness: 0.04,
+          ior: 1.54,
+          reflectivity: 0.95,
+        });
+        bottleMesh = new THREE.Mesh(bottleGeo, glassMat);
+        bottleMesh.position.y = 1.6;
+        bottleMesh.castShadow = true;
+        podiumGroup.add(bottleMesh);
+
+        // Inner Liquid
+        const liquidGeo = new THREE.CylinderGeometry(0.18, 0.22, 0.6, 16);
+        const liquidMat = new THREE.MeshPhysicalMaterial({
+          color: fragranceIndex === 7 ? 0x0077be : 0xd4a017,
+          transmission: 0.85,
+          roughness: 0.08,
+        });
+        const liquidMesh = new THREE.Mesh(liquidGeo, liquidMat);
+        bottleMesh.add(liquidMesh);
+
+        // Gold Atomizer Collar & Crown Cap
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.15, 16), goldMat);
+        collar.position.y = 0.45;
+        bottleMesh.add(collar);
+
+        const capMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.25, 16), goldMat);
+        capMesh.position.y = 0.65;
+        bottleMesh.add(capMesh);
+
+        const jewel = new THREE.Mesh(new THREE.DodecahedronGeometry(0.06), new THREE.MeshStandardMaterial({ color: 0x054d38 }));
+        jewel.position.y = 0.18;
+        capMesh.add(jewel);
+      }
+
       bottleMesh.userData = { fragranceIndex };
-      podiumGroup.add(bottleMesh);
-
-      // Gold Cap
-      const capGeo = new THREE.ConeGeometry(0.12, 0.25, 8);
-      const capMesh = new THREE.Mesh(capGeo, goldMat);
-      capMesh.position.y = 2.05;
-      podiumGroup.add(capMesh);
-
-      scene.add(podiumGroup);
       interactiveMeshes.push(bottleMesh);
+      scene.add(podiumGroup);
     };
 
     // Place Podiums for authentic Crown fragrance collection
-    createPodium(0, 0, 10); // Crown Imperial 786 (Center Flagship)
-    createPodium(-3.5, 0, 2); // Ultra Male (Left Gallery Front)
-    createPodium(-4.5, -2, 6); // Rasasi Hawas (Left Gallery Back)
-    createPodium(-2.5, -3.5, 8); // Creed Avanters (Left Gallery Deep)
-    createPodium(3.5, 0, 11); // Ameer Al Oud (Right Attar Counter Front)
-    createPodium(4.5, -2, 13); // Hajre Aswad (Right Attar Counter Back)
-    createPodium(2.5, -3.5, 18); // Keswa (Right Attar Counter Deep)
-    createPodium(0, -4, 20); // Premium Attar Combo 3x10ml (Back Sanctuary Vault)
+    createPodium(0, 0, 0); // Crown Imperial 786 (Center Flagship)
+    createPodium(-3.5, 0, 3); // Ultra Seduction (Left Gallery Front)
+    createPodium(-4.5, -2, 7); // Hawas Al-Bahr (Left Gallery Back)
+    createPodium(-2.5, -3.5, 9); // Aventis Imperial (Left Gallery Deep)
+    createPodium(3.5, 0, 11); // Ameer Al Oudh (Right Attar Counter Front)
+    createPodium(4.5, -2, 13); // Hajr Al-Aswad (Right Attar Counter Back)
+    createPodium(2.5, -3.5, 18); // Kiswat Al-Kaaba (Right Attar Counter Deep)
+    createPodium(0, -4, 20); // Majlis-e-Crown 3-Attar Royal Gift Set (Back Sanctuary Vault)
+
+    // 5.5 Centerpiece: Sacred Arabian Bakhoor Burner (Mabkhara)
+    const mabkharaGroup = new THREE.Group();
+    mabkharaGroup.position.set(0, 0, -2.5);
+
+    const burnerBase = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.5, 8), goldMat);
+    burnerBase.position.y = 0.25;
+    mabkharaGroup.add(burnerBase);
+
+    const burnerBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.25, 0.4, 8), goldMat);
+    burnerBowl.position.y = 0.65;
+    mabkharaGroup.add(burnerBowl);
+
+    // Glowing Ember
+    const emberMat = new THREE.MeshStandardMaterial({
+      color: 0xff3300,
+      emissive: 0xff4400,
+      emissiveIntensity: 2.5,
+    });
+    const ember = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12), emberMat);
+    ember.position.y = 0.8;
+    mabkharaGroup.add(ember);
+    scene.add(mabkharaGroup);
+
+    // Bakhoor Incense Smoke Particle System
+    const smokeCount = 120;
+    const smokeGeo = new THREE.BufferGeometry();
+    const smokePositions = new Float32Array(smokeCount * 3);
+    const smokeSpeeds = new Float32Array(smokeCount);
+
+    for (let i = 0; i < smokeCount; i++) {
+      smokePositions[i * 3] = (Math.random() - 0.5) * 0.2;
+      smokePositions[i * 3 + 1] = 0.8 + Math.random() * 2.5;
+      smokePositions[i * 3 + 2] = -2.5 + (Math.random() - 0.5) * 0.2;
+      smokeSpeeds[i] = 0.008 + Math.random() * 0.012;
+    }
+
+    smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3));
+    const smokeMat = new THREE.PointsMaterial({
+      color: 0xd8d4cb,
+      size: 0.12,
+      transparent: true,
+      opacity: 0.35,
+      blending: THREE.NormalBlending,
+    });
+    const smokeSystem = new THREE.Points(smokeGeo, smokeMat);
+    scene.add(smokeSystem);
 
     // 6. Floating Gold Dust Particle System
     const particleCount = 280;
@@ -222,9 +365,12 @@ export function BoutiqueCanvas({
     const particleSystem = new THREE.Points(particleGeo, particleMat);
     scene.add(particleSystem);
 
-    // 7. Raycasting for Interaction
+    // 7. Raycasting & Interactive Navigation
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
+
+    const userTargetPos = new THREE.Vector3().copy(ZONE_CAMERA_TARGETS[activeZone].pos);
+    const userTargetLookAt = new THREE.Vector3().copy(ZONE_CAMERA_TARGETS[activeZone].lookAt);
 
     const handleClick = (e: MouseEvent) => {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -232,38 +378,143 @@ export function BoutiqueCanvas({
       mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
       raycaster.setFromCamera(mouse, camera);
-      const intersects = raycaster.intersectObjects(interactiveMeshes);
 
-      if (intersects.length > 0 && intersects[0]) {
-        const hit = intersects[0];
-        const idx = hit.object.userData.fragranceIndex;
-        if (typeof idx === 'number' && SIGNATURE_FRAGRANCES[idx]) {
-          setSelectedProduct(SIGNATURE_FRAGRANCES[idx]);
+      // Check product meshes first
+      const productHits = raycaster.intersectObjects(interactiveMeshes, true);
+      if (productHits.length > 0 && productHits[0]) {
+        let hitObj: THREE.Object3D | null = productHits[0].object;
+        let idx = hitObj.userData?.fragranceIndex;
+        while (idx === undefined && hitObj.parent) {
+          hitObj = hitObj.parent;
+          idx = hitObj.userData?.fragranceIndex;
         }
+
+        if (typeof idx === 'number') {
+          const selectedFragrance = SIGNATURE_FRAGRANCES[idx];
+          if (selectedFragrance) {
+            if (idx === 20 && onComboCustomizerOpen) {
+              onComboCustomizerOpen();
+            } else if (onProductSelect) {
+              onProductSelect(selectedFragrance);
+            } else {
+              setSelectedProduct(selectedFragrance);
+            }
+            return;
+          }
+        }
+      }
+
+      // Check floor for click-to-walk navigation
+      const floorHits = raycaster.intersectObject(floor);
+      if (floorHits.length > 0 && floorHits[0]) {
+        const pt = floorHits[0].point;
+        userTargetPos.set(pt.x, 2.4, pt.z + 1.2);
+        userTargetLookAt.set(pt.x, 1.2, pt.z - 1.0);
       }
     };
 
-    renderer.domElement.addEventListener('click', handleClick);
+    // Keyboard Walking Navigation (WASD / Arrows & 1-4 Hotkeys)
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+
+      const forward = new THREE.Vector3();
+      camera.getWorldDirection(forward);
+      forward.y = 0;
+      forward.normalize();
+
+      const side = new THREE.Vector3(-forward.z, 0, forward.x);
+      const step = 0.8;
+
+      if (e.code === 'KeyW' || e.code === 'ArrowUp') {
+        userTargetPos.addScaledVector(forward, step);
+        userTargetLookAt.addScaledVector(forward, step);
+      } else if (e.code === 'KeyS' || e.code === 'ArrowDown') {
+        userTargetPos.addScaledVector(forward, -step);
+        userTargetLookAt.addScaledVector(forward, -step);
+      } else if (e.code === 'KeyA' || e.code === 'ArrowLeft') {
+        userTargetPos.addScaledVector(side, -step);
+        userTargetLookAt.addScaledVector(side, -step);
+      } else if (e.code === 'KeyD' || e.code === 'ArrowRight') {
+        userTargetPos.addScaledVector(side, step);
+        userTargetLookAt.addScaledVector(side, step);
+      } else if (e.code === 'Digit1') {
+        onZoneChange?.('entrance');
+      } else if (e.code === 'Digit2') {
+        onZoneChange?.('perfume_gallery');
+      } else if (e.code === 'Digit3') {
+        onZoneChange?.('attar_counter');
+      } else if (e.code === 'Digit4') {
+        onZoneChange?.('sanctuary_vault');
+      }
+    };
+
+    // Touch & Pointer Drag Look-around
+    let isDragging = false;
+    let prevX = 0;
+    let prevY = 0;
+
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      isDragging = true;
+      const x = 'touches' in e && e.touches[0] ? e.touches[0].clientX : (e as MouseEvent).clientX;
+      const y = 'touches' in e && e.touches[0] ? e.touches[0].clientY : (e as MouseEvent).clientY;
+      prevX = x;
+      prevY = y;
+    };
+
+    const handlePointerMove = (e: MouseEvent | TouchEvent) => {
+      if (!isDragging) return;
+      const x = 'touches' in e && e.touches[0] ? e.touches[0].clientX : (e as MouseEvent).clientX;
+      const y = 'touches' in e && e.touches[0] ? e.touches[0].clientY : (e as MouseEvent).clientY;
+      const dx = x - prevX;
+      const dy = y - prevY;
+
+      userTargetLookAt.x += dx * 0.015;
+      userTargetLookAt.y -= dy * 0.015;
+      userTargetLookAt.y = Math.max(0.5, Math.min(4.0, userTargetLookAt.y));
+
+      prevX = x;
+      prevY = y;
+    };
+
+    const handlePointerUp = () => {
+      isDragging = false;
+    };
+
+    const dom = renderer.domElement;
+    dom.addEventListener('click', handleClick);
+    dom.addEventListener('mousedown', handlePointerDown);
+    dom.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+    dom.addEventListener('touchstart', handlePointerDown);
+    dom.addEventListener('touchmove', handlePointerMove);
+    window.addEventListener('touchend', handlePointerUp);
+    window.addEventListener('keydown', handleKeyDown);
 
     // 8. Animation Loop
     let animationFrameId: number;
-    const currentLookAt = new THREE.Vector3().copy(ZONE_CAMERA_TARGETS[activeZone].lookAt);
+    const currentLookAt = new THREE.Vector3().copy(cameraTargetsRef.current.lookAt);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      // Camera smooth interpolation to target
-      const target = ZONE_CAMERA_TARGETS[activeZone];
-      camera.position.lerp(target.pos, 0.04);
-      currentLookAt.lerp(target.lookAt, 0.04);
+      // Sync target if zone changed via props
+      const targetPos = cameraTargetsRef.current.pos;
+      const targetLookAt = cameraTargetsRef.current.lookAt;
+
+      // Smooth interpolation to target
+      camera.position.lerp(targetPos, 0.04);
+      currentLookAt.lerp(targetLookAt, 0.04);
       camera.lookAt(currentLookAt);
 
-      // Hover and rotate interactive perfume bottles
+      // Hover and rotate interactive perfume bottles (respects reduced motion)
       const time = performance.now() * 0.0015;
-      interactiveMeshes.forEach((mesh, idx) => {
-        mesh.rotation.y += 0.01;
-        mesh.position.y = 1.65 + Math.sin(time + idx * 0.8) * 0.05;
-      });
+      if (!prefersReducedMotion) {
+        interactiveMeshes.forEach((mesh, idx) => {
+          mesh.rotation.y += 0.01;
+          mesh.position.y = 1.65 + Math.sin(time + idx * 0.8) * 0.05;
+        });
+      }
 
       // Gently animate gold dust
       const posAttr = particleGeo.getAttribute('position') as THREE.BufferAttribute | undefined;
@@ -276,6 +527,25 @@ export function BoutiqueCanvas({
           }
         }
         posAttr.needsUpdate = true;
+      }
+
+      // Animate Bakhoor Incense Smoke
+      const smokePosAttr = smokeGeo.getAttribute('position') as THREE.BufferAttribute | undefined;
+      if (smokePosAttr) {
+        const sPositions = smokePosAttr.array as Float32Array;
+        for (let i = 0; i < smokeCount; i++) {
+          const yIdx = i * 3 + 1;
+          const xIdx = i * 3;
+          const speed = smokeSpeeds[i] ?? 0.01;
+          const curY = sPositions[yIdx];
+          const curX = sPositions[xIdx];
+          if (curY !== undefined && curX !== undefined) {
+            const nextY = curY + speed;
+            sPositions[yIdx] = nextY > 3.5 ? 0.8 : nextY;
+            sPositions[xIdx] = nextY > 3.5 ? (Math.random() - 0.5) * 0.2 : curX + Math.sin(time * 2 + i) * 0.003;
+          }
+        }
+        smokePosAttr.needsUpdate = true;
       }
 
       renderer.render(scene, camera);
@@ -296,13 +566,30 @@ export function BoutiqueCanvas({
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
-      renderer.domElement.removeEventListener('click', handleClick);
+      window.removeEventListener('mouseup', handlePointerUp);
+      window.removeEventListener('touchend', handlePointerUp);
+      window.removeEventListener('keydown', handleKeyDown);
+      dom.removeEventListener('click', handleClick);
+      dom.removeEventListener('mousedown', handlePointerDown);
+      dom.removeEventListener('mousemove', handlePointerMove);
+      dom.removeEventListener('touchstart', handlePointerDown);
+      dom.removeEventListener('touchmove', handlePointerMove);
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry?.dispose();
+          if (Array.isArray(obj.material)) {
+            obj.material.forEach((m) => m.dispose());
+          } else {
+            obj.material?.dispose();
+          }
+        }
+      });
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [activeZone]);
+  }, []);
 
   const handleQuickAdd = () => {
     if (!selectedProduct) return;

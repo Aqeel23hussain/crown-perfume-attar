@@ -15,11 +15,13 @@ import {
   Minus, 
   Plus,
   MessageCircle,
-  Phone
+  Phone,
+  Rotate3d
 } from 'lucide-react';
 import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
 import { useCart } from '../../../context/cart-context';
 import { PincodeChecker } from '../../../components/pincode-checker';
+import { Product3DModal } from '../../../components/product-3d-modal';
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -37,6 +39,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const [selectedVariantId, setSelectedVariantId] = useState<string>(variants[0]?.id ?? '');
   const [quantity, setQuantity] = useState(1);
   const [isAddedFeedback, setIsAddedFeedback] = useState(false);
+  const [is3DModalOpen, setIs3DModalOpen] = useState(false);
   const { addItem } = useCart();
 
   const selectedVariant = variants.find((v) => v.id === selectedVariantId) ?? variants[0];
@@ -93,7 +96,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Central Luxury Emblem & Real Bottle Image */}
             <div className="relative flex flex-col items-center text-center">
-              <div className="relative flex h-64 w-48 sm:h-72 sm:w-56 items-center justify-center overflow-hidden rounded-xl border border-[var(--color-gold)]/40 bg-black/40 p-3 shadow-[0_0_40px_rgba(197,160,89,0.3)] mb-6 transition-transform hover:scale-105">
+              <div className="relative flex h-64 w-48 sm:h-72 sm:w-56 items-center justify-center overflow-hidden rounded-xl border border-[var(--color-gold)]/40 bg-black/40 p-3 shadow-[0_0_40px_rgba(197,160,89,0.3)] mb-4 transition-transform hover:scale-105">
                 <img
                   src={product.imageUrl}
                   alt={product.name}
@@ -104,6 +107,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   }}
                 />
               </div>
+
+              {/* 3D Flacon Studio Modal Trigger */}
+              <button
+                type="button"
+                onClick={() => setIs3DModalOpen(true)}
+                className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--color-gold)]/60 bg-[var(--color-gold)]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-gold)] shadow-md hover:bg-[var(--color-gold)] hover:text-black transition-all"
+              >
+                <Rotate3d className="h-4 w-4" />
+                <span>Launch 3D Flacon Studio</span>
+              </button>
               <span className="font-serif text-sm tracking-widest text-[var(--color-gold)] mb-1">
                 {product.arabicName}
               </span>
@@ -351,6 +364,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </div>
       </div>
+
+      {/* Interactive 3D Flacon Studio Modal */}
+      {is3DModalOpen && (
+        <Product3DModal
+          productData={fragranceData}
+          onClose={() => setIs3DModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

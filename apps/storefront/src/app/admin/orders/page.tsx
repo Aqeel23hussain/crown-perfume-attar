@@ -99,13 +99,22 @@ export default function AdminOrdersPage() {
             </p>
           </div>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold)]/40 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)] hover:bg-[var(--color-gold)]/10"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Storefront</span>
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/admin/analytics"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-gold)] bg-[var(--color-gold)]/15 px-4 py-2 text-xs font-semibold text-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-black transition-all"
+            >
+              <Bot className="h-4 w-4" />
+              <span>FAMONA AI Analytics</span>
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold)]/40 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)] hover:bg-[var(--color-gold)]/10"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Storefront</span>
+            </Link>
+          </div>
         </div>
 
         {/* Crown Agent v1 Human-in-the-Loop Approval Queue */}

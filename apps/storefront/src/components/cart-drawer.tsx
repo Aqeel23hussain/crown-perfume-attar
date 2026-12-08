@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { X, Plus, Minus, Trash2, ArrowRight, Tag, Sparkles, Truck } from 'lucide-react';
+import { X, Plus, Minus, Trash2, MessageCircle, Tag, Sparkles, Truck } from 'lucide-react';
 import { useCart } from '../context/cart-context';
 
 export function CartDrawer() {
@@ -16,6 +16,15 @@ export function CartDrawer() {
     applyCoupon,
     removeCoupon,
   } = useCart();
+
+  // Close on Escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) closeCart();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, closeCart]);
 
   const [couponInput, setCouponInput] = useState('');
   const [couponError, setCouponError] = useState<string | null>(null);
@@ -49,12 +58,20 @@ export function CartDrawer() {
     Math.round(((summary.subtotalInPaise - summary.discountInPaise) / freeShippingThresholdPaise) * 100)
   );
 
+  if (!isOpen) return null;
+
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+    <div
+      className="fixed inset-0 z-50 overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enquiry Bag"
+    >
       {/* Backdrop */}
       <div
         onClick={closeCart}
         className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+        aria-hidden="true"
       />
 
       <div className="fixed inset-y-0 right-0 flex max-w-full pl-10">
@@ -64,7 +81,7 @@ export function CartDrawer() {
             <div className="flex items-center gap-2">
               <span className="font-serif text-lg font-bold text-[var(--color-gold)]">👑</span>
               <h3 className="font-serif text-lg font-semibold tracking-wide text-[var(--color-ivory)]">
-                Your Fragrance Selection
+                Enquiry Bag
               </h3>
               <span className="rounded-full bg-[var(--color-gold)]/20 px-2 py-0.5 text-xs font-bold text-[var(--color-gold)]">
                 {summary.itemCount}
@@ -257,14 +274,17 @@ export function CartDrawer() {
                 </p>
               </div>
 
-              {/* Dual Checkout CTA */}
+              {/* Enquiry Bag CTA */}
               <button
                 onClick={openCheckout}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full border border-[var(--color-gold)] bg-gradient-to-r from-[var(--color-gold)] to-[#D4AF37] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[var(--color-emerald)] shadow-[0_0_20px_rgba(197,160,89,0.3)] hover:opacity-95 transition-all"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:bg-[#22c55e] transition-all"
               >
-                <span>Proceed to Dual Checkout</span>
-                <ArrowRight className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Enquire via WhatsApp</span>
               </button>
+              <p className="text-center text-[10px] text-[var(--color-ivory)]/45 mt-1.5">
+                No payment on this website — owner confirms order on WhatsApp
+              </p>
             </div>
           )}
         </div>

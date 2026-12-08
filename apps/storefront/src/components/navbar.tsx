@@ -2,14 +2,14 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ShoppingBag, Sparkles, Compass, ShieldCheck } from 'lucide-react';
+import { ShoppingBag, Sparkles, Compass, ShieldCheck, FlaskConical } from 'lucide-react';
 import { useCart } from '../context/cart-context';
 
 interface NavbarProps {
   onOpenConcierge?: () => void;
 }
 
-export function Navbar({ onOpenConcierge }: NavbarProps) {
+export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
   const { summary, openCart } = useCart();
 
   const formattedTotal = new Intl.NumberFormat('en-IN', {
@@ -25,9 +25,9 @@ export function Navbar({ onOpenConcierge }: NavbarProps) {
         <Link href="/" className="group flex items-center gap-3">
           <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[var(--color-gold)]/60 bg-black/40 shadow-[0_0_15px_rgba(197,160,89,0.35)] transition-transform group-hover:scale-105">
             <img
-              src="/brand/crown-logo.png"
+              src="/brand/crown-logo-hd.jpg"
               alt="Crown Perfume & Attar"
-              className="h-full w-full object-contain"
+              className="h-full w-full object-cover"
               onError={(e) => {
                 // Fallback to crown emoji if image loading issue
                 e.currentTarget.style.display = 'none';
@@ -61,24 +61,39 @@ export function Navbar({ onOpenConcierge }: NavbarProps) {
           </Link>
 
           <Link
-            href="/#perfumes"
-            className="text-xs font-medium uppercase tracking-wider text-[var(--color-ivory)]/80 transition-colors hover:text-[var(--color-gold)]"
+            href="/lab"
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-ivory)]/80 hover:text-[var(--color-gold)] transition-colors"
           >
-            Perfumes (50ml)
+            <FlaskConical className="h-3.5 w-3.5 text-[var(--color-gold)]" />
+            <span>Graphics Lab</span>
           </Link>
 
           <Link
-            href="/#attars"
+            href="/#catalog"
             className="text-xs font-medium uppercase tracking-wider text-[var(--color-ivory)]/80 transition-colors hover:text-[var(--color-gold)]"
           >
-            Attars (10ml)
+            50ml Perfumes
           </Link>
 
           <Link
-            href="/#combo"
+            href="/#catalog"
+            className="text-xs font-medium uppercase tracking-wider text-[var(--color-ivory)]/80 transition-colors hover:text-[var(--color-gold)]"
+          >
+            10ml Attars
+          </Link>
+
+          <Link
+            href="/#combostudio"
             className="inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--color-gold)] transition-all hover:bg-[var(--color-gold)] hover:text-black"
           >
-            Combo ₹786
+            Combo Studio ₹786
+          </Link>
+
+          <Link
+            href="/#videos"
+            className="text-xs font-medium uppercase tracking-wider text-[var(--color-ivory)]/80 transition-colors hover:text-[var(--color-gold)]"
+          >
+            Reels &amp; Videos
           </Link>
 
           <a
@@ -95,7 +110,10 @@ export function Navbar({ onOpenConcierge }: NavbarProps) {
         <div className="flex items-center gap-3">
           {/* AI Concierge Trigger */}
           <button
-            onClick={onOpenConcierge}
+            onClick={() => {
+              if (_onOpenConcierge) _onOpenConcierge();
+              window.dispatchEvent(new CustomEvent('crown:open-concierge'));
+            }}
             className="flex items-center gap-1.5 rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-3 py-1.5 text-xs font-medium text-[var(--color-gold)] shadow-sm transition-all hover:bg-[var(--color-gold)]/20 hover:border-[var(--color-gold)]"
           >
             <Sparkles className="h-3.5 w-3.5 text-[var(--color-gold)]" />

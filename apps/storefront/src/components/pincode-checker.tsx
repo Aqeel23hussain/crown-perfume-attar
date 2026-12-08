@@ -68,7 +68,7 @@ export function PincodeChecker() {
         <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#25D366]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>
-            <strong>Serviceable:</strong> {cityResult}. Free Delivery eligible!
+            <strong>Serviceable:</strong> {cityResult}. Free delivery on enquiries above ₹1,999 (confirmed via WhatsApp).
           </span>
         </div>
       )}
