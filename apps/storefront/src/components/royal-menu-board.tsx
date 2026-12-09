@@ -78,7 +78,7 @@ export function RoyalMenuBoard({
     .map((id) => perfumes.find((p) => p.product.id === id))
     .filter((p): p is SeedProductWithVariants => !!p);
 
-  // Exact 9 Attars in order
+  // Exact Attars in order (11 Pure Oils)
   const attarIdsInOrder = [
     'prod_ameer_al_oud',
     'prod_zohrana',
@@ -89,6 +89,8 @@ export function RoyalMenuBoard({
     'prod_gucci_guilty_attar',
     'prod_keswa',
     'prod_chishtya_bland',
+    'prod_mukhalat',
+    'prod_rawdah',
   ];
 
   const orderedAttars = attarIdsInOrder
@@ -281,8 +283,8 @@ export function RoyalMenuBoard({
             </div>
           </div>
 
-          {/* 9 Attar Flacons Horizontal Gallery (9-column on desktop, smooth scroll on mobile) */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3">
+          {/* Attar Flacons Gallery (11 Pure Oils) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
             {orderedAttars.map((item) => (
               <AttarCell
                 key={item.product.id}
