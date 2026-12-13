@@ -61,13 +61,15 @@ export function RoyalMenuBoard({
     'prod_rave_noir',
     'prod_aqua_azzurra',
   ];
-  // Row 2: Rasasi Hawas, Diptyiq, Creed Avanters, 1 Million, Crown Imperial 786
+  // Row 2: Hawas 9, SRK, CA 5, Millionnaire, Crown Imperial, Hawas 6, Vampire Blood
   const perfumeRow2Ids = [
     'prod_hawas_al_bahr',
     'prod_figuier_botanique',
     'prod_aventis_imperial',
     'prod_crown_sovereign_1m',
     'prod_crown_imperial_786',
+    'prod_hawas_6',
+    'prod_vampire_blood',
   ];
 
   const perfumeRow1 = perfumeRow1Ids
@@ -250,8 +252,8 @@ export function RoyalMenuBoard({
             ))}
           </div>
 
-          {/* Row 2: 5 Perfumes (Rasasi Hawas, Diptyiq, Creed Avanters, 1 Million, Crown Imperial 786) */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          {/* Row 2: 7 Perfumes */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3 sm:gap-4">
             {perfumeRow2.map((item) => (
               <PerfumeCell
                 key={item.product.id}
@@ -612,6 +614,8 @@ function PerfumeCell({
           <img
             src={product.imageUrl}
             alt={product.posterName}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain filter drop-shadow-[0_6px_12px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform duration-300"
             onError={(e) => {
               e.currentTarget.src = '/brand/hero-flacon.jpg';
@@ -710,6 +714,8 @@ function AttarCell({
           <img
             src={product.imageUrl}
             alt={product.posterName}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
             onError={(e) => {
               e.currentTarget.src = '/brand/hero-flacon.jpg';

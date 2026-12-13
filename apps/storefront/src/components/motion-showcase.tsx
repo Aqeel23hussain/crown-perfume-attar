@@ -17,81 +17,25 @@ const MOTES = Array.from({ length: 28 }, (_, i) => ({
 
 export function AmbientGoldMotion() {
   const reduced = useReducedMotion();
-  if (reduced) return null;
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Volumetric Royal Gold & Emerald Aurora */}
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.22, 0.38, 0.22],
-          rotate: [0, 10, 0],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-36 left-1/2 h-[700px] w-[1150px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.32)_0%,rgba(16,185,129,0.08)_45%,rgba(4,24,18,0)_75%)] blur-[95px]"
-      />
+      {/* Lightweight Apple-style ambient radial spotlight (zero continuous repaint) */}
+      <div className="absolute -top-36 left-1/2 h-[640px] w-[1040px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.22)_0%,rgba(16,185,129,0.06)_48%,rgba(4,24,18,0)_74%)]" />
 
-      {/* Sweeping diagonal royal light beam */}
-      <motion.div
-        animate={{ x: ['-40%', '140%'], opacity: [0, 0.22, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', repeatDelay: 2 }}
-        className="absolute inset-y-0 w-72 -skew-x-12 bg-gradient-to-r from-transparent via-[#F5DE96]/20 to-transparent blur-2xl"
-      />
-
-      {/* Rotating Sacred Astrolabe / Arabesque Rings */}
-      <motion.svg
-        viewBox="0 0 400 400"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 70, repeat: Infinity, ease: 'linear' }}
-        className="absolute -right-32 -top-12 h-[540px] w-[540px] opacity-20"
-      >
-        <circle cx="200" cy="200" r="185" fill="none" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="6 8" />
-        <circle cx="200" cy="200" r="150" fill="none" stroke="#C5A059" strokeWidth="0.6" strokeDasharray="2 10" />
-        <polygon
-          points="200,22 252,148 378,200 252,252 200,378 148,252 22,200 148,148"
-          fill="none"
-          stroke="#D4AF37"
-          strokeWidth="0.6"
-        />
-      </motion.svg>
-
-      <motion.svg
-        viewBox="0 0 400 400"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
-        className="absolute -left-40 bottom-0 h-[460px] w-[460px] opacity-15"
-      >
-        <circle cx="200" cy="200" r="180" fill="none" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="10 6" />
-        <circle cx="200" cy="200" r="130" fill="none" stroke="#F5DE96" strokeWidth="0.5" />
-      </motion.svg>
-
-      {/* Rising Golden Incense Embers & Fragrance Motes */}
-      {MOTES.map((m) => (
-        <motion.span
-          key={m.id}
-          initial={{ y: 12, opacity: 0.1 }}
-          animate={{
-            y: [-28, 12, -28],
-            x: [-10, 10, -10],
-            opacity: [0.15, 0.85, 0.15],
-            scale: [0.8, 1.45, 0.8],
-          }}
-          transition={{
-            duration: m.duration,
-            delay: m.delay,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          style={{
-            left: m.left,
-            top: m.top,
-            width: `${m.size}px`,
-            height: `${m.size}px`,
-          }}
-          className="absolute rounded-full bg-[#F5DE96] shadow-[0_0_12px_rgba(212,175,55,0.95)]"
-        />
-      ))}
+      {/* Single subtle GPU-composited arabesque ring */}
+      {!reduced && (
+        <motion.svg
+          viewBox="0 0 400 400"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
+          style={{ willChange: 'transform' }}
+          className="absolute -right-32 -top-12 h-[480px] w-[480px] opacity-15"
+        >
+          <circle cx="200" cy="200" r="185" fill="none" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="6 8" />
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#C5A059" strokeWidth="0.6" strokeDasharray="2 10" />
+        </motion.svg>
+      )}
     </div>
   );
 }

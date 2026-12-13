@@ -108,15 +108,15 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isFeatured: true,
     },
     variants: [
-      { id: 'var_cr7_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_cr7_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000, availability: 'in_stock' },
     ],
   },
   {
     product: {
       id: 'prod_flora_royale',
       slug: 'flora-royale-perfume-50ml',
-      name: 'Flora Royale',
-      posterName: 'Gucci Flora',
+      name: 'Floral',
+      posterName: 'Floral',
       arabicName: 'فلورا رويال',
       subtitle: 'Luminous Osmanthus, Peony & Velvet Patchouli',
       description: 'A radiant floral bouquet bursting with citrus-kissed peony, delicate osmanthus blossom, and soft sandalwood.',
@@ -132,15 +132,15 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isFeatured: true,
     },
     variants: [
-      { id: 'var_flora_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_flora_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000, availability: 'in_stock' },
     ],
   },
   {
     product: {
       id: 'prod_ultra_seduction',
       slug: 'ultra-seduction-perfume-50ml',
-      name: 'Ultra Seduction',
-      posterName: 'Ultra Male',
+      name: 'Ultimate',
+      posterName: 'Ultimate',
       arabicName: 'ألترا سيدكشن',
       subtitle: 'Spiced Pear, Black Lavender & Warm Vanilla',
       description: 'An intoxicating evening signature balancing juicy pear and mint with cinnamon spice and deep black vanilla.',
@@ -156,7 +156,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_ultra_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_ultra_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 65000, availability: 'in_stock' },
     ],
   },
   {
@@ -179,7 +179,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/musk-tharwa.jpg',
     },
     variants: [
-      { id: 'var_musk_tharwa_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_musk_tharwa_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000, availability: 'in_stock' },
     ],
   },
   {
@@ -203,7 +203,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_rave_noir_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_rave_noir_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 80000, availability: 'in_stock' },
     ],
   },
   {
@@ -226,7 +226,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/aqua-azzurra.jpg',
     },
     variants: [
-      { id: 'var_aqua_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_aqua_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000, availability: 'in_stock' },
     ],
   },
 
@@ -253,15 +253,15 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_hawas_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_hawas_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000, availability: 'in_stock' },
     ],
   },
   {
     product: {
       id: 'prod_figuier_botanique',
       slug: 'figuier-botanique-perfume-50ml',
-      name: 'Figuier Botanique',
-      posterName: 'Diptyiq',
+      name: 'SRK',
+      posterName: 'SRK',
       arabicName: 'فيغييه بوتانيك',
       subtitle: 'Green Fig Leaf, White Cedar & Creamy Coconut',
       description: 'An artistic botanical green scent capturing crushed fig leaves, warm tree bark, and subtle milky sap.',
@@ -276,7 +276,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/figuier-botanique.jpg',
     },
     variants: [
-      { id: 'var_figuier_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_figuier_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 65000, availability: 'in_stock' },
     ],
   },
   {
@@ -301,15 +301,15 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_aventis_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_aventis_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 55000, availability: 'in_stock' },
     ],
   },
   {
     product: {
       id: 'prod_crown_sovereign_1m',
       slug: 'crown-sovereign-1m-perfume-50ml',
-      name: 'Crown Sovereign 1M',
-      posterName: '1 Million',
+      name: 'Millionnaire',
+      posterName: 'Millionnaire',
       arabicName: 'تاج السيادة',
       subtitle: 'Blood Mandarin, Cinnamon Spice & Burnished Leather',
       description: 'Opulent golden warmth combining sparkling blood mandarin and rose with spiced leather and amber.',
@@ -324,7 +324,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/crown-sovereign-1m.jpg',
     },
     variants: [
-      { id: 'var_1m_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 59900, availability: 'in_stock' },
+      { id: 'var_1m_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 55000, availability: 'in_stock' },
     ],
   },
   {
@@ -352,6 +352,54 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       { id: 'var_imperial_786_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 78600, availability: 'in_stock' },
     ],
   },
+  {
+    product: {
+      id: 'prod_hawas_6',
+      slug: 'hawas-6-perfume-50ml',
+      name: 'Hawas 6',
+      posterName: 'Hawas 6',
+      arabicName: 'هوس ٦',
+      subtitle: 'Crisp Citrus, Marine Amber & Clean Woods',
+      description: 'Fresh, energetic 50ml Eau de Parfum crafted for all-day wear with crisp citrus and smooth ambergris.',
+      story: 'A modern signature balanced for warm Indian afternoons and evening gatherings.',
+      category: 'perfume_50ml',
+      olfactoryFamily: 'Aquatic Fresh',
+      origin: 'Crown Atelier, Gujarat',
+      longevityHours: 10,
+      sillage: 'Strong Projection',
+      notes: { top: ['Bergamot', 'Citrus'], heart: ['Marine Accord', 'Cardamom'], base: ['Ambergris', 'Musk'] },
+      applicationRitual: '2-3 sprays on pulse points.',
+      imageUrl: '/products/hawas-6.jpg',
+      isFeatured: true,
+    },
+    variants: [
+      { id: 'var_hawas6_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 60000, availability: 'in_stock' },
+    ],
+  },
+  {
+    product: {
+      id: 'prod_vampire_blood',
+      slug: 'vampire-blood-perfume-50ml',
+      name: 'Vampire Blood',
+      posterName: 'Vampire Blood',
+      arabicName: 'دم مصاص الدماء',
+      subtitle: 'Deep Crimson Berry, Spiced Rose & Dark Amber',
+      description: 'A bold, magnetic 50ml Eau de Parfum with rich red berries, velvety rose, and warm amber.',
+      story: 'Crafted for unforgettable evening presence and statement gifting.',
+      category: 'perfume_50ml',
+      olfactoryFamily: 'Fruity Oriental',
+      origin: 'Crown Atelier, Gujarat',
+      longevityHours: 12,
+      sillage: 'Commanding',
+      notes: { top: ['Blood Orange', 'Red Berry'], heart: ['Damascene Rose', 'Saffron'], base: ['Dark Amber', 'Musk'] },
+      applicationRitual: 'Apply 2 sprays on wrists and collar.',
+      imageUrl: '/products/vampire-blood.jpg',
+      isFeatured: true,
+    },
+    variants: [
+      { id: 'var_vampire_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000, availability: 'in_stock' },
+    ],
+  },
 
   // ── 10ml ATTARS ────────────────────────────────────────────
   {
@@ -376,7 +424,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_ameer_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_ameer_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
     ],
   },
   {
@@ -470,15 +518,15 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/purple-oud.jpg',
     },
     variants: [
-      { id: 'var_purple_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_purple_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
     ],
   },
   {
     product: {
       id: 'prod_shaya',
       slug: 'shaya-attar-10ml',
-      name: 'Shaya',
-      posterName: 'Shaya',
+      name: 'Shanaya',
+      posterName: 'Shanaya',
       arabicName: 'شايا',
       subtitle: 'Oud, Sweet Amber & Exotic Florals',
       description: 'A captivating, balanced Arabian attar weaving soft florals into creamy amber and lingering woods.',
@@ -493,7 +541,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/shaya.jpg',
     },
     variants: [
-      { id: 'var_shaya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_shaya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
     ],
   },
   {
@@ -516,7 +564,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/gucci-guilty.jpg',
     },
     variants: [
-      { id: 'var_gucci_guilty_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_gucci_guilty_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
     ],
   },
   {
@@ -541,7 +589,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_keswa_10ml', title: '10ml Reserve Attar Roll-On', format: '10ml Attar', priceInPaise: 80000, availability: 'in_stock' },
+      { id: 'var_keswa_10ml', title: '10ml Reserve Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
     ],
   },
   {
@@ -564,7 +612,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/chishtya-bland.jpg',
     },
     variants: [
-      { id: 'var_chishtya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_chishtya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 55000, availability: 'in_stock' },
     ],
   },
   {
@@ -588,7 +636,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isFeatured: true,
     },
     variants: [
-      { id: 'var_mukhalat_12ml', title: '12ml Pure Attar Roll-On', format: '12ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_mukhalat_12ml', title: '12ml Pure Attar Roll-On', format: '12ml Attar', priceInPaise: 40000, availability: 'in_stock' },
     ],
   },
   {
