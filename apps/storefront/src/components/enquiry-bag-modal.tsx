@@ -6,16 +6,17 @@
 // All sales are managed by the owner via WhatsApp.
 // ============================================================
 
-import React, { useEffect, useRef } from 'react';
-import { X, MessageCircle, ExternalLink, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { X, MessageCircle, ExternalLink, ShieldCheck, Copy, Check } from 'lucide-react';
 import { useCart } from '../context/cart-context';
-import { buildWhatsAppEnquiryURL } from '@crown/commerce-domain';
+import { buildWhatsAppEnquiryURL, composeEnquiryWhatsAppMessage } from '@crown/commerce-domain';
 
 const WA_CALL_NUMBER = '9825140115';
 const IG_HANDLE = '@saiyedfaizan23';
 
 export function EnquiryBagModal() {
   const { isCheckoutOpen, closeCheckout, summary, clearCart } = useCart();
+  const [copiedMsg, setCopiedMsg] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   // Escape key handler
@@ -165,6 +166,19 @@ export function EnquiryBagModal() {
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             <span>Open WhatsApp Enquiry</span>
             <ExternalLink className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard.writeText(composeEnquiryWhatsAppMessage(summary));
+              setCopiedMsg(true);
+              setTimeout(() => setCopiedMsg(false), 2000);
+            }}
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-[var(--color-gold)]/40 bg-black/30 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)] hover:bg-[var(--color-gold)]/15 transition-all"
+          >
+            {copiedMsg ? <Check className="h-4 w-4 text-[#25D366]" /> : <Copy className="h-4 w-4" />}
+            <span>{copiedMsg ? 'Enquiry Message Copied!' : 'Copy Enquiry Message'}</span>
           </button>
 
           <p className="text-center text-[10px] text-[var(--color-ivory)]/50">

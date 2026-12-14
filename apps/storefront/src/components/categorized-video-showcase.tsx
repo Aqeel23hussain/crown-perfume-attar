@@ -130,6 +130,7 @@ const CATEGORIES: Array<{ id: VideoCategory; label: string }> = [
 export function CategorizedVideoShowcase() {
   const [activeCategory, setActiveCategory] = useState<VideoCategory>('all');
   const [activeReelId, setActiveReelId] = useState<string>(PRODUCT_REELS[0]!.id);
+  const [embedLoaded, setEmbedLoaded] = useState<boolean>(false);
 
   const filteredReels =
     activeCategory === 'all'
@@ -218,17 +219,42 @@ export function CategorizedVideoShowcase() {
                 </a>
               </div>
 
-              {/* 9:16 Vertical Official Instagram Reel Embed */}
+              {/* 9:16 Vertical Official Instagram Reel Embed (Click-to-Load for 0 initial third-party JS) */}
               <div className="relative mx-auto w-full max-w-[360px] aspect-[9/14] overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-[#020c08]">
-                <iframe
-                  key={activeReel.reelCode}
-                  src={`https://www.instagram.com/reel/${activeReel.reelCode}/embed`}
-                  title={activeReel.title}
-                  className="h-full w-full border-0"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                />
+                {embedLoaded ? (
+                  <iframe
+                    key={activeReel.reelCode}
+                    src={`https://www.instagram.com/reel/${activeReel.reelCode}/embed`}
+                    title={activeReel.title}
+                    className="h-full w-full border-0"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setEmbedLoaded(true)}
+                    className="group relative h-full w-full text-left"
+                    aria-label={`Load and play ${activeReel.title}`}
+                  >
+                    <img
+                      src={activeReel.posterImage}
+                      alt={activeReel.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/45 gap-3">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-black/75 text-[#D4AF37] shadow-[0_0_30px_rgba(212,175,55,0.45)] group-hover:scale-110 transition-transform">
+                        <Play className="h-7 w-7 fill-current ml-1" />
+                      </span>
+                      <span className="rounded-full border border-[#D4AF37]/50 bg-black/70 px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F5DE96]">
+                        Tap to Load Reel
+                      </span>
+                    </div>
+                  </button>
+                )}
               </div>
 
               <div className="mt-4 space-y-2.5">
@@ -282,7 +308,10 @@ export function CategorizedVideoShowcase() {
                     >
                       <button
                         type="button"
-                        onClick={() => setActiveReelId(reel.id)}
+                        onClick={() => {
+                          setActiveReelId(reel.id);
+                          setEmbedLoaded(true);
+                        }}
                         className="flex w-full items-start gap-3.5 p-3.5 text-left"
                       >
                         {/* Thumbnail with Play Overlay */}

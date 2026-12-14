@@ -43,19 +43,22 @@ export async function POST(req: Request) {
 
     const event: WorldEvent = {
       id: `ev_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      sessionId: body.sessionId || `anon_${Math.random().toString(36).substring(2, 8)}`,
-      eventName: body.eventName,
-      zoneId: body.zoneId,
-      productId: body.productId,
-      productSlug: body.productSlug,
-      amountInPaise: body.amountInPaise,
-      durationSeconds: body.durationSeconds,
+      sessionId: String(body.sessionId || `anon_${Math.random().toString(36).substring(2, 8)}`).slice(0, 64),
+      eventName: String(body.eventName).slice(0, 48),
+      zoneId: body.zoneId ? String(body.zoneId).slice(0, 48) : undefined,
+      productId: body.productId ? String(body.productId).slice(0, 64) : undefined,
+      productSlug: body.productSlug ? String(body.productSlug).slice(0, 80) : undefined,
+      amountInPaise: typeof body.amountInPaise === 'number' ? body.amountInPaise : undefined,
+      durationSeconds: typeof body.durationSeconds === 'number' ? body.durationSeconds : undefined,
       deviceClass: body.deviceClass,
-      navigationMethod: body.navigationMethod,
+      navigationMethod: body.navigationMethod ? String(body.navigationMethod).slice(0, 32) : undefined,
       payload: body.payload,
       timestamp: new Date().toISOString(),
     };
 
+    if (eventStore.length >= 500) {
+      eventStore.shift();
+    }
     eventStore.push(event);
 
     return NextResponse.json({ success: true, eventId: event.id });
