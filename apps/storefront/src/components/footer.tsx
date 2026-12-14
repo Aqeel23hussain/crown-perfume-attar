@@ -248,11 +248,19 @@ export function Footer() {
         </div>
 
         {/* Bottom Closure */}
-        <div className="mt-12 flex flex-col items-center justify-between border-t border-[var(--color-gold)]/10 pt-6 text-[11px] text-[var(--color-ivory)]/60 sm:flex-row">
-          <p>© 2026 Crown Perfume & Attar. Promoted by Saiyed Mohammed Faizan (@saiyedfaizan23).</p>
-          <p className="mt-2 sm:mt-0 font-serif text-[11px] text-[var(--color-gold)]/80">
-            Original Fragrance For Every Moment • Timeless Elegance
-          </p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[var(--color-gold)]/15 pt-6 text-[11px] text-[var(--color-ivory)]/60 sm:flex-row">
+          <p>© 2026 Crown Perfume &amp; Attar. Promoted by Saiyed Mohammed Faizan (@saiyedfaizan23).</p>
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
+            <span className="font-serif text-[11px] tracking-wider text-[var(--color-gold)]/90">
+              Crafted &amp; Engineered by <strong className="text-[#F5DE96] font-semibold">Famona AI</strong> — Intelligent Digital Commerce
+            </span>
+            <Link
+              href="/admin"
+              className="text-[10px] uppercase tracking-widest text-[var(--color-ivory)]/45 hover:text-[var(--color-gold)] transition-colors"
+            >
+              Owner Portal
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -622,15 +622,14 @@ function PerfumeCell({
             }}
           />
 
-          {/* 3D Inspect Icon */}
-          <button
-            onClick={() => onInspect3D(item)}
-            className="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-full bg-black/80 px-2 py-0.5 text-[9px] font-bold text-[#D4AF37] border border-[#C5A059]/40 backdrop-blur-md hover:bg-[#D4AF37] hover:text-black transition-all"
-            title="3D Inspect"
+          <Link
+            href={`/products/${product.slug}`}
+            className="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-0.5 text-[9px] font-bold text-[#D4AF37] border border-[#C5A059]/40 backdrop-blur-md hover:bg-[#D4AF37] hover:text-black transition-all"
+            title="View Notes"
           >
-            <Rotate3d className="h-2.5 w-2.5" />
-            <span>3D</span>
-          </button>
+            <Eye className="h-2.5 w-2.5" />
+            <span>Notes</span>
+          </Link>
         </div>
 
         {/* Title Matching Poster */}

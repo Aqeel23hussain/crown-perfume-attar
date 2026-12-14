@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ShoppingBag, Sparkles, Compass, ShieldCheck, FlaskConical } from 'lucide-react';
+import { ShoppingBag, Sparkles, Crown, Film } from 'lucide-react';
 import { useCart } from '../context/cart-context';
 
 interface NavbarProps {
@@ -50,25 +50,6 @@ export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-6 lg:flex">
           <Link
-            href="/boutique"
-            className="group relative flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)] transition-colors hover:text-[var(--color-ivory)]"
-          >
-            <Compass className="h-3.5 w-3.5 text-[var(--color-gold)] transition-transform group-hover:rotate-45" />
-            <span>Virtual Boutique 3D</span>
-            <span className="inline-flex items-center rounded-full bg-[var(--color-gold)]/20 px-1.5 py-0.5 text-[9px] font-bold text-[var(--color-gold)] animate-pulse">
-              LIVE
-            </span>
-          </Link>
-
-          <Link
-            href="/lab"
-            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-ivory)]/80 hover:text-[var(--color-gold)] transition-colors"
-          >
-            <FlaskConical className="h-3.5 w-3.5 text-[var(--color-gold)]" />
-            <span>Graphics Lab</span>
-          </Link>
-
-          <Link
             href="/#catalog"
             className="text-xs font-medium uppercase tracking-wider text-[var(--color-ivory)]/80 transition-colors hover:text-[var(--color-gold)]"
           >
@@ -86,14 +67,23 @@ export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
             href="/#combostudio"
             className="inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--color-gold)] transition-all hover:bg-[var(--color-gold)] hover:text-black"
           >
-            Combo Studio ₹786
+            <Crown className="h-3 w-3" />
+            <span>Combo Studio ₹786</span>
           </Link>
 
           <Link
             href="/#videos"
+            className="flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-[var(--color-ivory)]/80 transition-colors hover:text-[var(--color-gold)]"
+          >
+            <Film className="h-3.5 w-3.5 text-[var(--color-gold)]" />
+            <span>Reels</span>
+          </Link>
+
+          <Link
+            href="/#fragrance-guide"
             className="text-xs font-medium uppercase tracking-wider text-[var(--color-ivory)]/80 transition-colors hover:text-[var(--color-gold)]"
           >
-            Reels &amp; Videos
+            Guide &amp; FAQ
           </Link>
 
           <a

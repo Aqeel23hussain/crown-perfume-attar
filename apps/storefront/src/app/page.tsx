@@ -25,7 +25,6 @@ import {
 import { SIGNATURE_FRAGRANCES, type SeedProductWithVariants } from '@crown/commerce-domain';
 import { useCart } from '../context/cart-context';
 import { RoyalMotionStage } from '../components/royal-motion-stage';
-import { Product3DModal } from '../components/product-3d-modal';
 import { RoyalMenuBoard } from '../components/royal-menu-board';
 import { AmbientGoldMotion, MotionAtelierReel, RoyalMarqueeRibbon } from '../components/motion-showcase';
 import { CategorizedVideoShowcase } from '../components/categorized-video-showcase';
@@ -231,14 +230,14 @@ export default function HomePage() {
 
               {/* Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/boutique"
+                <a
+                  href="#catalog"
                   onMouseEnter={() => soundFX.playChime(1046)}
-                  className="flex items-center gap-2.5 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] via-[#F5DE96] to-[#C5A059] px-8 py-4 text-xs font-bold uppercase tracking-wider text-[#041812] shadow-[0_0_35px_rgba(212,175,55,0.45)] hover:scale-105 transition-all"
+                  className="flex items-center gap-2.5 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] via-[#F5DE96] to-[#C5A059] px-8 py-4 text-xs font-bold uppercase tracking-wider text-[#041812] shadow-[0_0_28px_rgba(212,175,55,0.35)] hover:scale-[1.02] transition-transform"
                 >
-                  <Compass className="h-4 w-4" />
-                  <span>Enter 3D Virtual World</span>
-                </Link>
+                  <Sparkles className="h-4 w-4" />
+                  <span>Explore Royal Collection</span>
+                </a>
 
                 <a
                   href="#combostudio"
@@ -855,15 +854,6 @@ export default function HomePage() {
 
       {/* Footer rendered by layout-shell — no duplicate needed */}
       <AllFiveKnowledgeSection />
-
-      {/* 360° Studio Modal */}
-      {inspect3DProduct && (
-        <Product3DModal
-          productData={inspect3DProduct}
-          onClose={() => setInspect3DProduct(null)}
-          onSprayAudio={() => soundFX.playChime(1046)}
-        />
-      )}
     </div>
   );
 }
