@@ -3,9 +3,20 @@ import './globals.css';
 import { LayoutShell } from '../components/layout-shell';
 
 export const metadata: Metadata = {
-  title: 'Crown Perfume & Attar | Original Fragrance For Every Moment',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app'),
+  title: 'Original Attars & 50ml Perfumes | Crown Perfume & Attar',
   description:
-    'Crown Perfume & Attar: Royal Fragrance, Timeless Elegance, and Luxury in Every Spray. Pure concentrated 10ml attars and 50ml perfumes with Pan-India doorstep delivery. WhatsApp: 9825140115.',
+    'Shop 100% original alcohol-free attars (₹300-₹550) & 50ml perfumes (₹500-₹800) from Crown Perfume & Attar, Ahmedabad. Enquire on WhatsApp: 9825140115.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Original Attars & 50ml Perfumes | Crown Perfume & Attar',
+    description:
+      '100% original alcohol-free attars (₹300-₹550) and 50ml extrait spray perfumes (₹500-₹800) in Ahmedabad, Gujarat. Enquire on WhatsApp: 9825140115.',
+    type: 'website',
+    locale: 'en_IN',
+  },
   keywords: [
     'Crown Perfume & Attar',
     'Crown Perfume',
@@ -33,6 +44,30 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'LocalBusiness',
+              name: 'Crown Perfume & Attar',
+              description:
+                'Crown Perfume & Attar is an artisanal fragrance house in Ahmedabad, Gujarat, known for 100% original alcohol-free attars (₹300–₹550) and 50ml extrait spray perfumes (₹500–₹800) sold via personal WhatsApp consultation.',
+              url: process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app',
+              telephone: '+91-9825140115',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Ahmedabad',
+                addressRegion: 'Gujarat',
+                addressCountry: 'IN',
+              },
+              sameAs: [
+                'https://www.instagram.com/saiyedfaizan23/',
+                'https://wa.me/919825140115',
+              ],
+            }),
+          }}
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"

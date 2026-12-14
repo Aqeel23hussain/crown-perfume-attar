@@ -29,6 +29,7 @@ import { Product3DModal } from '../components/product-3d-modal';
 import { RoyalMenuBoard } from '../components/royal-menu-board';
 import { AmbientGoldMotion, MotionAtelierReel, RoyalMarqueeRibbon } from '../components/motion-showcase';
 import { CategorizedVideoShowcase } from '../components/categorized-video-showcase';
+import { AllFiveKnowledgeSection } from '../components/all-five-knowledge';
 import { ThreeDTiltCard } from '../components/three-d-tilt-card';
 import { motion } from 'motion/react';
 
@@ -853,6 +854,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer rendered by layout-shell — no duplicate needed */}
+      <AllFiveKnowledgeSection />
 
       {/* 360° Studio Modal */}
       {inspect3DProduct && (
