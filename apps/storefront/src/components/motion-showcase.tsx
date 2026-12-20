@@ -100,13 +100,13 @@ const REEL_SLIDES: ReelSlide[] = [
   },
   {
     id: 'crown-1m-spray',
-    tag: '50ml Extrait Spray',
-    title: 'Crown 1 Million Eau de Parfum',
+    tag: '50ml Spray Perfume',
+    title: 'Millionnaire Eau de Parfum',
     arabicTitle: 'تاج السيادة ٥٠ مل',
-    subtitle: 'Hand-bottled 50ml luxury crystal spray crafted for weddings, evening celebrations, and signature projection.',
-    priceLabel: '₹599 Displayed Price',
+    subtitle: 'Hand-bottled 50ml spray built for weddings, evenings, and long wear.',
+    priceLabel: '₹550 Displayed Price',
     imageUrl: '/brand/authentic-1m-flacon.jpg',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about Crown 1 Million (50ml Eau de Parfum).',
+    waText: 'Hello Crown Perfume & Attar, I would like to enquire about Millionnaire (50ml).',
   },
   {
     id: 'crown-royal-flacon',

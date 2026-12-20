@@ -99,7 +99,7 @@ export default function CrownAnalyticsDashboard() {
               <span>Refresh Metrics</span>
             </button>
             <Link
-              href="/boutique"
+              href="/"
               className="rounded-full border border-[var(--color-gold)] bg-gradient-to-r from-[var(--color-gold)] to-[#D4AF37] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[var(--color-emerald)] shadow-md hover:opacity-95 transition-all"
             >
               Enter 3D World

@@ -212,20 +212,20 @@ export default function HomePage() {
               transition={{ duration: 0.7, ease: 'easeOut' }}
               className="lg:col-span-7 text-left"
             >
-              <span className="font-serif text-sm sm:text-base tracking-[0.3em] uppercase text-[#D4AF37] block mb-2 font-medium">
-                Haute Parfumerie & Concentrated Oils
+              <span className="font-serif text-sm sm:text-base tracking-[0.26em] uppercase text-[#D4AF37] block mb-2 font-medium">
+                Ahmedabad Fragrance House • Perfumes &amp; Pure Attars
               </span>
 
               <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-gold-foil leading-[1.02]">
-                CROWN PERFUME & ATTAR
+                CROWN PERFUME &amp; ATTAR
               </h1>
 
               <p className="mt-3 font-serif text-xl sm:text-3xl text-white/90 tracking-wide font-normal">
-                Original Fragrance For Every Moment • Luxury in Every Spray
+                Original Fragrance For Every Moment
               </p>
 
-              <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-white/75">
-                Authentic Arabian craftsmanship direct from Saiyed Mohammed Faizan’s atelier. Discover 11 bespoke extrait spray perfumes (50ml) and 9 concentrated alcohol-free attar oils (10ml). Formulated with pure aged agarwood, Taif rose, and crystalline white musks from ₹300, backed by insured Pan-India transit.
+              <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-white/80">
+                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 alcohol-free attars (₹300–₹550), then message us on WhatsApp to confirm stock, final price, and delivery across India.
               </p>
 
               {/* Action Buttons */}
@@ -818,34 +818,36 @@ export default function HomePage() {
       {/* 4. GATEWAY TO THE 3D VIRTUAL FRAGRANCE WORLD (MADINA SHARIF HERITAGE) */}
       <section className="relative py-20 sm:py-28 border-b border-[#C5A059]/25 bg-black">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-gradient-to-r from-[#041812] via-[#082e22] to-[#041812] p-8 sm:p-14 shadow-2xl">
+          <div className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/45 bg-gradient-to-r from-[#041812] via-[#082e22] to-[#041812] p-8 sm:p-14 shadow-2xl">
             <div className="max-w-2xl">
-              <span className="font-serif text-xs uppercase tracking-[0.3em] text-[#D4AF37] block mb-2 font-semibold">
-                Boutique Al-Madina • Digital Flagship
+              <span className="font-serif text-xs uppercase tracking-[0.25em] text-[#D4AF37] block mb-2 font-semibold">
+                Personal Consultation • Ahmedabad, Gujarat
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold text-gold-foil leading-tight">
-                Step Inside the Crown Virtual Fragrance World
+                Not Sure Which Scent Fits You?
               </h2>
               <p className="mt-4 text-xs sm:text-sm text-white/80 leading-relaxed">
-                Experience an architectural virtual boutique inspired by the sacred perfumery bazaars of Madina Sharif. Walk between teak and brass shelves with keyboard controls, approach illuminated flacons, inspect fragrance pyramids, and purchase seamlessly inside the world.
+                Tell us what you like—fresh, woody, floral, or oud—and Saiyed Mohammed Faizan&apos;s team will recommend a match directly on WhatsApp. No signup, no online checkout friction.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/boutique"
-                  className="flex items-center gap-2 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] to-[#C5A059] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-black shadow-[0_0_25px_rgba(212,175,55,0.35)] hover:scale-105 transition-all"
+                <a
+                  href="https://wa.me/919825140115?text=Hello%20Crown%20Perfume%20%26%20Attar%2C%20please%20recommend%20a%20fragrance%20for%20me."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:bg-[#22c55e] transition-all"
                 >
-                  <Compass className="h-4 w-4" />
-                  <span>Enter 3D Virtual World</span>
-                </Link>
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Ask on WhatsApp — 9825140115</span>
+                </a>
 
-                <Link
-                  href="/lab"
-                  className="flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-black/50 px-6 py-3.5 text-xs font-semibold text-white/80 hover:bg-[#C5A059]/20 hover:text-[#D4AF37] transition-all"
+                <a
+                  href="#videos"
+                  className="flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-black/50 px-6 py-3.5 text-xs font-semibold text-white/85 hover:bg-[#C5A059]/20 hover:text-[#D4AF37] transition-all"
                 >
-                  <span>Explore Graphics Lab</span>
+                  <span>Watch Customer Reels</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </a>
               </div>
             </div>
           </div>

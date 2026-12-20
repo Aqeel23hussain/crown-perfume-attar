@@ -183,7 +183,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 )}
               </div>
               <p className="text-[11px] text-[var(--color-ivory)]/60 mt-1">
-                Inclusive of all taxes. Free Pan-India Delivery on orders ₹1,999+.
+                Displayed price is indicative. Final price, availability, and delivery charges are confirmed on WhatsApp.
               </p>
 
               {/* Description & Story */}

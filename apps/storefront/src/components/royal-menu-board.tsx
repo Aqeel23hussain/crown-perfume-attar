@@ -721,13 +721,14 @@ function AttarCell({
             }}
           />
 
-          <button
-            onClick={() => onInspect3D(item)}
-            className="absolute bottom-1 right-1 flex items-center justify-center rounded-full bg-black/80 h-5 w-5 text-[#D4AF37] border border-[#C5A059]/40 hover:bg-[#D4AF37] hover:text-black transition-all"
-            title="3D Inspect"
+          <Link
+            href={`/products/${product.slug}`}
+            className="absolute bottom-1 right-1 flex items-center justify-center rounded-full bg-black/80 h-6 w-6 text-[#D4AF37] border border-[#C5A059]/40 hover:bg-[#D4AF37] hover:text-black transition-all"
+            title="View Notes"
+            aria-label={`View scent notes for ${product.posterName}`}
           >
-            <Rotate3d className="h-3 w-3" />
-          </button>
+            <Eye className="h-3 w-3" />
+          </Link>
         </div>
 
         {/* Attar Title Matching Poster */}

@@ -209,8 +209,8 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-[var(--color-ivory)]/75">
               <li>
-                <Link href="/boutique" className="hover:text-[var(--color-gold)] transition-colors">
-                  Interactive 3D Virtual Boutique
+                <Link href="/#videos" className="hover:text-[var(--color-gold)] transition-colors">
+                  Product Reels &amp; Reviews
                 </Link>
               </li>
               <li>

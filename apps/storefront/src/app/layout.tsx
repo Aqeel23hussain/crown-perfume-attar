@@ -6,14 +6,14 @@ import { LayoutShell } from '../components/layout-shell';
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
-  variable: '--font-serif',
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
 const montserrat = Montserrat({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  variable: '--font-montserrat',
   display: 'swap',
 });
 
@@ -35,17 +35,23 @@ export const metadata: Metadata = {
   keywords: [
     'Crown Perfume & Attar',
     'Crown Perfume',
-    'Attar',
+    'Attar Ahmedabad',
     'Ameer Al Oud',
     'Hajre Aswad',
     'Zohrana',
     'Keswa',
-    'Rasasi Hawas',
-    'Ultra Male',
+    'Hawas 9',
+    'Hawas 6',
+    'Vampire Blood',
+    'Millionnaire',
+    'Legend 7',
+    'SRK',
+    'CA 5',
+    'Mukhalat',
+    'Rawdha',
     'Crown Imperial 786',
     'Saiyed Mohammed Faizan',
-    'Pure Perfume Oil',
-    'Virtual 3D Boutique',
+    'Alcohol-Free Attar',
   ],
 };
 
@@ -81,10 +87,6 @@ export default function RootLayout({
               ],
             }),
           }}
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
         />
       </head>
       <body className="min-h-screen bg-[var(--color-emerald)] text-[var(--color-ivory)] antialiased selection:bg-[var(--color-gold)]/30">
