@@ -24,7 +24,7 @@ import { useCart } from '../context/cart-context';
 import { ThreeDTiltCard } from './three-d-tilt-card';
 
 interface RoyalMenuBoardProps {
-  onInspect3D: (fragrance: SeedProductWithVariants) => void;
+  onInspect3D?: (fragrance: SeedProductWithVariants) => void;
   onAudioChime?: (freq?: number) => void;
   onAudioGong?: () => void;
 }
@@ -583,7 +583,7 @@ function PerfumeCell({
   formatPrice: (p: number) => string;
   onAdd: (i: SeedProductWithVariants) => void;
   isAdded: boolean;
-  onInspect3D: (i: SeedProductWithVariants) => void;
+  onInspect3D?: (i: SeedProductWithVariants) => void;
   onAudioChime?: (f?: number) => void;
   isSignatureJewel?: boolean;
 }) {
@@ -695,7 +695,7 @@ function AttarCell({
   formatPrice: (p: number) => string;
   onAdd: (i: SeedProductWithVariants) => void;
   isAdded: boolean;
-  onInspect3D: (i: SeedProductWithVariants) => void;
+  onInspect3D?: (i: SeedProductWithVariants) => void;
   onAudioChime?: (f?: number) => void;
 }) {
   const { product, variants } = item;
