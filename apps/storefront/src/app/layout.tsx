@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app'),
   title: 'Original Attars & 50ml Perfumes | Crown Perfume & Attar',
   description:
-    'Shop 100% original alcohol-free attars (₹300-₹550) & 50ml perfumes (₹500-₹800) from Crown Perfume & Attar, Ahmedabad. Enquire on WhatsApp: 9825140115.',
+    'Quality-checked alcohol-free attars (₹300-₹550) & 50ml perfumes (₹500-₹800) from Crown Perfume & Attar, Ahmedabad. Enquire on WhatsApp: 9825140115.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: 'Original Attars & 50ml Perfumes | Crown Perfume & Attar',
     description:
-      '100% original alcohol-free attars (₹300-₹550) and 50ml extrait spray perfumes (₹500-₹800) in Ahmedabad, Gujarat. Enquire on WhatsApp: 9825140115.',
+      'Alcohol-free attars (₹300-₹550) and 50ml spray perfumes (₹500-₹800) in Ahmedabad, Gujarat. Enquire on WhatsApp: 9825140115.',
     type: 'website',
     locale: 'en_IN',
   },
@@ -72,7 +72,7 @@ export default function RootLayout({
               '@type': 'LocalBusiness',
               name: 'Crown Perfume & Attar',
               description:
-                'Crown Perfume & Attar is an artisanal fragrance house in Ahmedabad, Gujarat, known for 100% original alcohol-free attars (₹300–₹550) and 50ml extrait spray perfumes (₹500–₹800) sold via personal WhatsApp consultation.',
+                'Crown Perfume & Attar is a fragrance house in Ahmedabad, Gujarat offering alcohol-free attars (₹300–₹550) and 50ml spray perfumes (₹500–₹800) via WhatsApp enquiry.',
               url: process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app',
               telephone: '+91-9825140115',
               address: {

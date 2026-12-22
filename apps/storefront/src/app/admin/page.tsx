@@ -249,7 +249,7 @@ export default function AdminPortalPage() {
             <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#06231A]/50 p-6 space-y-2">
               <h3 className="font-serif text-lg font-bold text-[#D4AF37]">WhatsApp-First Commerce</h3>
               <p className="text-xs text-white/75">Primary Number: <strong className="text-white">+91 9825140115</strong></p>
-              <p className="text-xs text-white/75">Call Number: <strong className="text-white">+91 9998237861</strong></p>
+              <p className="text-xs text-white/75">Call Number: <strong className="text-white">+91 9825140115</strong></p>
               <p className="text-xs text-white/75">Instagram: <strong className="text-white">@saiyedfaizan23</strong></p>
             </div>
             <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#06231A]/50 p-6 space-y-2">

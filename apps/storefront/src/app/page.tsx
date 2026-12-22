@@ -224,7 +224,7 @@ export default function HomePage() {
               </p>
 
               <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-white/80">
-                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 alcohol-free attars (₹300–₹550). Fancy bottle option is ₹50 extra. Message us on WhatsApp to confirm stock, final price, and delivery across India.
+                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 alcohol-free attars (₹300–₹550). Fancy bottle option is ₹50 extra per bottle. Message us on WhatsApp to confirm stock, final price, and delivery across India.
               </p>
 
               {/* Action Buttons */}
@@ -274,7 +274,7 @@ export default function HomePage() {
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
                   <p className="font-serif text-xl font-bold text-[#D4AF37]">Pan-India</p>
-                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Insured Dispatch</p>
+                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Courier Dispatch</p>
                 </ThreeDTiltCard>
               </div>
             </motion.div>
@@ -642,7 +642,7 @@ export default function HomePage() {
               Arabic Combo — Build Your 3-Attar Box
             </h2>
             <p className="mt-3 text-sm sm:text-base font-semibold text-white/90 max-w-2xl mx-auto">
-              Select any 3 pure concentrated 10ml attars from our collection for just ₹786. Fancy bottle option is ₹50 extra.
+              Select any 3 eligible 10ml attars (₹300–₹350 range) for just ₹786. ₹400+ attars are quoted separately. Fancy bottle option is ₹50 extra per bottle.
             </p>
           </div>
 
@@ -729,12 +729,16 @@ export default function HomePage() {
                 {/* Attar Grid Pills */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
                   {attars.map((attar) => {
+                    const pricePaise = attar.variants[0]?.priceInPaise ?? 0;
+                    const isEligible = pricePaise <= 35000;
                     const isAlreadySelected = comboSlots.includes(attar.product.id);
 
                     return (
                       <button
                         key={attar.product.id}
+                        disabled={!isEligible}
                         onClick={() => {
+                          if (!isEligible) return;
                           const next = [...comboSlots];
                           next[activeSlotToSelect] = attar.product.id;
                           setComboSlots(next);
@@ -742,9 +746,11 @@ export default function HomePage() {
                           setActiveSlotToSelect((prev) => (prev + 1) % 3);
                         }}
                         className={`flex items-center gap-3 rounded-xl border-2 p-3 text-left ${
-                          isAlreadySelected
-                            ? 'border-[#D4AF37] bg-[#D4AF37]/15'
-                            : 'border-[#C5A059]/35 bg-black/40 hover:border-[#D4AF37]'
+                          !isEligible
+                            ? 'border-[#C5A059]/20 bg-black/20 opacity-55 cursor-not-allowed'
+                            : isAlreadySelected
+                              ? 'border-[#D4AF37] bg-[#D4AF37]/15'
+                              : 'border-[#C5A059]/35 bg-black/40 hover:border-[#D4AF37]'
                         }`}
                       >
                         <div className="h-12 w-10 shrink-0 overflow-hidden">
@@ -759,9 +765,11 @@ export default function HomePage() {
                             {attar.product.name}
                           </p>
                           <div className="flex items-center justify-between gap-2 mt-0.5">
-                            <span className="text-xs font-medium text-white/75 truncate">{attar.product.arabicName}</span>
+                            <span className="text-xs font-medium text-white/75 truncate">
+                              {isEligible ? attar.product.arabicName : 'Not in ₹786 combo'}
+                            </span>
                             <span className="font-mono text-base font-black text-[#D4AF37] shrink-0">
-                              {formatINR(attar.variants[0]?.priceInPaise ?? 0)}
+                              {formatINR(pricePaise)}
                             </span>
                           </div>
                         </div>

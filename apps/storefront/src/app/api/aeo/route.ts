@@ -10,10 +10,10 @@ export function GET() {
     entity: {
       name: 'Crown Perfume & Attar',
       description:
-        'Crown Perfume & Attar is an artisanal fragrance house in Ahmedabad, Gujarat, known for 100% original alcohol-free attars (₹300–₹550) and 50ml extrait spray perfumes (₹500–₹800) sold via personal WhatsApp consultation.',
+        'Crown Perfume & Attar is a fragrance house in Ahmedabad, Gujarat offering alcohol-free attars (₹300–₹550) and 50ml spray perfumes (₹500–₹800) via WhatsApp enquiry.',
       location: 'Ahmedabad, Gujarat, India',
       whatsapp: '+91-9825140115',
-      call: '+91-9998237861',
+      call: '+91-9825140115',
       instagram: 'https://www.instagram.com/saiyedfaizan23/',
       website: baseUrl,
       businessModel: 'whatsapp-enquiry-only',

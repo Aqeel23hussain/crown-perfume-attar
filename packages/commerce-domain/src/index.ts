@@ -163,7 +163,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_musk_tharwa',
       slug: 'musk-tharwa-perfume-50ml',
-      name: 'Al Tahara Musk',
+      name: 'Al Tahara',
       posterName: 'Al Tahara',
       arabicName: 'مسك الثروة',
       subtitle: 'Velvet White Musk, Soft Iris & Creamy Amber',
@@ -186,7 +186,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_rave_noir',
       slug: 'rave-noir-perfume-50ml',
-      name: 'Rave Noir',
+      name: 'Rave Now',
       posterName: 'Rave Now',
       arabicName: 'ريف نوار',
       subtitle: 'Smoked Pineapple, Birch Wood & Black Amber',
@@ -210,7 +210,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_aqua_azzurra',
       slug: 'aqua-azzurra-perfume-50ml',
-      name: 'Aqua Azzurra',
+      name: 'Fresh Water',
       posterName: 'Fresh Water',
       arabicName: 'أكوا أزورا',
       subtitle: 'Crisp Sea Breeze, Neroli & White Cedar',
@@ -285,7 +285,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       slug: 'aventis-imperial-perfume-50ml',
       name: 'CA 5 Imperial',
       posterName: 'CA 5',
-      arabicName: 'أفينتوس إمبريال',
+      arabicName: 'سي إيه ٥',
       subtitle: 'Royal Pineapple, Smoky Birch & Ambergris',
       description: 'The timeless conqueror’s blend of crisp blackcurrant, royal pineapple, dry birchwood, and rich oakmoss.',
       story: 'Celebrated worldwide as the gold standard of executive luxury.',
@@ -454,7 +454,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_hajre_aswad',
       slug: 'hajre-aswad-attar-10ml',
-      name: 'Hajr Al-Aswad',
+      name: 'Hajre Aswad',
       posterName: 'Hajre Aswad',
       arabicName: 'حجر الأسود',
       subtitle: 'Sacred Black Musk, Frankincense & Spiced Woods',
@@ -537,7 +537,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       longevityHours: 14,
       sillage: 'Smooth & Alluring',
       notes: { top: ['Bergamot', 'Saffron'], heart: ['Rose', 'Jasmine'], base: ['Amber', 'Oud', 'Musk'] },
-      applicationRitual: 'Apply to wrists and collar; alcohol-free skin-friendly oil.',
+      applicationRitual: 'Apply to wrists and collar; alcohol-free attar oil.',
       imageUrl: '/products/shaya.jpg',
     },
     variants: [
@@ -550,7 +550,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       slug: 'gucci-guilty-attar-10ml',
       name: 'Guilty',
       posterName: 'Guilty',
-      arabicName: 'غوتشي غيلتي عطر',
+      arabicName: 'جيلتي عطر',
       subtitle: 'Lavender, Orange Blossom & Rich Patchouli',
       description: 'Modern designer-inspired sophistication concentrated into a long-lasting, alcohol-free pure attar oil.',
       story: 'Contemporary confidence meets traditional oil longevity.',
@@ -643,8 +643,8 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_rawdah',
       slug: 'rawdah-attar-12ml',
-      name: 'Rawdah Sanctuary',
-      posterName: 'Rawdah',
+      name: 'Rawdha',
+      posterName: 'Rawdha',
       arabicName: 'عطر الروضة',
       subtitle: 'Jannat ki Khushboo — Sacred Rose, Musk & Woods',
       description: 'A serene, uplifting sanctuary attar inspired by blessed gardens — soft rosewater, warm cedar, and pure musk.',
@@ -660,7 +660,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isFeatured: true,
     },
     variants: [
-      { id: 'var_rawdah_12ml', title: '12ml Pure Attar Roll-On', format: '12ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_rawdah_12ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
     ],
   },
 

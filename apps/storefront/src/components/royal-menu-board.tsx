@@ -232,7 +232,7 @@ export function RoyalMenuBoard({
                 PERFUME
               </h4>
               <span className="block font-mono text-xs tracking-widest text-white/70 -mt-0.5">
-                (50ml • Fancy bottle ₹50 extra)
+                (50ml • Fancy bottle ₹50 extra per bottle)
               </span>
             </div>
           </div>
@@ -280,7 +280,7 @@ export function RoyalMenuBoard({
                 ATTAR
               </h4>
               <span className="block font-mono text-xs tracking-widest text-white/70 -mt-0.5">
-                (10ml Concentrated Pure Oil • Fancy bottle ₹50 extra)
+                (10ml Concentrated Pure Oil • Fancy bottle ₹50 extra per bottle)
               </span>
             </div>
           </div>
@@ -484,13 +484,13 @@ export function RoyalMenuBoard({
 
             {/* Direct Call */}
             <a
-              href="tel:+919998237861"
+              href="tel:+919825140115"
               className="flex items-center justify-center gap-2.5 rounded-xl border border-[#C5A059]/40 bg-black/50 p-3 hover:border-[#D4AF37] transition-all"
             >
               <Phone className="h-5 w-5 text-[#D4AF37]" />
               <div className="text-left">
                 <span className="block text-[10px] text-white/60 uppercase">Call Us Directly</span>
-                <span className="text-xs sm:text-sm font-bold text-white">9998237861</span>
+                <span className="text-xs sm:text-sm font-bold text-white">9825140115</span>
               </div>
             </a>
           </div>
@@ -499,7 +499,7 @@ export function RoyalMenuBoard({
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center border-t border-[#C5A059]/20 pt-6">
             <div className="flex flex-col items-center">
               <span className="text-lg">🛡️</span>
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">100% Original</span>
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Quality Checked</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="text-lg">💎</span>
@@ -507,7 +507,7 @@ export function RoyalMenuBoard({
             </div>
             <div className="flex flex-col items-center">
               <span className="text-lg">⏱️</span>
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Long Lasting</span>
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Concentrated Oil</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="text-lg">🏷️</span>

@@ -102,7 +102,7 @@ export function CartDrawer() {
                 <Truck className="h-3.5 w-3.5" />
                 {summary.isEligibleForFreeShipping ? (
                   <span className="text-[#25D366] font-semibold">
-                    ✓ Free Pan-India Insured Delivery Unlocked!
+                    ✓ Free Pan-India Courier Delivery Unlocked!
                   </span>
                 ) : (
                   <span>
@@ -256,7 +256,7 @@ export function CartDrawer() {
                   </div>
                 )}
                 <div className="flex justify-between text-[var(--color-ivory)]/70">
-                  <span>Pan-India Insured Shipping</span>
+                  <span>Pan-India Courier Shipping</span>
                   <span>
                     {summary.shippingInPaise === 0 ? (
                       <strong className="text-[#25D366]">FREE</strong>

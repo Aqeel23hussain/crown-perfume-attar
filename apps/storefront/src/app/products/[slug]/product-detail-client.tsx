@@ -193,7 +193,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                   Select Format & Presentation
                 </label>
                 <p className="mb-3 text-[11px] text-[var(--color-ivory)]/65">
-                  Note: Fancy bottle presentation is ₹50 extra (confirmed on WhatsApp).
+                  Note: Fancy bottle presentation is ₹50 extra per bottle (confirmed on WhatsApp).
                 </p>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   {variants.map((v) => {
@@ -278,11 +278,11 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                   <span>Order on WhatsApp (9825140115)</span>
                 </a>
                 <a
-                  href="tel:+919998237861"
+                  href="tel:+919825140115"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 px-5 py-3 text-xs font-semibold text-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-black transition-all"
                 >
                   <Phone className="h-4 w-4" />
-                  <span>Call 9998237861</span>
+                  <span>Call 9825140115</span>
                 </a>
               </div>
 

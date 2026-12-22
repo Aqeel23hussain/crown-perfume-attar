@@ -33,7 +33,7 @@ export function PincodeChecker() {
         '8': 'Bihar & Jharkhand (3-4 Days Express)',
         '9': 'Army Post & Western Hubs (3-5 Days Express)',
       };
-      setCityResult(regionMap[firstDigit] ?? 'Pan-India Insured Express (2-4 Days)');
+      setCityResult(regionMap[firstDigit] ?? 'Pan-India Courier Dispatch (confirm timing on WhatsApp)');
     }, 300);
   };
 

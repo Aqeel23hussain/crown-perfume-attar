@@ -17,7 +17,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                100% Original
+                Quality-Checked
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
                 Guaranteed genuine formulations
@@ -34,7 +34,7 @@ export function Footer() {
                 Premium Quality
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Long-lasting concentrated oils
+                Alcohol-free attar oils
               </p>
             </div>
           </div>
@@ -130,11 +130,11 @@ export function Footer() {
               </a>
 
               <a
-                href="tel:+919998237861"
+                href="tel:+919825140115"
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 px-4 py-2 text-xs font-medium text-[var(--color-gold)] transition-colors hover:bg-[var(--color-gold)] hover:text-black"
               >
                 <Phone className="h-4 w-4" />
-                <span>Call: 9998237861</span>
+                <span>Call: 9825140115</span>
               </a>
 
               <a
@@ -182,7 +182,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/products/hajre-aswad-attar-10ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Hajr Al-Aswad Attar (₹300)
+                  Hajre Aswad Attar (₹300)
                 </Link>
               </li>
               <li>

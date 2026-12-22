@@ -32,7 +32,7 @@ export function ConciergeWidget() {
   const quickPrompts = [
     'Recommend the Auspicious Combo Offer (₹786)',
     'Best spiritual attar for prayers (Hajre Aswad / Kiswah)',
-    'High projection aquatic perfume (Hawas Al-Bahr / Aqua Azzurra)',
+    'High projection aquatic perfume (Hawas 9 / Fresh Water)',
     'Pure concentrated sweet oud attar (Ameer Al Oud)',
   ];
 

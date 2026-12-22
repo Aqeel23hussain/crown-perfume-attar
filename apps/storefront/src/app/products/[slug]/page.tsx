@@ -59,11 +59,11 @@ export default async function ProductPage({
     },
     {
       q: `What does ${name} smell like?`,
-      a: `${name} belongs to the ${item.product.olfactoryFamily} family. It opens with ${topNotes}, develops into ${heartNotes}, and settles on ${baseNotes}.${isAttar ? ' It is 100% alcohol-free and skin-friendly.' : ''}`,
+      a: `${name} belongs to the ${item.product.olfactoryFamily} family. It opens with ${topNotes}, develops into ${heartNotes}, and settles on ${baseNotes}.${isAttar ? ' It is alcohol-free.' : ''}`,
     },
     {
       q: `How do I order ${name} across India?`,
-      a: `Add ${name} to your Enquiry Bag and tap "Enquire via WhatsApp" (+91 9825140115). Our Ahmedabad team confirms availability, payment options, and Pan-India insured dispatch personally.`,
+      a: `Add ${name} to your Enquiry Bag and tap "Enquire via WhatsApp" (+91 9825140115). Our Ahmedabad team confirms availability, payment options, delivery charge, and courier dispatch personally.`,
     },
   ];
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { MessageCircle, ShieldCheck } from 'lucide-react';
 
 const ENTITY_SENTENCE =
-  'Crown Perfume & Attar is an artisanal fragrance house in Ahmedabad, Gujarat, known for 100% original alcohol-free attars (₹300–₹550) and 50ml extrait spray perfumes (₹500–₹800) sold via personal WhatsApp consultation.';
+  'Crown Perfume & Attar is a fragrance house in Ahmedabad, Gujarat offering alcohol-free attars (₹300–₹550) and 50ml spray perfumes (₹500–₹800) via WhatsApp enquiry.';
 
 const FAQS = [
   {
@@ -11,19 +11,19 @@ const FAQS = [
   },
   {
     q: 'What is included in the ₹786 Arabic Combo Offer?',
-    a: 'The ₹786 Arabic Combo includes any three 10ml concentrated alcohol-free attars of your choice. Popular picks include Ameer Al Oud, Zohrana, Shaya, Hajre Aswad, White Oud, and Kiswah. Message 9825140115 on WhatsApp to customize your trio.',
+    a: 'The ₹786 Arabic Combo includes any three eligible 10ml alcohol-free attars from our ₹300–₹350 range (for example: Ameer Al Oud, Zohrana, Shaya, Hajre Aswad, White Oud, or Kiswah). ₹400+ reserve attars are quoted separately on WhatsApp (9825140115).',
   },
   {
     q: 'Are Crown attars alcohol-free and suitable for daily prayers?',
-    a: 'Yes. All Crown Perfume & Attar concentrated attar oils—including Hajre Aswad, Kiswah, Rawdha, Chishtya Bland, and Mukhalat—are 100% alcohol-free and skin-friendly, making them suitable for daily wear and prayer.',
+    a: 'Yes. All Crown Perfume & Attar attar oils—including Hajre Aswad, Kiswah, Rawdha, Chishtya Bland, and Mukhalat—are alcohol-free and suitable for daily wear and prayer.',
   },
   {
     q: 'How do I place an order with Crown Perfume & Attar?',
     a: 'Add your chosen fragrances to the Enquiry Bag on our website and tap "Enquire via WhatsApp". Your selection opens in WhatsApp (+91 9825140115) where our team confirms availability, final pricing, payment options, and Pan-India dispatch.',
   },
   {
-    q: 'Do you deliver across India from Ahmedabad, Gujarat?',
-    a: 'Yes. Crown Perfume & Attar dispatches Pan-India from Ahmedabad, Gujarat with insured courier delivery. Enquiries above ₹1,999 qualify for free delivery, confirmed personally on WhatsApp before dispatch.',
+    q: 'What about payment, delivery charge, timing, and damaged bottles?',
+    a: 'Crown Perfume & Attar operates from Ahmedabad, Gujarat via WhatsApp (+91 9825140115). Payment options, delivery charge, expected dispatch time, and assistance for any damaged or leaking bottle are confirmed personally on WhatsApp before dispatch.',
   },
 ];
 
@@ -63,7 +63,7 @@ export function AllFiveKnowledgeSection() {
           </div>
 
           <p className="text-sm sm:text-base leading-relaxed text-white/90">
-            <strong>TL;DR:</strong> Crown Perfume &amp; Attar offers 100% original 50ml spray perfumes (₹500–₹800) and concentrated alcohol-free attars (₹300–₹550). Fancy bottle presentation is ₹50 extra. Combos include Crown Mini (3 × 10ml perfumes @ ₹399), Saudi Combo (3 × 5ml attars @ ₹550), and Arabic Combo (3 × 10ml attars @ ₹786). Pan-India insured dispatch is available. Enquire on WhatsApp (9825140115) for availability and final pricing.
+            <strong>TL;DR:</strong> Crown Perfume &amp; Attar offers 50ml spray perfumes (₹500–₹800) and alcohol-free 10ml attars (₹300–₹550). Fancy bottle presentation is ₹50 extra per bottle. Combos: Crown Mini (3 × 10ml perfumes @ ₹399), Saudi Combo (3 × 5ml attars @ ₹550), and Arabic Combo (3 eligible ₹300–₹350 attars @ ₹786). Payment, delivery charge, dispatch time, and damaged-bottle help are confirmed on WhatsApp (9825140115).
           </p>
 
           <p className="mt-4 border-t border-[#C5A059]/20 pt-4 text-xs sm:text-sm text-[#F5DE96]/90">
@@ -96,7 +96,7 @@ export function AllFiveKnowledgeSection() {
                 <tr>
                   <td className="px-4 py-3 font-semibold text-white">Concentrated Attars</td>
                   <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹300 – ₹550</td>
-                  <td className="px-4 py-3">10ml / 12ml Alcohol-Free Oil</td>
+                  <td className="px-4 py-3">10ml Alcohol-Free Oil</td>
                   <td className="px-4 py-3">Ameer Al Oud, Hajre Aswad, Kiswah, Mukhalat, Rawdha</td>
                 </tr>
                 <tr>
@@ -149,7 +149,7 @@ export function AllFiveKnowledgeSection() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#06231A] to-black p-6">
           <div className="flex items-center gap-3 text-xs sm:text-sm text-white/80">
             <ShieldCheck className="h-5 w-5 text-[#D4AF37] shrink-0" />
-            <span>100% Original Formulations • Alcohol-Free Attars • Pan-India Insured Dispatch</span>
+            <span>Quality-Checked Formulations • Alcohol-Free Attars • Pan-India Courier Dispatch</span>
           </div>
           <a
             href="https://wa.me/919825140115?text=Hello%20Crown%20Perfume%20%26%20Attar%2C%20I%20would%20like%20to%20enquire%20about%20your%20fragrances."

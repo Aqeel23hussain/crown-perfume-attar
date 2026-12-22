@@ -12,13 +12,13 @@ export const KNOWLEDGE_LEDGER = {
   whatsapp: '9825140115',
   whatsappIntl: '+91 9825140115',
   whatsappUrl: 'https://wa.me/919825140115',
-  phone: '9998237861',
+  phone: '9825140115',
   instagram: '@saiyedfaizan23',
   policy: {
     model: 'WhatsApp-first enquiry (no online payment gateway, no website checkout, no GST invoice).',
     fancyBottleExtraInr: 50,
     freeDeliveryThresholdInr: 1999,
-    shipping: 'Pan-India insured courier dispatch from Ahmedabad, Gujarat. Final price, stock, and delivery are confirmed on WhatsApp.',
+    shipping: 'Pan-India carefully packed courier dispatch from Ahmedabad, Gujarat. Payment options, delivery charge, dispatch timeline, and damaged/leaking bottle assistance are confirmed on WhatsApp.',
   },
   counts: {
     perfumes: perfumes.length,
@@ -39,7 +39,7 @@ export const KNOWLEDGE_LEDGER = {
     {
       name: 'Arabic Combo',
       price: '₹786',
-      details: 'Any 3 × 10ml concentrated alcohol-free attars (popular picks: Ameer Al Oud, Zohrana, Shaya).',
+      details: 'Any 3 eligible 10ml alcohol-free attars from the ₹300–₹350 range (e.g., Ameer Al Oud, Zohrana, Shaya). ₹400+ attars quoted separately on WhatsApp.',
     },
   ],
   perfumes: perfumes.map((i) => ({
