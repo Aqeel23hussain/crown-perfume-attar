@@ -222,7 +222,7 @@ export function RoyalMenuBoard({
         </div>
 
         {/* ---------------------------------------------------- */}
-        {/* 2. SECTION 1: PERFUME (50ml) — 11 ITEMS */}
+        {/* 2. SECTION 1: PERFUME (50ml) — 13 ITEMS */}
         {/* ---------------------------------------------------- */}
         <div className="my-10">
           {/* Section Arch Header */}
@@ -232,7 +232,7 @@ export function RoyalMenuBoard({
                 PERFUME
               </h4>
               <span className="block font-mono text-xs tracking-widest text-white/70 -mt-0.5">
-                (50ml)
+                (50ml • Fancy bottle ₹50 extra)
               </span>
             </div>
           </div>
@@ -270,7 +270,7 @@ export function RoyalMenuBoard({
         </div>
 
         {/* ---------------------------------------------------- */}
-        {/* 3. SECTION 2: ATTAR (10ml) — 9 PURE OILS */}
+        {/* 3. SECTION 2: ATTAR (10ml) — 11 PURE OILS */}
         {/* ---------------------------------------------------- */}
         <div className="my-12 pt-8 border-t border-[#C5A059]/30">
           {/* Section Arch Header */}
@@ -280,7 +280,7 @@ export function RoyalMenuBoard({
                 ATTAR
               </h4>
               <span className="block font-mono text-xs tracking-widest text-white/70 -mt-0.5">
-                (10ml Concentrated Pure Oil)
+                (10ml Concentrated Pure Oil • Fancy bottle ₹50 extra)
               </span>
             </div>
           </div>

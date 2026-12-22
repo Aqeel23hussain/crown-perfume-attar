@@ -77,7 +77,7 @@ export const PRODUCT_REELS: ProductReel[] = [
     title: 'Crown Imperial + Choice Perfume Combo (₹999)',
     caption: 'Take home Crown Imperial along with any favorite perfume in our special ₹999 combo offer.',
     productHighlight: '2-Perfume Royal Combo',
-    posterImage: '/brand/authentic-combo-box.jpg',
+    posterImage: '/brand/arabic-combo-786.jpg',
     reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgcLsTMu0KS/',
     waText: 'Hello Crown Perfume & Attar, I saw your ₹999 Perfume Combo Reel and would like to enquire.',
   },

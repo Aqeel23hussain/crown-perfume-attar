@@ -154,7 +154,7 @@ export default function HomePage() {
       productId: comboOffer.product.id,
       variantId: v.id,
       productSlug: comboOffer.product.slug,
-      productName: `Royal 3-Attar Coffret (${selectedNames})`,
+      productName: `Arabic Combo (${selectedNames})`,
       variantTitle: v.title,
       format: v.format,
       unitPriceInPaise: v.priceInPaise,
@@ -225,7 +225,7 @@ export default function HomePage() {
               </p>
 
               <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-white/80">
-                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 alcohol-free attars (₹300–₹550), then message us on WhatsApp to confirm stock, final price, and delivery across India.
+                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 alcohol-free attars (₹300–₹550). Fancy bottle option is ₹50 extra. Message us on WhatsApp to confirm stock, final price, and delivery across India.
               </p>
 
               {/* Action Buttons */}
@@ -398,7 +398,7 @@ export default function HomePage() {
                 </a>
               </div>
 
-          {/* TAB 1: 50ML PERFUMES (11 ITEMS FROM CLIENT'S MENU CARD) */}
+          {/* TAB 1: 50ML PERFUMES (13 ITEMS) */}
           {activeTab === 'perfumes' && (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {perfumes.map((item) => {

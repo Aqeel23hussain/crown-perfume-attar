@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ShoppingBag, Sparkles, Crown, Film } from 'lucide-react';
 import { useCart } from '../context/cart-context';
@@ -11,6 +11,7 @@ interface NavbarProps {
 
 export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
   const { summary, openCart } = useCart();
+  const [logoError, setLogoError] = useState(false);
 
   const formattedTotal = new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -23,17 +24,17 @@ export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Lockup */}
         <Link href="/" className="group flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[var(--color-gold)]/60 bg-black/40 shadow-[0_0_15px_rgba(197,160,89,0.35)] transition-transform group-hover:scale-105">
-            <img
-              src="/brand/crown-logo-hd.jpg"
-              alt="Crown Perfume & Attar"
-              className="h-full w-full object-cover"
-              onError={(e) => {
-                // Fallback to crown emoji if image loading issue
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <span className="font-serif text-lg font-bold text-[var(--color-gold)]">👑</span>
+          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--color-gold)]/60 bg-black/40 shadow-[0_0_15px_rgba(197,160,89,0.35)] transition-transform group-hover:scale-105">
+            {!logoError ? (
+              <img
+                src="/brand/crown-logo-hd.jpg"
+                alt="Crown Perfume & Attar"
+                className="h-full w-full object-cover object-center"
+                onError={() => setLogoError(true)}
+              />
+            ) : (
+              <span className="font-serif text-lg font-bold text-[var(--color-gold)]">👑</span>
+            )}
           </div>
           <div>
             <div className="flex items-center gap-2">

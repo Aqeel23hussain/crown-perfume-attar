@@ -30,7 +30,7 @@ export function ConciergeWidget() {
 
   const quickPrompts = [
     'Recommend the Auspicious Combo Offer (₹786)',
-    'Best spiritual attar for prayers (Hajre Aswad / Keswa)',
+    'Best spiritual attar for prayers (Hajre Aswad / Kiswah)',
     'High projection aquatic perfume (Hawas Al-Bahr / Aqua Azzurra)',
     'Pure concentrated sweet oud attar (Ameer Al Oud)',
   ];
@@ -52,14 +52,14 @@ export function ConciergeWidget() {
         reply = {
           sender: 'agent',
           specialist: 'Concierge Specialist',
-          text: 'Our signature special is the *Majlis-e-Crown 3-Attar Royal Gift Set: 3 Attar 10ml for just ₹786* (choose any 3 from Zohrana, Hajre Aswad, Ameer Al Oud, Kiswat Al-Kaaba, and more). Same Fragrance • More Happiness!',
+          text: 'Our signature special is the *Arabic Combo: 3 Attar 10ml for just ₹786* (featuring Ameer Al Oud, Zohrana, Shaya, and more). We also offer the *Saudi Combo (3 × 5ml @ ₹550)* and *Crown Mini (any 3 × 10ml perfumes @ ₹399)*. Fancy bottle presentation is ₹50 extra.',
           recommendationSlug: 'premium-attar-combo-3-attar-10ml',
         };
-      } else if (lower.includes('spiritual') || lower.includes('kaaba') || lower.includes('prayer') || lower.includes('keswa') || lower.includes('aswad')) {
+      } else if (lower.includes('spiritual') || lower.includes('kaaba') || lower.includes('prayer') || lower.includes('keswa') || lower.includes('kiswah') || lower.includes('aswad')) {
         reply = {
           sender: 'agent',
           specialist: 'Spiritual Fragrance Specialist',
-          text: 'For sacred ceremonies and prayers, we recommend *Hajr Al-Aswad* (₹300 - sacred Kaaba black stone musk) and *Kiswat Al-Kaaba* (₹800 - holy Kaaba Kiswah cloth blend of Taif rose, aged Dehn Al Oud & black musk).',
+          text: 'For sacred ceremonies and prayers, we recommend *Hajre Aswad* (₹300) and *Kiswah* (₹300 - Taif rose, aged Dehn Al Oud & black musk).',
           recommendationSlug: 'hajre-aswad-attar-10ml',
         };
       } else if (lower.includes('hawas') || lower.includes('summer') || lower.includes('fresh') || lower.includes('ultra') || lower.includes('aqua') || lower.includes('legend') || lower.includes('cr')) {
@@ -93,7 +93,7 @@ export function ConciergeWidget() {
         reply = {
           sender: 'agent',
           specialist: 'Concierge Specialist',
-          text: 'Salam Alaykum! Welcome to Crown Perfume & Attar. We offer 11 luxury perfumes (50ml), 9 pure attars (10ml), and our auspicious ₹786 3-Attar combo. How can I guide your selection today?',
+          text: 'Salam Alaykum! Welcome to Crown Perfume & Attar. We offer 13 spray perfumes (50ml), 11 pure attars (10ml), Crown Mini (3 × 10ml @ ₹399), Saudi Combo (₹550), and Arabic Combo (₹786). Fancy bottle is ₹50 extra. How can I guide your selection today?',
         };
       }
 

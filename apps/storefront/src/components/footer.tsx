@@ -1,8 +1,11 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ShieldCheck, Truck, MessageCircle, Sparkles, Award, Phone, Instagram } from 'lucide-react';
 
 export function Footer() {
+  const [logoError, setLogoError] = useState(false);
   return (
     <footer className="border-t border-[var(--color-gold)]/20 bg-[var(--color-emerald)] text-[var(--color-ivory)]">
       {/* Trust Seals Banner matching official brand promises */}
@@ -86,14 +89,17 @@ export function Footer() {
           {/* Brand & Client Details */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[var(--color-gold)] bg-black/50 shadow-[0_0_15px_rgba(197,160,89,0.3)]">
-                <img
-                  src="/brand/crown-logo.png"
-                  alt="Crown Logo"
-                  className="h-full w-full object-contain"
-                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                />
-                <span className="font-serif text-xl font-bold text-[var(--color-gold)]">👑</span>
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--color-gold)] bg-black/50 shadow-[0_0_15px_rgba(197,160,89,0.3)]">
+                {!logoError ? (
+                  <img
+                    src="/brand/crown-logo.png"
+                    alt="Crown Logo"
+                    className="h-full w-full object-contain object-center"
+                    onError={() => setLogoError(true)}
+                  />
+                ) : (
+                  <span className="font-serif text-xl font-bold text-[var(--color-gold)]">👑</span>
+                )}
               </div>
               <div>
                 <span className="font-serif text-xl font-bold tracking-widest text-[var(--color-ivory)]">
@@ -186,7 +192,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/products/keswa-attar-10ml" className="hover:text-[var(--color-gold)] transition-colors">
-                  Kiswat Al-Kaaba Attar (₹800)
+                  Kiswah Attar (₹300)
                 </Link>
               </li>
               <li>

@@ -525,8 +525,8 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_shaya',
       slug: 'shaya-attar-10ml',
-      name: 'Shanaya',
-      posterName: 'Shanaya',
+      name: 'Shaya',
+      posterName: 'Shaya',
       arabicName: 'شايا',
       subtitle: 'Oud, Sweet Amber & Exotic Florals',
       description: 'A captivating, balanced Arabian attar weaving soft florals into creamy amber and lingering woods.',
@@ -548,8 +548,8 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_gucci_guilty_attar',
       slug: 'gucci-guilty-attar-10ml',
-      name: 'Gucci Guilty Attar',
-      posterName: 'Gucci Guilty',
+      name: 'Guilty',
+      posterName: 'Guilty',
       arabicName: 'غوتشي غيلتي عطر',
       subtitle: 'Lavender, Orange Blossom & Rich Patchouli',
       description: 'Modern designer-inspired sophistication concentrated into a long-lasting, alcohol-free pure attar oil.',
@@ -571,8 +571,8 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
     product: {
       id: 'prod_keswa',
       slug: 'keswa-attar-10ml',
-      name: 'Kiswat Al-Kaaba',
-      posterName: 'Keswa',
+      name: 'Kiswah',
+      posterName: 'Kiswah',
       arabicName: 'كسوة الكعبة',
       subtitle: 'Taif Rose, Aged Dehn Al Oud & Sacred Black Musk',
       description: 'Our highest-reserve spiritual attar — inspired by the sacred Kiswah cloth, blending Taif rose with aged oud and musk.',

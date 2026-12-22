@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     'Ameer Al Oud',
     'Hajre Aswad',
     'Zohrana',
-    'Keswa',
+    'Kiswah',
     'Hawas 9',
     'Hawas 6',
     'Vampire Blood',

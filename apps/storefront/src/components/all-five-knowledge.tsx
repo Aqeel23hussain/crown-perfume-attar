@@ -10,12 +10,12 @@ const FAQS = [
     a: 'Crown Perfume & Attar 50ml spray perfumes range from ₹500 to ₹800, including Legend 7 (₹500), CA 5 (₹550), Ultimate (₹650), Hawas 9 (₹700), and Crown Imperial (₹786). Pure alcohol-free attars range from ₹300 to ₹550. Enquire on WhatsApp (9825140115) to confirm availability.',
   },
   {
-    q: 'What is included in the ₹786 Royal 3-Attar Combo Offer?',
-    a: 'The ₹786 Royal 3-Attar Combo includes any three 10ml concentrated alcohol-free attars of your choice in a presentation gift box. Popular picks include Ameer Al Oud, Zohrana, Hajre Aswad, White Oud, and Keswa. Message 9825140115 on WhatsApp to customize your trio.',
+    q: 'What is included in the ₹786 Arabic Combo Offer?',
+    a: 'The ₹786 Arabic Combo includes any three 10ml concentrated alcohol-free attars of your choice. Popular picks include Ameer Al Oud, Zohrana, Shaya, Hajre Aswad, White Oud, and Kiswah. Message 9825140115 on WhatsApp to customize your trio.',
   },
   {
     q: 'Are Crown attars alcohol-free and suitable for daily prayers?',
-    a: 'Yes. All Crown Perfume & Attar concentrated attar oils—including Hajre Aswad, Keswa, Rawdha, Chishtya Bland, and Mukhalat—are 100% alcohol-free and skin-friendly, making them suitable for daily wear and prayer.',
+    a: 'Yes. All Crown Perfume & Attar concentrated attar oils—including Hajre Aswad, Kiswah, Rawdha, Chishtya Bland, and Mukhalat—are 100% alcohol-free and skin-friendly, making them suitable for daily wear and prayer.',
   },
   {
     q: 'How do I place an order with Crown Perfume & Attar?',
@@ -63,7 +63,7 @@ export function AllFiveKnowledgeSection() {
           </div>
 
           <p className="text-sm sm:text-base leading-relaxed text-white/90">
-            <strong>TL;DR:</strong> Crown Perfume &amp; Attar offers 100% original 50ml spray perfumes (₹500–₹800) and concentrated alcohol-free attars (₹300–₹550). Our signature 3-Attar Gift Box is ₹786. Pan-India insured dispatch is available. Enquire on WhatsApp (9825140115) for availability and final pricing.
+            <strong>TL;DR:</strong> Crown Perfume &amp; Attar offers 100% original 50ml spray perfumes (₹500–₹800) and concentrated alcohol-free attars (₹300–₹550). Fancy bottle presentation is ₹50 extra. Combos include Crown Mini (3 × 10ml perfumes @ ₹399), Saudi Combo (3 × 5ml attars @ ₹550), and Arabic Combo (3 × 10ml attars @ ₹786). Pan-India insured dispatch is available. Enquire on WhatsApp (9825140115) for availability and final pricing.
           </p>
 
           <p className="mt-4 border-t border-[#C5A059]/20 pt-4 text-xs sm:text-sm text-[#F5DE96]/90">
@@ -97,16 +97,22 @@ export function AllFiveKnowledgeSection() {
                   <td className="px-4 py-3 font-semibold text-white">Concentrated Attars</td>
                   <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹300 – ₹550</td>
                   <td className="px-4 py-3">10ml / 12ml Alcohol-Free Oil</td>
-                  <td className="px-4 py-3">Ameer Al Oud, Hajre Aswad, Keswa, Mukhalat, Rawdha</td>
+                  <td className="px-4 py-3">Ameer Al Oud, Hajre Aswad, Kiswah, Mukhalat, Rawdha</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-semibold text-white">Royal 3-Attar Gift Box</td>
+                  <td className="px-4 py-3 font-semibold text-white">Crown Mini Combo</td>
+                  <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹399</td>
+                  <td className="px-4 py-3">Any 3 × 10ml Perfumes</td>
+                  <td className="px-4 py-3">Choose any 3 travel spray perfumes</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-white">Arabic Combo</td>
                   <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹786</td>
                   <td className="px-4 py-3">Any 3 × 10ml Attars</td>
-                  <td className="px-4 py-3">Custom 3-Attar Velvet Presentation Box</td>
+                  <td className="px-4 py-3">Ameer Al Oud, Zohrana, Shaya</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-semibold text-white">Islamic Attar Trio</td>
+                  <td className="px-4 py-3 font-semibold text-white">Saudi Combo</td>
                   <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹550</td>
                   <td className="px-4 py-3">3 × 5ml Attars</td>
                   <td className="px-4 py-3">Rawdha, Hajre Aswad, Kiswah</td>

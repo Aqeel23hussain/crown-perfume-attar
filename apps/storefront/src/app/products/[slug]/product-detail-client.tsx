@@ -192,6 +192,9 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)] mb-3">
                   Select Format & Presentation
                 </label>
+                <p className="mb-3 text-[11px] text-[var(--color-ivory)]/65">
+                  Note: Fancy bottle presentation is ₹50 extra (confirmed on WhatsApp).
+                </p>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   {variants.map((v) => {
                     const isSelected = v.id === selectedVariantId;
