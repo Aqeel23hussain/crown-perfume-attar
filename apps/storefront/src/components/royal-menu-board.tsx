@@ -423,20 +423,38 @@ export function RoyalMenuBoard({
               </span>
               <div className="grid grid-cols-3 sm:grid-cols-3 gap-1.5 max-h-52 overflow-y-auto pr-1">
                 {orderedAttars.map((attar) => {
+                  const pricePaise = attar.variants[0]?.priceInPaise ?? 0;
+                  const isEligible = pricePaise <= 35000;
                   const isSelectedForActiveSlot = comboSelection[activeComboSlot] === attar.product.id;
+                  const isPickedElsewhere = comboSelection.some(
+                    (id, idx) => idx !== activeComboSlot && id === attar.product.id
+                  );
+                  const isDisabled = !isEligible || isPickedElsewhere;
                   return (
                     <button
                       key={attar.product.id}
+                      disabled={isDisabled}
+                      title={
+                        !isEligible
+                          ? 'Only ₹300–₹350 attars are eligible for the ₹786 combo'
+                          : isPickedElsewhere
+                            ? 'Already selected in another bottle — choose 3 different attars'
+                            : attar.product.posterName
+                      }
                       onClick={() => {
+                        if (isDisabled) return;
                         const next = [...comboSelection];
                         next[activeComboSlot] = attar.product.id;
                         setComboSelection(next);
+                        setActiveComboSlot((prev) => (prev + 1) % 3);
                         if (onAudioChime) onAudioChime(950);
                       }}
                       className={`rounded-lg border px-2 py-1.5 text-[10px] font-semibold text-center transition-all truncate ${
                         isSelectedForActiveSlot
                           ? 'border-[#D4AF37] bg-[#D4AF37] text-black font-bold shadow'
-                          : 'border-[#C5A059]/30 bg-black/40 text-white/85 hover:border-[#D4AF37]'
+                          : isDisabled
+                            ? 'border-[#C5A059]/15 bg-black/20 text-white/35 cursor-not-allowed line-through'
+                            : 'border-[#C5A059]/30 bg-black/40 text-white/85 hover:border-[#D4AF37]'
                       }`}
                     >
                       {attar.product.posterName}

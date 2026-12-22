@@ -731,14 +731,18 @@ export default function HomePage() {
                   {attars.map((attar) => {
                     const pricePaise = attar.variants[0]?.priceInPaise ?? 0;
                     const isEligible = pricePaise <= 35000;
-                    const isAlreadySelected = comboSlots.includes(attar.product.id);
+                    const isAlreadySelected = comboSlots[activeSlotToSelect] === attar.product.id;
+                    const isPickedElsewhere = comboSlots.some(
+                      (id, idx) => idx !== activeSlotToSelect && id === attar.product.id
+                    );
+                    const isDisabled = !isEligible || isPickedElsewhere;
 
                     return (
                       <button
                         key={attar.product.id}
-                        disabled={!isEligible}
+                        disabled={isDisabled}
                         onClick={() => {
-                          if (!isEligible) return;
+                          if (isDisabled) return;
                           const next = [...comboSlots];
                           next[activeSlotToSelect] = attar.product.id;
                           setComboSlots(next);
@@ -746,7 +750,7 @@ export default function HomePage() {
                           setActiveSlotToSelect((prev) => (prev + 1) % 3);
                         }}
                         className={`flex items-center gap-3 rounded-xl border-2 p-3 text-left ${
-                          !isEligible
+                          isDisabled
                             ? 'border-[#C5A059]/20 bg-black/20 opacity-55 cursor-not-allowed'
                             : isAlreadySelected
                               ? 'border-[#D4AF37] bg-[#D4AF37]/15'
@@ -766,7 +770,11 @@ export default function HomePage() {
                           </p>
                           <div className="flex items-center justify-between gap-2 mt-0.5">
                             <span className="text-xs font-medium text-white/75 truncate">
-                              {isEligible ? attar.product.arabicName : 'Not in ₹786 combo'}
+                              {!isEligible
+                                ? 'Not in ₹786 combo'
+                                : isPickedElsewhere
+                                  ? 'Already in another slot'
+                                  : attar.product.arabicName}
                             </span>
                             <span className="font-mono text-base font-black text-[#D4AF37] shrink-0">
                               {formatINR(pricePaise)}
