@@ -178,7 +178,6 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-[#C5A059]/25 pt-12 pb-24 sm:pt-20 sm:pb-32 lg:pt-28 lg:pb-36">
         {/* Ambient Motion Graphics: Floating Gold Motes & Rotating Rings */}
         <AmbientGoldMotion />
-        <div className="absolute -bottom-32 right-0 h-[500px] w-[500px] rounded-full bg-black/80 blur-[120px] pointer-events-none" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Top Audio Toggle & Sovereign Insignia */}
@@ -186,7 +185,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 px-4 py-1.5 backdrop-blur-md">
               <span className="font-serif text-base">👑</span>
               <span className="font-serif tracking-[0.25em] text-[10px] sm:text-xs uppercase font-semibold text-[#D4AF37]">
-                تاج العطور والعود • Royal Fragrance Atelier
+                تاج العطور والعود • Crown Fragrance House
               </span>
             </div>
 
@@ -267,7 +266,7 @@ export default function HomePage() {
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
                   <p className="font-serif text-xl font-bold text-[#D4AF37]">₹300 - ₹800</p>
-                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Atelier Direct Rates</p>
+                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Direct Shop Prices</p>
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
                   <p className="font-serif text-xl font-bold text-[#D4AF37]">₹786</p>
@@ -428,7 +427,7 @@ export default function HomePage() {
                           alt={product.name}
                           className="h-full w-full object-contain filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => {
-                            e.currentTarget.src = '/brand/hero-flacon.jpg';
+                            e.currentTarget.src = '/products/crown-imperial-786.jpg';
                           }}
                         />
 
@@ -540,7 +539,7 @@ export default function HomePage() {
                           alt={product.name}
                           className="h-full w-full object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => {
-                            e.currentTarget.src = '/brand/hero-flacon.jpg';
+                            e.currentTarget.src = '/products/crown-imperial-786.jpg';
                           }}
                         />
 
@@ -639,23 +638,23 @@ export default function HomePage() {
               <Flame className="h-4 w-4 text-[#D4AF37]" />
               <span>Auspicious Sacred Offer • Same Fragrance • More Happiness</span>
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-gold-foil">
-              Majlis 3-Attar Royal Presentation Box
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-gold)]">
+              Arabic Combo — Build Your 3-Attar Box
             </h2>
-            <p className="mt-3 text-xs sm:text-sm text-white/75 max-w-2xl mx-auto">
-              Select any 3 pure concentrated 10ml attars from our atelier. We package them into an ornate golden gift chest lined with midnight emerald velvet for just ₹786.
+            <p className="mt-3 text-sm sm:text-base font-semibold text-white/90 max-w-2xl mx-auto">
+              Select any 3 pure concentrated 10ml attars from our collection for just ₹786. Fancy bottle option is ₹50 extra.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center rounded-3xl border border-[#D4AF37]/50 bg-black/60 p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.2)] backdrop-blur-xl">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center rounded-3xl border-2 border-[#D4AF37]/60 bg-[#06231A] p-5 sm:p-8 shadow-xl">
             {/* Left: The 3 Physical Velvet Alcoves */}
             <div className="lg:col-span-6 flex flex-col items-center">
-              <span className="font-serif text-xs font-bold uppercase tracking-wider text-[#D4AF37] mb-3">
-                Your Custom Velvet Presentation Chest
+              <span className="font-serif text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#D4AF37] mb-3">
+                Your Custom 3-Attar Selection
               </span>
 
               {/* 3 Velvet Bottle Podiums */}
-              <div className="grid grid-cols-3 gap-3 w-full max-w-md bg-[#041812] p-4 rounded-2xl border border-[#C5A059]/30 shadow-2xl">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-lg bg-[#041812] p-3.5 sm:p-4 rounded-2xl border-2 border-[#C5A059]/40">
                 {[0, 1, 2].map((slotIdx) => {
                   const attarId = comboSlots[slotIdx];
                   const selected = attars.find((a) => a.product.id === attarId);
@@ -665,33 +664,33 @@ export default function HomePage() {
                     <div
                       key={slotIdx}
                       onClick={() => setActiveSlotToSelect(slotIdx)}
-                      className={`relative flex flex-col items-center justify-between rounded-xl border p-3 cursor-pointer transition-all ${
+                      className={`relative flex flex-col items-center justify-between rounded-xl border-2 p-2.5 sm:p-3 cursor-pointer ${
                         isSlotActive
-                          ? 'border-[#D4AF37] bg-[#D4AF37]/15 ring-2 ring-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.3)]'
-                          : 'border-[#C5A059]/20 bg-black/40 hover:border-[#C5A059]/60'
+                          ? 'border-[#D4AF37] bg-[#D4AF37]/15 ring-2 ring-[#D4AF37]'
+                          : 'border-[#C5A059]/30 bg-black/40 hover:border-[#C5A059]'
                       }`}
                     >
-                      <span className="text-[9px] font-mono text-[#D4AF37] uppercase font-bold">
+                      <span className="text-xs font-mono text-[#D4AF37] uppercase font-bold">
                         Slot #{slotIdx + 1}
                       </span>
 
-                      <div className="my-2 h-24 w-14 flex items-center justify-center overflow-hidden">
+                      <div className="my-2 h-24 w-16 flex items-center justify-center overflow-hidden">
                         {selected ? (
                           <img
                             src={selected.product.imageUrl}
                             alt={selected.product.name}
-                            className="h-full w-full object-contain filter drop-shadow-[0_6px_12px_rgba(0,0,0,0.8)]"
+                            className="h-full w-full object-contain"
                           />
                         ) : (
-                          <span className="text-white/30 text-xs font-serif">Empty</span>
+                          <span className="text-white/60 text-sm font-serif font-bold">Empty</span>
                         )}
                       </div>
 
                       <div className="text-center w-full">
-                        <p className="font-serif text-[11px] font-bold text-white line-clamp-1">
+                        <p className="font-serif text-sm sm:text-base font-extrabold text-white leading-tight line-clamp-2">
                           {selected?.product.name ?? 'Select'}
                         </p>
-                        <p className="text-[10px] text-[#D4AF37] font-mono mt-0.5">
+                        <p className="text-base sm:text-lg text-[#D4AF37] font-mono font-black mt-0.5">
                           {selected ? formatINR(selected.variants[0]?.priceInPaise ?? 0) : '—'}
                         </p>
                       </div>
@@ -701,34 +700,34 @@ export default function HomePage() {
               </div>
 
               {/* Pricing & Live Savings Counter */}
-              <div className="mt-6 flex items-center justify-between w-full max-w-md px-2">
+              <div className="mt-6 flex items-center justify-between w-full max-w-lg px-2">
                 <div>
-                  <span className="text-[10px] text-white/50 uppercase block">Auspicious Trio Price</span>
-                  <p className="font-serif text-4xl font-bold text-gold-foil">₹786</p>
+                  <span className="text-xs font-bold text-white/80 uppercase block">Arabic Combo Price</span>
+                  <p className="font-serif text-4xl sm:text-5xl font-black text-[#D4AF37]">₹786</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs text-white/50 line-through">
+                  <span className="text-sm font-semibold text-white/75 line-through">
                     Regular: {formatINR(regularComboTotalPaise)}
                   </span>
-                  <span className="block text-sm font-bold text-emerald-400">
+                  <span className="block text-base font-extrabold text-emerald-400">
                     You Save: {formatINR(savingsPaise)}!
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right: The 9 Attar Selector Gallery */}
+            {/* Right: Attar Selector Gallery */}
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-3 border-b border-[#C5A059]/20 pb-2">
-                  <span className="font-serif text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
-                    Tap an Attar to place into Slot #{activeSlotToSelect + 1}
+                <div className="flex items-center justify-between mb-3 border-b border-[#C5A059]/30 pb-2">
+                  <span className="font-serif text-sm font-extrabold uppercase tracking-wider text-[#D4AF37]">
+                    Tap an Attar for Slot #{activeSlotToSelect + 1}
                   </span>
-                  <span className="text-[11px] text-white/50">9 Pure Fragrance Oils</span>
+                  <span className="text-xs font-bold text-white/80">{attars.length} Pure Oils</span>
                 </div>
 
-                {/* 9 Attar Grid Pills */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[340px] overflow-y-auto pr-1">
+                {/* Attar Grid Pills */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
                   {attars.map((attar) => {
                     const isAlreadySelected = comboSlots.includes(attar.product.id);
 
@@ -740,16 +739,15 @@ export default function HomePage() {
                           next[activeSlotToSelect] = attar.product.id;
                           setComboSlots(next);
                           soundFX.playChime(600 + activeSlotToSelect * 200);
-                          // Auto advance to next slot
                           setActiveSlotToSelect((prev) => (prev + 1) % 3);
                         }}
-                        className={`flex items-center gap-3 rounded-xl border p-2.5 text-left transition-all ${
+                        className={`flex items-center gap-3 rounded-xl border-2 p-3 text-left ${
                           isAlreadySelected
-                            ? 'border-[#D4AF37]/80 bg-[#D4AF37]/15'
-                            : 'border-[#C5A059]/25 bg-black/40 hover:border-[#D4AF37] hover:bg-black/60'
+                            ? 'border-[#D4AF37] bg-[#D4AF37]/15'
+                            : 'border-[#C5A059]/35 bg-black/40 hover:border-[#D4AF37]'
                         }`}
                       >
-                        <div className="h-10 w-8 shrink-0 overflow-hidden">
+                        <div className="h-12 w-10 shrink-0 overflow-hidden">
                           <img
                             src={attar.product.imageUrl}
                             alt={attar.product.name}
@@ -757,12 +755,12 @@ export default function HomePage() {
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-serif text-xs font-bold text-white truncate">
+                          <p className="font-serif text-base font-extrabold text-white leading-tight truncate">
                             {attar.product.name}
                           </p>
-                          <div className="flex items-center justify-between mt-0.5 text-[10px]">
-                            <span className="text-white/60 truncate">{attar.product.arabicName}</span>
-                            <span className="font-mono text-[#D4AF37] font-semibold">
+                          <div className="flex items-center justify-between gap-2 mt-0.5">
+                            <span className="text-xs font-medium text-white/75 truncate">{attar.product.arabicName}</span>
+                            <span className="font-mono text-base font-black text-[#D4AF37] shrink-0">
                               {formatINR(attar.variants[0]?.priceInPaise ?? 0)}
                             </span>
                           </div>
@@ -816,17 +814,17 @@ export default function HomePage() {
       </section>
 
       {/* 4. GATEWAY TO THE 3D VIRTUAL FRAGRANCE WORLD (MADINA SHARIF HERITAGE) */}
-      <section className="relative py-20 sm:py-28 border-b border-[#C5A059]/25 bg-black">
+      <section className="relative py-20 sm:py-24 border-b border-[#C5A059]/30 bg-[#041812]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/45 bg-gradient-to-r from-[#041812] via-[#082e22] to-[#041812] p-8 sm:p-14 shadow-2xl">
+          <div className="relative overflow-hidden rounded-3xl border-2 border-[#D4AF37]/60 bg-[#06231A] p-8 sm:p-14 shadow-xl">
             <div className="max-w-2xl">
-              <span className="font-serif text-xs uppercase tracking-[0.25em] text-[#D4AF37] block mb-2 font-semibold">
+              <span className="font-serif text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D4AF37] block mb-2 font-extrabold">
                 Personal Consultation • Ahmedabad, Gujarat
               </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-gold-foil leading-tight">
+              <h2 className="font-serif text-3xl sm:text-5xl font-extrabold text-[var(--color-gold)] leading-tight">
                 Not Sure Which Scent Fits You?
               </h2>
-              <p className="mt-4 text-xs sm:text-sm text-white/80 leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base font-semibold text-white/90 leading-relaxed">
                 Tell us what you like—fresh, woody, floral, or oud—and Saiyed Mohammed Faizan&apos;s team will recommend a match directly on WhatsApp. No signup, no online checkout friction.
               </p>
 
@@ -835,7 +833,7 @@ export default function HomePage() {
                   href="https://wa.me/919825140115?text=Hello%20Crown%20Perfume%20%26%20Attar%2C%20please%20recommend%20a%20fragrance%20for%20me."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-full border border-[#25D366] bg-[#25D366] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:bg-[#22c55e] transition-all"
+                  className="flex items-center gap-2 rounded-full border border-[#1da851] bg-[#25D366] px-8 py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#041812] shadow-sm hover:bg-[#22c55e]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Ask on WhatsApp — 9825140115</span>
@@ -843,7 +841,7 @@ export default function HomePage() {
 
                 <a
                   href="#videos"
-                  className="flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-black/50 px-6 py-3.5 text-xs font-semibold text-white/85 hover:bg-[#C5A059]/20 hover:text-[#D4AF37] transition-all"
+                  className="flex items-center gap-2 rounded-full border-2 border-[#D4AF37]/60 bg-black/40 px-6 py-3.5 text-sm font-bold text-white hover:border-[#D4AF37]"
                 >
                   <span>Watch Customer Reels</span>
                   <ArrowRight className="h-4 w-4" />

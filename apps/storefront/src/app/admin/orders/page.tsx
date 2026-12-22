@@ -91,11 +91,11 @@ export default function AdminOrdersPage() {
             <div className="flex items-center gap-2">
               <span className="font-serif text-lg font-bold text-[var(--color-gold)]">👑</span>
               <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-ivory)]">
-                Crown Atelier Operations Console
+                Crown Owner Operations Console
               </h1>
             </div>
             <p className="text-xs text-[var(--color-ivory)]/70 mt-1">
-              Order Fulfillment, Pan-India Dispatch & Crown Agent v1 Governance
+              Enquiries, Pan-India Dispatch &amp; Owner Approvals
             </p>
           </div>
 
@@ -123,7 +123,7 @@ export default function AdminOrdersPage() {
             <div className="flex items-center gap-2 mb-3">
               <Bot className="h-5 w-5 text-[var(--color-gold)]" />
               <h3 className="font-serif text-base font-bold text-[var(--color-gold)]">
-                Crown Agent v1 — Human-in-the-Loop Approval Gate (HC-05)
+                Owner Approval Queue
               </h3>
             </div>
             <p className="text-xs text-[var(--color-ivory)]/80 mb-4">

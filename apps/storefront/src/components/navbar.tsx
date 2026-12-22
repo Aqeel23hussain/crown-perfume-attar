@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ShoppingBag, Sparkles, Crown, Film } from 'lucide-react';
 import { useCart } from '../context/cart-context';
+import { RoyalAmbienceControls } from './royal-ambience-controls';
 
 interface NavbarProps {
   onOpenConcierge?: () => void;
@@ -20,29 +21,27 @@ export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
   }).format(summary.subtotalInPaise / 100);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[var(--color-gold)]/20 bg-[var(--color-emerald)]/90 backdrop-blur-md transition-all">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full border-b-2 border-[var(--color-gold)]/35 bg-[var(--color-emerald)] shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
         {/* Brand Lockup */}
         <Link href="/" className="group flex items-center gap-3">
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--color-gold)]/60 bg-black/40 shadow-[0_0_15px_rgba(197,160,89,0.35)] transition-transform group-hover:scale-105">
+          <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--color-gold)]/70 bg-black/50 p-0.5 shadow-[0_0_18px_rgba(197,160,89,0.4)] transition-transform group-hover:scale-105">
             {!logoError ? (
               <img
                 src="/brand/crown-logo-hd.jpg"
                 alt="Crown Perfume & Attar"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full rounded-full object-contain object-center"
                 onError={() => setLogoError(true)}
               />
             ) : (
-              <span className="font-serif text-lg font-bold text-[var(--color-gold)]">👑</span>
+              <span className="font-serif text-xl font-bold text-[var(--color-gold)]">👑</span>
             )}
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-base font-bold tracking-wider text-[var(--color-ivory)] group-hover:text-[var(--color-gold)] transition-colors sm:text-lg">
-                CROWN PERFUME & ATTAR
-              </span>
-            </div>
-            <p className="font-serif text-[10px] tracking-wide text-[var(--color-gold)]/90 sm:text-[11px]">
+          <div className="min-w-0">
+            <span className="block font-serif text-sm sm:text-lg font-extrabold leading-tight tracking-wide text-[var(--color-ivory)] group-hover:text-[var(--color-gold)]">
+              CROWN PERFUME &amp; ATTAR
+            </span>
+            <p className="hidden sm:block font-serif text-[11px] font-semibold tracking-wide text-[var(--color-gold)]">
               Original Fragrance For Every Moment • Luxury in Every Spray
             </p>
           </div>
@@ -98,7 +97,8 @@ export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
         </nav>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <RoyalAmbienceControls />
           {/* AI Concierge Trigger */}
           <button
             onClick={() => {

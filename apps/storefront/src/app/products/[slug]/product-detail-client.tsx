@@ -294,7 +294,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
               {/* Olfactory Notes Pyramid */}
               <div className="mt-8 rounded-xl border border-[var(--color-gold)]/20 bg-[var(--color-gold)]/5 p-5">
                 <h3 className="font-serif text-sm font-semibold tracking-wider text-[var(--color-gold)] mb-3">
-                  Olfactory Notes Architecture
+                  Fragrance Notes
                 </h3>
                 <div className="space-y-3 text-xs">
                   <div>

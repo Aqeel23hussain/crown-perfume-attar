@@ -49,7 +49,7 @@ export function AllFiveKnowledgeSection() {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-12">
@@ -57,7 +57,7 @@ export function AllFiveKnowledgeSection() {
         <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#06231A]/70 p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]">
-              Quick Answer &amp; Atelier Facts
+              Quick Answer &amp; Shop Facts
             </span>
             <span className="text-[11px] text-white/55">Updated: 14 Dec 2026</span>
           </div>

@@ -62,7 +62,7 @@ export function Footer() {
                 Best Price
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Direct atelier rates from ₹300
+                Direct shop prices from ₹300
               </p>
             </div>
           </div>
@@ -89,16 +89,16 @@ export function Footer() {
           {/* Brand & Client Details */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--color-gold)] bg-black/50 shadow-[0_0_15px_rgba(197,160,89,0.3)]">
+              <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--color-gold)] bg-black/50 p-0.5 shadow-[0_0_18px_rgba(197,160,89,0.35)]">
                 {!logoError ? (
                   <img
                     src="/brand/crown-logo.png"
                     alt="Crown Logo"
-                    className="h-full w-full object-contain object-center"
+                    className="h-full w-full rounded-full object-contain object-center"
                     onError={() => setLogoError(true)}
                   />
                 ) : (
-                  <span className="font-serif text-xl font-bold text-[var(--color-gold)]">👑</span>
+                  <span className="font-serif text-2xl font-bold text-[var(--color-gold)]">👑</span>
                 )}
               </div>
               <div>
@@ -106,7 +106,7 @@ export function Footer() {
                   CROWN PERFUME & ATTAR
                 </span>
                 <p className="font-serif text-xs text-[var(--color-gold)]">
-                  Royal Fragrance • Timeless Elegance
+                  Royal Fragrance • Ahmedabad, Gujarat
                 </p>
               </div>
             </div>

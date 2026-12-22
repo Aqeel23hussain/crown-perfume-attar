@@ -76,7 +76,7 @@ export default function CrownAnalyticsDashboard() {
               className="inline-flex items-center gap-1.5 text-xs text-[var(--color-gold)] hover:underline mb-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Atelier Orders</span>
+              <span>Back to Enquiries</span>
             </Link>
             <div className="flex items-center gap-2">
               <span className="font-serif text-lg font-bold text-[var(--color-gold)]">👑</span>

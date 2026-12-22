@@ -208,7 +208,7 @@ export function RoyalMenuBoard({
             </h3>
 
             <p className="mt-2 font-serif text-sm sm:text-base tracking-[0.25em] text-[#D4AF37] italic">
-              Royal Fragrance • Timeless Elegance
+              Royal Fragrance • Ahmedabad, Gujarat
             </p>
 
             <div className="mt-3 inline-flex items-center gap-3">
@@ -396,11 +396,11 @@ export function RoyalMenuBoard({
                       </span>
                       <div className="h-24 w-full flex items-center justify-center p-1">
                         <img
-                          src={attarData?.product.imageUrl ?? '/brand/hero-flacon.jpg'}
+                          src={attarData?.product.imageUrl ?? '/products/crown-imperial-786.jpg'}
                           alt={attarData?.product.posterName ?? 'Attar'}
                           className="h-full object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
                           onError={(e) => {
-                            e.currentTarget.src = '/brand/hero-flacon.jpg';
+                            e.currentTarget.src = '/products/crown-imperial-786.jpg';
                           }}
                         />
                       </div>
@@ -489,7 +489,7 @@ export function RoyalMenuBoard({
             >
               <Phone className="h-5 w-5 text-[#D4AF37]" />
               <div className="text-left">
-                <span className="block text-[10px] text-white/60 uppercase">Direct Atelier Call</span>
+                <span className="block text-[10px] text-white/60 uppercase">Call Us Directly</span>
                 <span className="text-xs sm:text-sm font-bold text-white">9998237861</span>
               </div>
             </a>
@@ -618,7 +618,7 @@ function PerfumeCell({
             decoding="async"
             className="h-full w-full object-contain filter drop-shadow-[0_6px_12px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform duration-300"
             onError={(e) => {
-              e.currentTarget.src = '/brand/hero-flacon.jpg';
+              e.currentTarget.src = '/products/crown-imperial-786.jpg';
             }}
           />
 
@@ -633,11 +633,11 @@ function PerfumeCell({
         </div>
 
         {/* Title Matching Poster */}
-        <div className="text-center mt-1.5">
-          <h5 className="font-serif text-sm sm:text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors leading-tight">
+        <div className="text-center mt-2">
+          <h5 className="font-serif text-lg sm:text-xl font-extrabold text-white group-hover:text-[#D4AF37] transition-colors leading-tight">
             {product.posterName}
           </h5>
-          <p className="text-[10px] text-white/55 truncate mt-0.5">
+          <p className="text-xs font-medium text-white/75 truncate mt-0.5">
             {product.name !== product.posterName ? product.name : product.subtitle}
           </p>
         </div>
@@ -645,9 +645,9 @@ function PerfumeCell({
 
       {/* Bottom Price Cartouche & Quick Order */}
       <div className="mt-3 flex flex-col items-center gap-2">
-        {/* Gilded Price Pill (Exact to physical poster cartouche) */}
-        <div className="rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C5A059] px-4 py-1 text-center shadow">
-          <span className="font-serif text-sm font-extrabold text-black">
+        {/* Gilded Price Pill */}
+        <div className="rounded-full border-2 border-[#D4AF37] bg-[#D4AF37] px-5 py-1 text-center shadow">
+          <span className="font-serif text-lg sm:text-xl font-black text-[#041812]">
             {formatPrice(price)}
           </span>
         </div>
@@ -717,7 +717,7 @@ function AttarCell({
             decoding="async"
             className="h-full w-full object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
             onError={(e) => {
-              e.currentTarget.src = '/brand/hero-flacon.jpg';
+              e.currentTarget.src = '/products/crown-imperial-786.jpg';
             }}
           />
 
@@ -732,20 +732,20 @@ function AttarCell({
         </div>
 
         {/* Attar Title Matching Poster */}
-        <div className="text-center mt-1">
-          <h5 className="font-serif text-xs font-bold text-white group-hover:text-[#D4AF37] transition-colors leading-tight truncate">
+        <div className="text-center mt-1.5">
+          <h5 className="font-serif text-base sm:text-lg font-extrabold text-white group-hover:text-[#D4AF37] transition-colors leading-tight">
             {product.posterName}
           </h5>
-          <span className="block font-serif text-[9px] text-[#D4AF37] opacity-80 truncate">
+          <span className="block font-serif text-xs font-semibold text-[#D4AF37] truncate">
             {product.arabicName}
           </span>
         </div>
       </div>
 
       {/* Price Cartouche & Fast Action */}
-      <div className="mt-2 flex flex-col items-center gap-1.5">
-        <div className="rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C5A059] px-3 py-0.5 text-center shadow">
-          <span className="font-serif text-xs font-extrabold text-black">
+      <div className="mt-2.5 flex flex-col items-center gap-1.5">
+        <div className="rounded-full border-2 border-[#D4AF37] bg-[#D4AF37] px-4 py-1 text-center shadow">
+          <span className="font-serif text-base sm:text-lg font-black text-[#041812]">
             {formatPrice(price)}
           </span>
         </div>

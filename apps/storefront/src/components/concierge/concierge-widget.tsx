@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, X, Send, Bot, User, MessageCircle, ShieldAlert } from 'lucide-react';
 import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
+import { buildLedgerReply } from '../../data/knowledge-ledger';
 
 interface Message {
   sender: 'user' | 'agent';
@@ -23,7 +24,7 @@ export function ConciergeWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'agent',
-      text: 'Salam Alaykum! I am Crown Concierge, your personal guide to pure Arabian fragrances. How may I assist your olfactory journey today?',
+      text: 'Salam Alaykum! I am Crown Concierge. How can I help you pick a perfume or attar today?',
       specialist: 'Concierge Specialist',
     },
   ]);
@@ -43,62 +44,16 @@ export function ConciergeWidget() {
     setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInput('');
 
-    // Rule-based Guarded Agent Specialist Dispatcher
     setTimeout(() => {
-      const lower = text.toLowerCase();
-      let reply: Message;
-
-      if (lower.includes('combo') || lower.includes('786') || lower.includes('offer')) {
-        reply = {
-          sender: 'agent',
-          specialist: 'Concierge Specialist',
-          text: 'Our signature special is the *Arabic Combo: 3 Attar 10ml for just ₹786* (featuring Ameer Al Oud, Zohrana, Shaya, and more). We also offer the *Saudi Combo (3 × 5ml @ ₹550)* and *Crown Mini (any 3 × 10ml perfumes @ ₹399)*. Fancy bottle presentation is ₹50 extra.',
-          recommendationSlug: 'premium-attar-combo-3-attar-10ml',
-        };
-      } else if (lower.includes('spiritual') || lower.includes('kaaba') || lower.includes('prayer') || lower.includes('keswa') || lower.includes('kiswah') || lower.includes('aswad')) {
-        reply = {
-          sender: 'agent',
-          specialist: 'Spiritual Fragrance Specialist',
-          text: 'For sacred ceremonies and prayers, we recommend *Hajre Aswad* (₹300) and *Kiswah* (₹300 - Taif rose, aged Dehn Al Oud & black musk).',
-          recommendationSlug: 'hajre-aswad-attar-10ml',
-        };
-      } else if (lower.includes('hawas') || lower.includes('summer') || lower.includes('fresh') || lower.includes('ultra') || lower.includes('aqua') || lower.includes('legend') || lower.includes('cr')) {
-        reply = {
-          sender: 'agent',
-          specialist: 'Haute Parfumerie Specialist',
-          text: 'For fresh projection and all-day compliments: *Hawas Al-Bahr* (₹700 - oceanic plum & ambergris), *Ultra Seduction* (₹650 - magnetic dark vanilla & spicy woods), and *Crown Legend No. 7* (₹500 - sporty cedar & bergamot).',
-          recommendationSlug: 'hawas-al-bahr-perfume-50ml',
-        };
-      } else if (lower.includes('oud') || lower.includes('ameer') || lower.includes('white oud') || lower.includes('purple')) {
-        reply = {
-          sender: 'agent',
-          specialist: 'Arabian Attar Specialist',
-          text: '*Ameer Al Oudh* (₹300) is our most beloved caramel wood & amber attar. If you prefer a creamy clean scent, try *Al-Oudh Al-Abyad* (White Oud, ₹350), or *Al-Oudh Al-Banafsaj* (Purple Oud, ₹300) for spiced plum richness.',
-          recommendationSlug: 'ameer-al-oud-attar-10ml',
-        };
-      } else if (lower.includes('imperial') || lower.includes('crown special') || lower.includes('signature')) {
-        reply = {
-          sender: 'agent',
-          specialist: 'House Masterpiece Specialist',
-          text: '*Crown Imperial 786* (₹786) is our ultimate house creation. Formulated with Kashmiri saffron, Taif rose petals, and aged Cambodian agarwood with luxury in every spray.',
-          recommendationSlug: 'crown-imperial-786-perfume-50ml',
-        };
-      } else if (lower.includes('refund') || lower.includes('discount') || lower.includes('price')) {
-        reply = {
-          sender: 'agent',
-          specialist: 'Security Auditor & Governance Gate',
-          text: 'Guardrail Policy: As Crown Agent v1, I am strictly prohibited from autonomously modifying prices or issuing refunds. All prices are fixed to the official menu card (from ₹300 to ₹800). For order assistance, connect directly to our WhatsApp desk at 9825140115.',
-        };
-      } else {
-        reply = {
-          sender: 'agent',
-          specialist: 'Concierge Specialist',
-          text: 'Salam Alaykum! Welcome to Crown Perfume & Attar. We offer 13 spray perfumes (50ml), 11 pure attars (10ml), Crown Mini (3 × 10ml @ ₹399), Saudi Combo (₹550), and Arabic Combo (₹786). Fancy bottle is ₹50 extra. How can I guide your selection today?',
-        };
-      }
-
+      const result = buildLedgerReply(text);
+      const reply: Message = {
+        sender: 'agent',
+        specialist: result.specialist,
+        text: result.text,
+        recommendationSlug: result.recommendationSlug,
+      };
       setMessages((prev) => [...prev, reply]);
-    }, 500);
+    }, 180);
   };
 
   return (

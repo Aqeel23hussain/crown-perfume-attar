@@ -6,36 +6,10 @@ import { MessageCircle, Sparkles, ChevronLeft, ChevronRight, Pause, Play, Crown 
 import { useReducedMotion } from '@crown/motion-system';
 import { ThreeDTiltCard } from './three-d-tilt-card';
 
-const MOTES = Array.from({ length: 28 }, (_, i) => ({
-  id: i,
-  left: `${(i * 17 + 5) % 96}%`,
-  top: `${(i * 23 + 9) % 90}%`,
-  size: 2 + (i % 4) * 1.2,
-  duration: 5 + (i % 5) * 1.6,
-  delay: (i % 7) * 0.45,
-}));
-
 export function AmbientGoldMotion() {
-  const reduced = useReducedMotion();
-
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Lightweight Apple-style ambient radial spotlight (zero continuous repaint) */}
-      <div className="absolute -top-36 left-1/2 h-[640px] w-[1040px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.22)_0%,rgba(16,185,129,0.06)_48%,rgba(4,24,18,0)_74%)]" />
-
-      {/* Single subtle GPU-composited arabesque ring */}
-      {!reduced && (
-        <motion.svg
-          viewBox="0 0 400 400"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
-          style={{ willChange: 'transform' }}
-          className="absolute -right-32 -top-12 h-[480px] w-[480px] opacity-15"
-        >
-          <circle cx="200" cy="200" r="185" fill="none" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="6 8" />
-          <circle cx="200" cy="200" r="150" fill="none" stroke="#C5A059" strokeWidth="0.6" strokeDasharray="2 10" />
-        </motion.svg>
-      )}
+      <div className="absolute -top-36 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.16)_0%,rgba(4,24,18,0)_72%)]" />
     </div>
   );
 }
@@ -43,7 +17,7 @@ export function AmbientGoldMotion() {
 const MARQUEE_ITEMS = [
   '👑 100% ORIGINAL FORMULATIONS',
   '✦ ALCOHOL-FREE CONCENTRATED ATTARS',
-  '✦ ₹300 – ₹800 ATELIER DIRECT',
+  '✦ ₹300 – ₹800 DIRECT SHOP PRICES',
   '✦ ₹786 AUSPICIOUS 3-ATTAR TRIO',
   '✦ PAN-INDIA INSURED DISPATCH',
   '✦ WHATSAPP CONCIERGE: 9825140115',
@@ -90,7 +64,7 @@ const REEL_SLIDES: ReelSlide[] = [
   },
   {
     id: 'combo-786-box',
-    tag: 'Authentic Atelier Presentation',
+    tag: 'Signature Combo Offer',
     title: 'Arabic Combo — Buy 3 × 10ml Attars @ ₹786',
     arabicTitle: 'عرض التاج الخاص ٧٨٦',
     subtitle: 'Featuring Ameer Al Oud, Zohrana, and Shaya in our signature 3-attar combo offer.',
@@ -113,9 +87,9 @@ const REEL_SLIDES: ReelSlide[] = [
     tag: 'Flagship Extrait Reserve',
     title: 'Crown Imperial 786 Reserve',
     arabicTitle: 'تاج إمبريال ٧٨٦',
-    subtitle: 'Aged Kashmiri saffron, Taif rose, and pure Dehn Al Oud crystal-bottled at our Gujarat atelier.',
+    subtitle: 'Aged Kashmiri saffron, Taif rose, and Dehn Al Oud crystal-bottled in Ahmedabad, Gujarat.',
     priceLabel: '₹786 Signature Reserve',
-    imageUrl: '/brand/hero-flacon.jpg',
+    imageUrl: '/products/crown-imperial-786.jpg',
     waText: 'Hello Crown Perfume & Attar, I would like to enquire about Crown Imperial 786 Reserve.',
   },
 ];
@@ -137,7 +111,7 @@ export function MotionAtelierReel() {
 
   return (
     <section
-      aria-label="Crown Atelier Motion Showcase"
+      aria-label="Crown Featured Highlights"
       className="relative overflow-hidden border-b border-[#C5A059]/25 bg-gradient-to-b from-[#041812] via-[#06231A] to-[#03120d] py-16 sm:py-24"
     >
       {/* Subtle radial crown spotlight */}
@@ -148,10 +122,10 @@ export function MotionAtelierReel() {
           <div>
             <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
               <Crown className="h-3.5 w-3.5" />
-              <span>Royal Atelier Motion Gallery • Authentic Photography</span>
+              <span>Featured Offers &amp; Combos</span>
             </span>
             <h2 className="mt-1 font-serif text-3xl sm:text-5xl font-bold text-gold-foil">
-              Crafted in Our Gujarat Atelier
+              Shop Highlights
             </h2>
           </div>
 
@@ -255,7 +229,7 @@ export function MotionAtelierReel() {
                 {/* Clickable Royal Thumbnail Strip */}
                 <div className="pt-3 border-t border-[#C5A059]/20">
                   <p className="text-[10px] uppercase tracking-widest text-[#D4AF37]/70 mb-2.5">
-                    Select Atelier Highlight
+                    Select Highlight
                   </p>
                   <div className="flex items-center gap-3 overflow-x-auto pb-1">
                     {REEL_SLIDES.map((s, i) => (

@@ -53,7 +53,7 @@ export const PRODUCT_REELS: ProductReel[] = [
     title: '8 Iconic Perfumes Ultimate Collection',
     caption: 'Khushbu jo aapki pehchan bane — explore our eight iconic signature perfumes.',
     productHighlight: '50ml Signature Lineup',
-    posterImage: '/brand/hero-flacon.jpg',
+    posterImage: '/products/crown-imperial-786.jpg',
     reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgXCKvmu77Z/',
     waText: 'Hello Crown Perfume & Attar, I would like to enquire about your 8 Iconic Perfumes collection.',
   },
