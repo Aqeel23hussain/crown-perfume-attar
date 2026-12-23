@@ -5,25 +5,41 @@ export const dynamic = 'force-static';
 
 export function GET() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app';
+  const byCategory = (category: string) =>
+    SIGNATURE_FRAGRANCES.filter((item) => item.product.category === category);
+  const priceRange = (items: typeof SIGNATURE_FRAGRANCES) => {
+    const prices = items.flatMap((item) => item.variants.map((variant) => Math.round(variant.priceInPaise / 100)));
+    return {
+      count: items.length,
+      minINR: prices.length ? Math.min(...prices) : null,
+      maxINR: prices.length ? Math.max(...prices) : null,
+    };
+  };
+
+  const perfumes = byCategory('perfume_50ml');
+  const attars = byCategory('attar_10ml');
+  const combos = byCategory('combo_offer');
 
   const payload = {
     entity: {
       name: 'Crown Perfume & Attar',
       description:
-        'Crown Perfume & Attar is a fragrance house in Ahmedabad, Gujarat offering alcohol-free attars (₹300–₹550) and 50ml spray perfumes (₹500–₹800) via WhatsApp enquiry.',
+        'A fragrance house in Ahmedabad, Gujarat offering perfumes and attar products through WhatsApp-first enquiries. Displayed prices are indicative; availability, final price and delivery terms are confirmed by the owner.',
       location: 'Ahmedabad, Gujarat, India',
       whatsapp: '+91-9825140115',
       call: '+91-9825140115',
       instagram: 'https://www.instagram.com/saiyedfaizan23/',
       website: baseUrl,
       businessModel: 'whatsapp-enquiry-only',
-      updated: '2026-12-20',
+      updated: new Date().toISOString().slice(0, 10),
     },
     ranges: {
-      perfumes50ml: { minINR: 500, maxINR: 800, count: SIGNATURE_FRAGRANCES.filter((i) => i.product.category === 'perfume_50ml').length },
-      attars: { minINR: 300, maxINR: 550, count: SIGNATURE_FRAGRANCES.filter((i) => i.product.category === 'attar_10ml').length },
-      combo786INR: 786,
-      islamicTrio5mlINR: 550,
+      perfumes50ml: priceRange(perfumes),
+      attars: priceRange(attars),
+      comboOffers: combos.map((item) => ({
+        name: item.product.posterName,
+        priceINR: Math.round((item.variants[0]?.priceInPaise ?? 0) / 100),
+      })),
     },
     products: SIGNATURE_FRAGRANCES.map((item) => ({
       id: item.product.id,
@@ -38,16 +54,16 @@ export function GET() {
     })),
     faqs: [
       {
-        q: 'What is the price of perfumes and attars at Crown Perfume & Attar?',
-        a: '50ml spray perfumes range from ₹500 to ₹800. Alcohol-free concentrated attars range from ₹300 to ₹550. The 3-Attar Gift Box is ₹786 and the 5ml Islamic Attar Trio is ₹550.',
+        q: 'How do I enquire about a product?',
+        a: 'Select items on the website and tap Enquire via WhatsApp (+91 9825140115). The owner confirms current availability, final price, delivery options and charges, and payment terms directly.',
       },
       {
-        q: 'How do I buy from Crown Perfume & Attar?',
-        a: 'Select items on the website and tap "Enquire via WhatsApp" (+91 9825140115). Availability, final price, payment method, and Pan-India delivery are confirmed directly on WhatsApp.',
+        q: 'How is delivery arranged?',
+        a: 'Delivery availability, supported locations, charges and dispatch timeline are confirmed by the owner on WhatsApp. The website does not promise nationwide delivery.',
       },
       {
-        q: 'Are Crown attars alcohol-free?',
-        a: 'Yes. All Crown concentrated attar oils are 100% alcohol-free and suitable for daily wear and prayer.',
+        q: 'How can I confirm product formulation or usage details?',
+        a: 'Contact the owner on WhatsApp for product-specific formulation, ingredients and usage information before purchase.',
       },
     ],
   };
