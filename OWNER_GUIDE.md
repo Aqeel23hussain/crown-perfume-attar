@@ -24,13 +24,15 @@ Changes to catalogue content currently require a source-code change, review, tes
 
 The separate owner console is reserved under `apps/admin` but is not implemented. Do not re-enable public admin routes until real authentication, authorization, durable storage and audit logs exist.
 
-## 3. Contact details and discounts
+## 3. Contact details, combo and delivery terms
 
 The current WhatsApp destination is defined by `WA_NUMBER` in `packages/commerce-domain/src/index.ts`. The call link is separately defined in `apps/storefront/src/components/enquiry-bag-modal.tsx`.
 
 These values are duplicated business configuration and must be confirmed with the owner before changing or centralizing them.
 
-The enquiry discount codes `MADINA10`, `ROYAL15` and `CROWN20` are code-defined. Confirm that the owner still authorizes each offer before promoting it publicly.
+The current three-attar gift-set price is read from the single `combo_offer` catalogue entry. Its selection rule is centralized as `ATTAR_COMBO_RULES` in the commerce domain; the owner must confirm the eligible products and rule before the offer is promoted.
+
+The website does not calculate shipping charges, promise free delivery, apply coupon discounts or guarantee nationwide delivery. The owner confirms supported locations, delivery charges, dispatch timeline and any offer-specific terms directly on WhatsApp.
 
 ## 4. Environment and deployment
 
