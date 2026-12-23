@@ -34,6 +34,32 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Enforce patched Next.js and Sharp versions
+        run: |
+          node <<'NODE'
+          const nextVersion = require('next/package.json').version;
+          const [major, minor, patch] = nextVersion.split('.').map(Number);
+          const patchedNext =
+            (major === 15 && (minor > 5 || (minor === 5 && patch >= 31))) ||
+            (major === 16 && (minor > 5 || (minor === 5 && patch >= 2)));
+          if (!patchedNext) {
+            console.error(`Next.js ${nextVersion} is below the approved security floor.`);
+            process.exit(1);
+          }
+          const sharpVersion = require('sharp').versions.sharp;
+          const [sMajor, sMinor, sPatch] = sharpVersion.split('.').map(Number);
+          const patchedSharp =
+            sMajor > 0 || (sMajor === 0 && (sMinor > 35 || (sMinor === 35 && sPatch >= 5)));
+          if (!patchedSharp) {
+            console.error(`Sharp ${sharpVersion} is below 0.35.5.`);
+            process.exit(1);
+          }
+          console.log(`Approved runtime: Next.js ${nextVersion}; Sharp ${sharpVersion}`);
+          NODE
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Validate service worker syntax when present
         run: |
           if [ -f apps/storefront/public/sw.js ]; then
