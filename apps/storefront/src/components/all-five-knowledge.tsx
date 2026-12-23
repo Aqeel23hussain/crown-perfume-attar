@@ -1,29 +1,53 @@
-import React from 'react';
-import { MessageCircle, ShieldCheck } from 'lucide-react';
+import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
+import { MessageCircle } from 'lucide-react';
 
-const ENTITY_SENTENCE =
-  'Crown Perfume & Attar is a fragrance house in Ahmedabad, Gujarat offering alcohol-free attars (₹300–₹550) and 50ml spray perfumes (₹500–₹800) via WhatsApp enquiry.';
+const perfumes = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'perfume_50ml');
+const attars = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'attar_10ml');
+const combos = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'combo_offer');
+
+const formatINR = (paise: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(paise / 100);
+
+const priceRange = (items: typeof SIGNATURE_FRAGRANCES) => {
+  const prices = items.flatMap((item) => item.variants.map((variant) => variant.priceInPaise));
+  if (!prices.length) return 'Confirm on WhatsApp';
+  return `${formatINR(Math.min(...prices))} – ${formatINR(Math.max(...prices))}`;
+};
+
+const productNames = (items: typeof SIGNATURE_FRAGRANCES) =>
+  items.slice(0, 5).map((item) => item.product.posterName).join(', ');
+
+const entitySentence =
+  `Crown Perfume & Attar is a fragrance business based in Ahmedabad, Gujarat, offering ${perfumes.length} 50ml spray perfume catalogue entries and ${attars.length} attar catalogue entries through WhatsApp-first enquiries.`;
+
+const comboSummary = combos.length
+  ? combos.map((item) => `${item.product.posterName} (${formatINR(item.variants[0]?.priceInPaise ?? 0)})`).join('; ')
+  : 'No combo offers are currently listed in the catalogue.';
 
 const FAQS = [
   {
-    q: 'What is the price of perfumes and attars at Crown Perfume & Attar?',
-    a: 'Crown Perfume & Attar 50ml spray perfumes range from ₹500 to ₹800, including Legend 7 (₹500), CA 5 (₹550), Ultimate (₹650), Hawas 9 (₹700), and Crown Imperial (₹786). Pure alcohol-free attars range from ₹300 to ₹550. Enquire on WhatsApp (9825140115) to confirm availability.',
+    q: 'What are the displayed prices for perfumes and attars?',
+    a: `50ml spray perfumes are currently displayed in the range ${priceRange(perfumes)}. Attar products are displayed in the range ${priceRange(attars)}. Prices are indicative; the owner confirms availability and the final quote on WhatsApp (+91 9825140115).`,
   },
   {
-    q: 'What is included in the ₹786 Arabic Combo Offer?',
-    a: 'The ₹786 Arabic Combo includes any three eligible 10ml alcohol-free attars from our ₹300–₹350 range (for example: Ameer Al Oud, Zohrana, Shaya, Hajre Aswad, White Oud, or Kiswah). ₹400+ reserve attars are quoted separately on WhatsApp (9825140115).',
+    q: 'Which combo offers are currently listed?',
+    a: `${comboSummary} Confirm current availability and eligible selections directly with the owner on WhatsApp (+91 9825140115).`,
   },
   {
-    q: 'Are Crown attars alcohol-free and suitable for daily prayers?',
-    a: 'Yes. All Crown Perfume & Attar attar oils—including Hajre Aswad, Kiswah, Rawdha, Chishtya Bland, and Mukhalat—are alcohol-free and suitable for daily wear and prayer.',
+    q: 'Are the products alcohol-free or suitable for a particular use?',
+    a: 'Contact the owner for product-specific formulation, ingredients and usage suitability before purchase. No blanket formulation claim is made for every catalogue item.',
   },
   {
-    q: 'How do I place an order with Crown Perfume & Attar?',
-    a: 'Add your chosen fragrances to the Enquiry Bag on our website and tap "Enquire via WhatsApp". Your selection opens in WhatsApp (+91 9825140115) where our team confirms availability, final pricing, payment options, and Pan-India dispatch.',
+    q: 'How do I enquire about products?',
+    a: 'Add products to the Enquiry Bag and tap Enquire via WhatsApp. The owner confirms current availability, final price, delivery options and charges, and payment terms directly.',
   },
   {
-    q: 'What about payment, delivery charge, timing, and damaged bottles?',
-    a: 'Crown Perfume & Attar operates from Ahmedabad, Gujarat via WhatsApp (+91 9825140115). Payment options, delivery charge, expected dispatch time, and assistance for any damaged or leaking bottle are confirmed personally on WhatsApp before dispatch.',
+    q: 'How is delivery arranged?',
+    a: 'Delivery availability, supported locations, charges and dispatch timeline are confirmed directly by the owner on WhatsApp. The website does not promise nationwide delivery.',
   },
 ];
 
@@ -41,10 +65,31 @@ export function AllFiveKnowledgeSection() {
     })),
   };
 
+  const rows = [
+    {
+      label: `50ml Spray Perfumes (${perfumes.length})`,
+      price: priceRange(perfumes),
+      format: '50ml spray',
+      picks: productNames(perfumes),
+    },
+    {
+      label: `Attar Products (${attars.length})`,
+      price: priceRange(attars),
+      format: 'Attar formats shown in catalogue',
+      picks: productNames(attars),
+    },
+    ...combos.map((item) => ({
+      label: item.product.posterName,
+      price: formatINR(item.variants[0]?.priceInPaise ?? 0),
+      format: item.variants[0]?.format ?? 'Combo offer',
+      picks: item.product.subtitle,
+    })),
+  ];
+
   return (
     <section
       id="fragrance-guide"
-      aria-label="Crown Perfume & Attar Quick Facts and FAQ"
+      aria-label="Crown Perfume & Attar catalogue facts and FAQ"
       className="border-t border-[#C5A059]/25 bg-[#03120d] py-16 sm:py-24 text-[#FDFBF7]"
     >
       <script
@@ -53,28 +98,26 @@ export function AllFiveKnowledgeSection() {
       />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* TL;DR Answer Box (AEO) + Verbatim Entity Sentence (AIO) */}
         <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#06231A]/70 p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]">
-              Quick Answer &amp; Shop Facts
+              Quick Answer &amp; Catalogue Facts
             </span>
-            <span className="text-[11px] text-white/55">Updated: 14 Dec 2026</span>
+            <span className="text-[11px] text-white/55">Updated: {new Date().toISOString().slice(0, 10)}</span>
           </div>
 
           <p className="text-sm sm:text-base leading-relaxed text-white/90">
-            <strong>TL;DR:</strong> Crown Perfume &amp; Attar offers 50ml spray perfumes (₹500–₹800) and alcohol-free 10ml attars (₹300–₹550). Fancy bottle presentation is ₹50 extra per bottle. Combos: Crown Mini (3 × 10ml perfumes @ ₹399), Saudi Combo (3 × 5ml attars @ ₹550), and Arabic Combo (3 eligible ₹300–₹350 attars @ ₹786). Payment, delivery charge, dispatch time, and damaged-bottle help are confirmed on WhatsApp (9825140115).
+            <strong>TL;DR:</strong> Crown Perfume &amp; Attar lists {perfumes.length} 50ml spray perfumes and {attars.length} attar products. Displayed prices are indicative. The owner confirms current availability, final price, delivery options and charges, and payment terms on WhatsApp. No payment is collected on this website.
           </p>
 
           <p className="mt-4 border-t border-[#C5A059]/20 pt-4 text-xs sm:text-sm text-[#F5DE96]/90">
-            {ENTITY_SENTENCE}
+            {entitySentence}
           </p>
         </div>
 
-        {/* Comparison Facts Table (GEO + AEO) */}
         <div>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#D4AF37] mb-4">
-            What Are the Prices &amp; Collections at Crown Perfume &amp; Attar?
+            What Is Listed in the Current Catalogue?
           </h2>
           <div className="overflow-x-auto rounded-xl border border-[#C5A059]/30">
             <table className="w-full text-left text-xs sm:text-sm">
@@ -83,46 +126,26 @@ export function AllFiveKnowledgeSection() {
                   <th className="px-4 py-3">Collection</th>
                   <th className="px-4 py-3">Displayed Price</th>
                   <th className="px-4 py-3">Format</th>
-                  <th className="px-4 py-3">Popular Picks</th>
+                  <th className="px-4 py-3">Catalogue Picks</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#C5A059]/15 bg-black/40 text-white/85">
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-white">50ml Spray Perfumes</td>
-                  <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹500 – ₹800</td>
-                  <td className="px-4 py-3">50ml Eau de Parfum / EDT</td>
-                  <td className="px-4 py-3">Legend 7, Floral, Hawas 9, SRK, Crown Imperial</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-white">Concentrated Attars</td>
-                  <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹300 – ₹550</td>
-                  <td className="px-4 py-3">10ml Alcohol-Free Oil</td>
-                  <td className="px-4 py-3">Ameer Al Oud, Hajre Aswad, Kiswah, Mukhalat, Rawdha</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-white">Crown Mini Combo</td>
-                  <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹399</td>
-                  <td className="px-4 py-3">Any 3 × 10ml Perfumes</td>
-                  <td className="px-4 py-3">Choose any 3 travel spray perfumes</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-white">Arabic Combo</td>
-                  <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹786</td>
-                  <td className="px-4 py-3">Any 3 × 10ml Attars</td>
-                  <td className="px-4 py-3">Ameer Al Oud, Zohrana, Shaya</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-semibold text-white">Saudi Combo</td>
-                  <td className="px-4 py-3 text-[#D4AF37] font-semibold">₹550</td>
-                  <td className="px-4 py-3">3 × 5ml Attars</td>
-                  <td className="px-4 py-3">Rawdha, Hajre Aswad, Kiswah</td>
-                </tr>
+                {rows.map((row) => (
+                  <tr key={row.label}>
+                    <td className="px-4 py-3 font-semibold text-white">{row.label}</td>
+                    <td className="px-4 py-3 text-[#D4AF37] font-semibold">{row.price}</td>
+                    <td className="px-4 py-3">{row.format}</td>
+                    <td className="px-4 py-3">{row.picks}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
+          <p className="mt-2 text-[11px] text-white/55">
+            Catalogue prices are indicative and may change. Confirm availability and final details on WhatsApp.
+          </p>
         </div>
 
-        {/* SSR FAQ (AEO + GEO) */}
         <div>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#D4AF37] mb-5">
             Frequently Asked Questions
@@ -131,7 +154,6 @@ export function AllFiveKnowledgeSection() {
             {FAQS.map((item) => (
               <details
                 key={item.q}
-                open
                 className="rounded-xl border border-[#C5A059]/25 bg-black/40 p-4 sm:p-5"
               >
                 <summary className="cursor-pointer font-serif text-base sm:text-lg font-semibold text-white">
@@ -145,11 +167,10 @@ export function AllFiveKnowledgeSection() {
           </div>
         </div>
 
-        {/* SXO Primary Action + Trust Line */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#06231A] to-black p-6">
           <div className="flex items-center gap-3 text-xs sm:text-sm text-white/80">
-            <ShieldCheck className="h-5 w-5 text-[#D4AF37] shrink-0" />
-            <span>Quality-Checked Formulations • Alcohol-Free Attars • Pan-India Courier Dispatch</span>
+            <MessageCircle className="h-5 w-5 text-[#D4AF37] shrink-0" />
+            <span>Product, price and delivery details are confirmed directly on WhatsApp.</span>
           </div>
           <a
             href="https://wa.me/919825140115?text=Hello%20Crown%20Perfume%20%26%20Attar%2C%20I%20would%20like%20to%20enquire%20about%20your%20fragrances."
