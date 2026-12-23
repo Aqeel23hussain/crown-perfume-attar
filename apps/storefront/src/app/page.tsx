@@ -224,7 +224,7 @@ export default function HomePage() {
               </p>
 
               <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-white/80">
-                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 alcohol-free attars (₹300–₹550). Fancy bottle option is ₹50 extra per bottle. Message us on WhatsApp to confirm stock, final price, and delivery across India.
+                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 attar oils (₹300–₹550). Message us on WhatsApp to confirm current availability, final price, product details and delivery options.
               </p>
 
               {/* Action Buttons */}
@@ -261,20 +261,20 @@ export default function HomePage() {
               {/* Atelier Pillars (3D Tilt + Gold Glare) */}
               <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 max-w-xl">
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
-                  <p className="font-serif text-xl font-bold text-[#D4AF37]">100%</p>
-                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Original Fragrances</p>
+                  <p className="font-serif text-xl font-bold text-[#D4AF37]">Curated</p>
+                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Fragrance Selection</p>
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
                   <p className="font-serif text-xl font-bold text-[#D4AF37]">₹300 - ₹800</p>
-                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Direct Shop Prices</p>
+                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Displayed Catalogue Range</p>
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
                   <p className="font-serif text-xl font-bold text-[#D4AF37]">₹786</p>
-                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Auspicious 3-Attar Trio</p>
+                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">3-Attar Gift Set</p>
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
-                  <p className="font-serif text-xl font-bold text-[#D4AF37]">Pan-India</p>
-                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Courier Dispatch</p>
+                  <p className="font-serif text-xl font-bold text-[#D4AF37]">WhatsApp</p>
+                  <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Owner-Confirmed Enquiry</p>
                 </ThreeDTiltCard>
               </div>
             </motion.div>
