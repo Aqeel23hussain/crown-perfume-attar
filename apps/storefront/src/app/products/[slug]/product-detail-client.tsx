@@ -107,37 +107,8 @@ export function ProductDetailClient({ slug }: { slug: string }) {
               <h2 className="font-serif text-2xl font-bold tracking-wider text-[var(--color-ivory)]">
                 {product.name}
               </h2>
-              <p className="mt-1 text-xs text-[var(--color-ivory)]/70 max-w-xs">
-                {product.origin}
-              </p>
             </div>
 
-            {/* Metrics Bar */}
-            <div className="mt-10 grid w-full grid-cols-2 gap-4 border-t border-[var(--color-gold)]/20 pt-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 text-[var(--color-gold)]">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase text-[var(--color-ivory)]/60">Longevity</span>
-                  <p className="text-xs font-bold text-[var(--color-gold)]">
-                    {product.longevityHours} Hours Endurance
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 text-[var(--color-gold)]">
-                  <Wind className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase text-[var(--color-ivory)]/60">Sillage</span>
-                  <p className="text-xs font-bold text-[var(--color-gold)]">
-                    {product.sillage}
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Information & Purchase Controls */}
@@ -166,16 +137,6 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 <span className="font-serif text-3xl font-bold text-[var(--color-gold)]">
                   {formatINR(selectedVariant.priceInPaise)}
                 </span>
-                {selectedVariant.compareAtPriceInPaise && (
-                  <span className="text-sm text-[var(--color-ivory)]/50 line-through">
-                    {formatINR(selectedVariant.compareAtPriceInPaise)}
-                  </span>
-                )}
-                {selectedVariant.compareAtPriceInPaise && (
-                  <span className="rounded bg-[#25D366]/20 px-2 py-0.5 text-xs font-semibold text-[#25D366]">
-                    Save {formatINR(selectedVariant.compareAtPriceInPaise - selectedVariant.priceInPaise)}
-                  </span>
-                )}
               </div>
               <p className="text-[11px] text-[var(--color-ivory)]/60 mt-1">
                 Displayed price is indicative. Final price, availability, and delivery charges are confirmed on WhatsApp.
@@ -190,11 +151,8 @@ export function ProductDetailClient({ slug }: { slug: string }) {
               {/* Format Selection */}
               <div className="mt-6 border-t border-[var(--color-gold)]/15 pt-5">
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)] mb-3">
-                  Select Format & Presentation
+                  Select Format
                 </label>
-                <p className="mb-3 text-[11px] text-[var(--color-ivory)]/65">
-                  Note: Fancy bottle presentation is ₹50 extra per bottle (confirmed on WhatsApp).
-                </p>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   {variants.map((v) => {
                     const isSelected = v.id === selectedVariantId;
@@ -269,13 +227,13 @@ export function ProductDetailClient({ slug }: { slug: string }) {
               {/* Direct WhatsApp & Call Ordering Options */}
               <div className="mt-3 flex w-full flex-col gap-2.5 sm:flex-row">
                 <a
-                  href={`https://wa.me/919825140115?text=${encodeURIComponent(`Hello Crown Perfume & Attar, I would like to order: ${product.name} (${selectedVariant.title}) x ${quantity} for ${formatINR(selectedVariant.priceInPaise * quantity)}.`)}`}
+                  href={`https://wa.me/919825140115?text=${encodeURIComponent(`Hello Crown Perfume & Attar, I would like to enquire about ${product.name} (${selectedVariant.title}) x ${quantity}. Please confirm current availability, final price, delivery options and charges.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#25D366]/15 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#25D366] shadow-sm hover:bg-[#25D366] hover:text-white transition-all"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Order on WhatsApp (9825140115)</span>
+                  <span>Enquire on WhatsApp (9825140115)</span>
                 </a>
                 <a
                   href="tel:+919825140115"
@@ -338,15 +296,6 @@ export function ProductDetailClient({ slug }: { slug: string }) {
                 </div>
               </div>
 
-              {/* Application Ritual */}
-              <div className="mt-6 rounded-xl border border-[var(--color-gold)]/20 bg-[var(--color-gold)]/5 p-5">
-                <h3 className="font-serif text-sm font-semibold tracking-wider text-[var(--color-gold)] mb-1">
-                  Sacred Application Ritual
-                </h3>
-                <p className="text-xs leading-relaxed text-[var(--color-ivory)]/75">
-                  {product.applicationRitual}
-                </p>
-              </div>
             </div>
           </div>
         </div>
