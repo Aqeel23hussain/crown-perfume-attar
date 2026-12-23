@@ -60,7 +60,7 @@ The GitHub Actions workflow runs tests, TypeScript checks, production build, ful
 
 The current production deployment has not been migrated by this repository cleanup. No Cloudflare Worker, D1 database, R2 bucket or production DNS configuration is provisioned here.
 
-The static storefront build emits `apps/storefront/out`. Cloudflare Pages configuration should point to the root workspace build command and that output directory. No Cloudflare account, Worker, D1 database, R2 bucket or production DNS configuration is provisioned here. Do not add a Worker config until `apps/api` has a real entry point and customer-owned bindings.
+The static storefront build emits `apps/storefront/out`. Cloudflare Pages configuration should point to the root workspace build command and that output directory. `apps/storefront/public/_headers` configures Pages responses; root `vercel.json` preserves the same security-header policy while the existing Vercel host remains in use. No Cloudflare account, Worker, D1 database, R2 bucket or production DNS configuration is provisioned here. Do not add a Worker config until `apps/api` has a real entry point and customer-owned bindings.
 
 ## Security rules
 
