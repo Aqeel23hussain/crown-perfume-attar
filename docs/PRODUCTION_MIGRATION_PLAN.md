@@ -99,6 +99,10 @@ The hardening branch pins Next.js to 15.5.31, PostCSS to 8.5.35, semver to 7.8.6
 6. Rotate any real credential ever committed; removing it from Git does not revoke it.
 7. Keep the repository private if source/IP confidentiality is required, while recognizing that public browser code remains visible.
 
+## Owner content and compliance sign-off
+
+Before production, obtain owner approval for business identity/contact details, product names and images, formulation/ingredient claims, authenticity claims, prices and combo eligibility, live stock, delivery coverage/charges/timelines, packaging promises, testimonial permissions, refund/return terms and tax/invoice wording. Old code or research notes are not evidence that a claim is true.
+
 ## PWA release gate
 
 Draft PR #1 now includes 192px and 512px raster icons, a 180px Apple touch icon, and a service worker that excludes private routes and responses marked private/no-store/no-cache. CI checks its syntax and icon assets. It still needs real Android/iOS installation, offline fallback, update lifecycle and cache-cleanup tests. Persistent offline enquiry-bag storage is not implemented. The enquiry bag must never be represented as a confirmed order.
