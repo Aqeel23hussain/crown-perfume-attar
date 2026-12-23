@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+
+export const dynamic = 'force-static';
 import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
 
 export default function sitemap(): MetadataRoute.Sitemap {

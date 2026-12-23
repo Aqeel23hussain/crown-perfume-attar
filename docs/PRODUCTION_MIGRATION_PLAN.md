@@ -10,17 +10,17 @@ This fits the current WhatsApp-first business model. Product browsing should not
 
 ## Current repository audit
 
-- Monorepo currently contains one real application: apps/storefront. No independently deployed backend app exists.
-- Stack: Next.js 15.1.7, React 19, TypeScript, Tailwind 4, with shared commerce-domain, design-system and motion-system packages.
+- Monorepo contains one runnable application: apps/storefront. `apps/admin` and `apps/api` are documented boundaries only; neither is a runnable app yet.
+- Stack: Next.js 15.5.31, React 19.3.1, TypeScript, Tailwind 4, with shared commerce-domain, design-system and motion-system packages.
 - Product pages already use generateStaticParams and can be generated at build time.
-- Public routes include home, product detail, design system and an enquiry-reference page.
-- API routes include AEO, analytics and orders. The orders API correctly returns 410 for the WhatsApp-first model.
+- Public routes include home, product detail, design system, `llms.txt` and a build-time AEO JSON asset.
+- The public storefront is configured for static export. Dynamic enquiry tracking, owner admin routes, analytics API and order API have been removed from this app.
 - On the main branch before this hardening PR, analytics used a process-local in-memory array, reset on cold starts, and exposed unauthenticated GET/POST handlers. This PR disables those handlers with 503 until the Worker API is secured.
 - On the main branch before this hardening PR, the admin layout treated the presence of ADMIN_AUTH_SECRET as authorization. That is not authentication. This PR makes the admin surface fail closed.
 - On the main branch, the admin orders page contained illustrative customer-like records and browser-only state changes. This PR removes those records and mutations.
 - Analytics approval actions were local UI state, not persisted approvals; they are not production workflow capabilities.
 - A legacy root wrangler.toml pointed main at a build directory instead of a Worker entry point and contained a placeholder D1 database ID. It has been removed; no deployable Cloudflare Worker configuration exists yet.
-- The PWA implementation is in draft PR #1, not merged or deployed. Its service worker should exclude /orders/ and all private/customer-specific paths from caching.
+- The PWA implementation is in draft PR #1, not merged or deployed. It caches only public home/product navigations and excludes private/customer-specific routes; real-device testing remains outstanding.
 - The current repository is public. Browser-delivered frontend code is always inspectable; privacy of the repository does not hide browser code.
 
 ## Target topology
@@ -41,25 +41,27 @@ Public browsing must not call the API on every page view. WhatsApp handoff remai
 | / | Static Pages asset |
 | /products/[slug] | Static generated product pages |
 | /design-system | Internal QA route; remove from public indexing/navigation |
-| /orders/[orderNumber] | Generic WhatsApp enquiry-reference page only; no live tracking claims |
+| /orders/[orderNumber] | Removed; no real order/enquiry tracking system exists |
 | /llms.txt | Build-time static text asset |
 | /api/aeo | Build-time static JSON asset if public content remains accurate |
-| /api/analytics | Move to Worker; batch, validate, rate-limit and protect admin readout |
-| /api/orders | Remove from frontend; keep 410 only if compatibility requires it |
-| /admin/* | Static shell at most; all data and mutations require backend authentication and authorization |
+| /api/analytics | Removed from static storefront; future validated batched ingestion belongs in Worker |
+| /api/orders | Removed; WhatsApp-first flow does not create online orders |
+| /admin/* | Removed from public app; rebuild only in separately deployed private `apps/admin` after authentication and authorization |
 
-### Static-export blockers confirmed in the current source
+### Static-export blockers — implementation status
 
-A direct `output: 'export'` switch is not safe yet. These source-level blockers must be resolved first:
+The blockers identified in the original audit have been addressed on `infra/static-storefront-export`:
 
-1. `/orders/[orderNumber]` reads an arbitrary route parameter and has no `generateStaticParams()`. Static export cannot emit an unbounded set of enquiry references. Replace it with a fixed `/enquiry` route that reads an optional reference from the query string, or remove it.
-2. `/api/analytics` has POST semantics on main. Request-dependent POST handlers cannot be exported as static files. This PR disables the route; the production endpoint belongs in the Worker.
-3. `/api/orders` has POST semantics. Remove it from the static app; if a legacy 410 response is needed, use a static page or redirect rather than a dynamic route handler.
-4. `/api/aeo` is marked `force-static` and is a candidate for build-time JSON output, subject to verifying the generated artifact.
-5. `apps/storefront/next.config.ts` defines `headers()`. Next.js static export does not apply this function; move security headers to a Cloudflare Pages `_headers` file or Worker response policy.
-6. The current `next/image` configuration uses the default optimizer. Static export needs `images.unoptimized: true` or a custom static-compatible loader.
-7. `wrangler.toml` is not a valid deployment recipe for the proposed Pages site: its Worker `main` points at a Next build directory and its D1 identifier is a placeholder. Do not deploy from it. Configure Pages build output separately and create a real Worker config only for `apps/api`.
-8. The PWA service worker must not cache `/orders/`, admin, API, authentication or any response carrying `Cache-Control: no-store`.
+1. Removed the unbounded `/orders/[orderNumber]` route because no persistent order/enquiry tracking exists.
+2. Removed the disabled POST-capable analytics and orders handlers from the public app. Future analytics ingestion belongs in the Worker.
+3. Kept `/api/aeo` as a GET-only `force-static` route so it can be emitted as a static JSON asset.
+4. Enabled `output: 'export'` and removed unsupported `headers()` configuration.
+5. Set `images.unoptimized: true` for static hosting.
+6. Added Cloudflare Pages `_headers` for security headers, immutable Next static assets, safe image caching, service-worker revalidation and explicit content types for AEO JSON and `llms.txt`.
+7. Removed the old public admin pages. The private owner console is reserved under `apps/admin`; no admin implementation is deployed.
+8. Added automated tests that fail if dynamic/private routes are reintroduced into the public storefront.
+
+The static build still needs a green CI run on this branch and inspection of the generated `out/` artifacts before it is accepted for staging.
 
 Product route `/products/[slug]` already has `generateStaticParams()` and is the right static-generation pattern.
 
@@ -99,7 +101,7 @@ The hardening branch pins Next.js to 15.5.31, PostCSS to 8.5.35, semver to 7.8.6
 
 ## PWA release gate
 
-Draft PR #1 is not yet production-ready. Add 192px and 512px raster icons plus an Apple touch icon; exclude /admin/, /api/, /orders/, auth paths and private/no-store responses from caching; test offline fallback, update lifecycle, cache cleanup, and Android/iOS installation on real devices. The enquiry bag must never be represented as a confirmed order.
+Draft PR #1 now includes 192px and 512px raster icons, a 180px Apple touch icon, and a service worker that excludes private routes and responses marked private/no-store/no-cache. CI checks its syntax and icon assets. It still needs real Android/iOS installation, offline fallback, update lifecycle and cache-cleanup tests. Persistent offline enquiry-bag storage is not implemented. The enquiry bag must never be represented as a confirmed order.
 
 ## Execution order
 

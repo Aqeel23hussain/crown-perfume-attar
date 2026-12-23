@@ -90,6 +90,20 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Verify static export artifacts when export mode is enabled
+        run: |
+          if grep -q "output: 'export'" apps/storefront/next.config.ts; then
+            find apps/storefront/out -maxdepth 4 -type f | sort | head -100
+            test -s apps/storefront/out/index.html
+            test -s apps/storefront/out/llms.txt
+            test -s apps/storefront/out/robots.txt
+            test -s apps/storefront/out/sitemap.xml
+            test -s apps/storefront/out/_headers
+            test -n "$(find apps/storefront/out/api -type f -print -quit)"
+            test -n "$(find apps/storefront/out/products -name '*.html' -print -quit)"
+          fi
+
+
   secrets:
     name: Full-history secret scan
     runs-on: ubuntu-latest
