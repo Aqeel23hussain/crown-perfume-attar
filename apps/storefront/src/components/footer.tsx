@@ -111,7 +111,7 @@ export function Footer() {
               </div>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-[var(--color-ivory)]/75">
-              Original Fragrance For Every Moment. Crown Perfume & Attar brings you pure concentrated attars and exquisite luxury perfumes crafted with devotion, high longevity, and accessible pricing.
+              Original Fragrance For Every Moment. Crown Perfume & Attar brings you concentrated attars and exquisite luxury perfumes with a range of fragrance profiles and displayed catalogue prices.
             </p>
 
             <div className="mt-4 text-xs text-[var(--color-gold)]/90 font-serif italic">
@@ -202,7 +202,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/products/premium-attar-combo-3-attar-10ml" className="font-semibold text-[var(--color-gold)] hover:underline">
-                  ★ Majlis-e-Crown 3-Attar Trio (₹786)
+                  ★ 3-Attar Gift Set
                 </Link>
               </li>
             </ul>
