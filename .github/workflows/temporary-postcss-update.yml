@@ -49,3 +49,5 @@ jobs:
           git add package-lock.json
           git commit -m "fix(deps): lock patched PostCSS and semver versions"
           git push origin HEAD:deps/postcss-semver-security
+
+# Trigger lockfile resolution after the workflow was added.
