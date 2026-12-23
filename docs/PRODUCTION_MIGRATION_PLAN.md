@@ -15,10 +15,10 @@ This fits the current WhatsApp-first business model. Product browsing should not
 - Product pages already use generateStaticParams and can be generated at build time.
 - Public routes include home, product detail, design system and an enquiry-reference page.
 - API routes include AEO, analytics and orders. The orders API correctly returns 410 for the WhatsApp-first model.
-- Analytics currently uses a process-local in-memory array. It is not durable and resets on cold starts. Its POST and GET handlers have no demonstrated rate limiting or admin authentication.
-- Admin layout only checks whether ADMIN_AUTH_SECRET exists. It does not authenticate a user. If the variable is configured, the admin page renders for any visitor.
-- Admin orders page contains hard-coded sample names, phone-number-shaped values and fake order states. Its actions only change browser state; there is no persistent order system.
-- Analytics approval actions are also local UI state, not persisted approvals.
+- On the main branch before this hardening PR, analytics used a process-local in-memory array, reset on cold starts, and exposed unauthenticated GET/POST handlers. This PR disables those handlers with 503 until the Worker API is secured.
+- On the main branch before this hardening PR, the admin layout treated the presence of ADMIN_AUTH_SECRET as authorization. That is not authentication. This PR makes the admin surface fail closed.
+- On the main branch, the admin orders page contained illustrative customer-like records and browser-only state changes. This PR removes those records and mutations.
+- Analytics approval actions were local UI state, not persisted approvals; they are not production workflow capabilities.
 - The old wrangler.toml points main at a build directory instead of a Worker entry point and contains a placeholder D1 database ID. It is not a verified deployable configuration.
 - The PWA implementation is in draft PR #1, not merged or deployed. Its service worker should exclude /orders/ and all private/customer-specific paths from caching.
 - The current repository is public. Browser-delivered frontend code is always inspectable; privacy of the repository does not hide browser code.
@@ -48,7 +48,22 @@ Public browsing must not call the API on every page view. WhatsApp handoff remai
 | /api/orders | Remove from frontend; keep 410 only if compatibility requires it |
 | /admin/* | Static shell at most; all data and mutations require backend authentication and authorization |
 
-Static-export feasibility must be proven for every route. Unsupported dynamic route handlers must move to the Worker or become build-time assets. The Next.js default image optimizer must be disabled or replaced with a static-compatible image strategy.
+### Static-export blockers confirmed in the current source
+
+A direct `output: 'export'` switch is not safe yet. These source-level blockers must be resolved first:
+
+1. `/orders/[orderNumber]` reads an arbitrary route parameter and has no `generateStaticParams()`. Static export cannot emit an unbounded set of enquiry references. Replace it with a fixed `/enquiry` route that reads an optional reference from the query string, or remove it.
+2. `/api/analytics` has POST semantics on main. Request-dependent POST handlers cannot be exported as static files. This PR disables the route; the production endpoint belongs in the Worker.
+3. `/api/orders` has POST semantics. Remove it from the static app; if a legacy 410 response is needed, use a static page or redirect rather than a dynamic route handler.
+4. `/api/aeo` is marked `force-static` and is a candidate for build-time JSON output, subject to verifying the generated artifact.
+5. `apps/storefront/next.config.ts` defines `headers()`. Next.js static export does not apply this function; move security headers to a Cloudflare Pages `_headers` file or Worker response policy.
+6. The current `next/image` configuration uses the default optimizer. Static export needs `images.unoptimized: true` or a custom static-compatible loader.
+7. `wrangler.toml` is not a valid deployment recipe for the proposed Pages site: its Worker `main` points at a Next build directory and its D1 identifier is a placeholder. Do not deploy from it. Configure Pages build output separately and create a real Worker config only for `apps/api`.
+8. The PWA service worker must not cache `/orders/`, admin, API, authentication or any response carrying `Cache-Control: no-store`.
+
+Product route `/products/[slug]` already has `generateStaticParams()` and is the right static-generation pattern.
+
+Static export is deliberately preferred here over running the full Next.js server at request time. If a feature later requires server rendering or Server Actions, reassess Cloudflare Workers with the supported Next.js adapter rather than forcing it into Pages.
 
 ## Backend design
 
@@ -64,9 +79,9 @@ Create apps/api as a small Cloudflare Worker using TypeScript, a Fetch-native ro
 
 ## Capacity and cost model
 
-Cloudflare Pages static asset requests are published as free and unlimited. Cloudflare Workers Free currently includes 100,000 Worker requests/day and 10 ms CPU per invocation. D1 Free currently includes 5 million rows read/day, 100,000 rows written/day and 500 MB per database.
+Cloudflare Pages static asset requests are published as free and unlimited; the Free plan limits a site to 20,000 files and 25 MiB per individual asset. Cloudflare Workers Free includes 100,000 requests/day and 10 ms CPU per invocation. D1 Free includes 5 million rows read/day, 100,000 rows written/day and 5 GB total storage. R2 Free includes 10 GB-month storage, 1 million Class A operations and 10 million Class B operations per month, with no internet egress charge. Re-check provider limits before launch because quotas can change.
 
-These are separate limits. 100,000 visitors do not automatically mean 100,000 Worker requests, and 100,000 simultaneous users is not a promise implied by a free plan. A static site can serve large browsing traffic without invoking the API, but API bursts, D1 query latency, image payload size and third-party services still require load testing.
+These are separate limits. Static HTML, CSS, JavaScript and product-image delivery should remain on the CDN and must not invoke the Worker. 100,000 visitors do not automatically mean 100,000 Worker requests, and 100,000 simultaneous users is not a promise implied by a free plan. One Worker request per visitor would consume the full 100,000/day quota with no headroom; five analytics events per visitor would exceed it. Batch or sample analytics, and keep public browsing API-free. API bursts, D1 query latency, image payload size and third-party services still require load testing.
 
 Do not send one analytics API request per click. Batch events, cap payload sizes, sample where appropriate, and never treat client-submitted events as verified revenue.
 
