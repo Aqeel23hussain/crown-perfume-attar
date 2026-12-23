@@ -23,6 +23,7 @@ test('server-only and dynamic customer routes are not shipped in the public stor
     'apps/storefront/src/app/admin/page.tsx',
     'apps/storefront/src/app/admin/orders/page.tsx',
     'apps/storefront/src/app/admin/analytics/page.tsx',
+    'apps/storefront/src/app/design-system/page.tsx',
   ];
   for (const route of removedRoutes) assert.equal(exists(route), false, route);
 });
