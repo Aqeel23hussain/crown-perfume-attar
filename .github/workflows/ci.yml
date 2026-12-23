@@ -101,6 +101,14 @@ jobs:
             test -s apps/storefront/out/_headers
             test -n "$(find apps/storefront/out/api -type f -print -quit)"
             test -n "$(find apps/storefront/out/products -name '*.html' -print -quit)"
+            if [ -f apps/storefront/public/sw.js ]; then
+              test -s apps/storefront/out/sw.js
+              test -s apps/storefront/out/manifest.webmanifest
+              test -s apps/storefront/out/offline.html
+              test -s apps/storefront/out/crown-pwa-icon-180.png
+              test -s apps/storefront/out/crown-pwa-icon-192.png
+              test -s apps/storefront/out/crown-pwa-icon-512.png
+            fi
           fi
 
 
