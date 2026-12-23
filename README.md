@@ -51,7 +51,7 @@ npm run typecheck
 npm run build
 ```
 
-The GitHub Actions workflow runs tests, TypeScript checks, production build, full-history Gitleaks scanning, a production dependency audit, and patched Next.js/Sharp version checks. When PWA assets are present, it also checks service-worker syntax and required install icons. Dependabot checks npm and GitHub Actions dependencies weekly.
+The GitHub Actions workflow runs tests, TypeScript checks, production build, full-history Gitleaks scanning, a full dependency audit, dependency-tree validation, and patched Next.js/PostCSS/semver/Sharp version checks. When PWA assets are present, it also checks service-worker syntax and required install icons. Dependabot checks npm and GitHub Actions dependencies weekly.
 
 ## Deployment status
 
