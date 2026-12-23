@@ -34,7 +34,7 @@ test('unverified commerce rules and synthetic stock data are not reintroduced', 
   const productPage = read('apps/storefront/src/app/products/[slug]/page.tsx');
 
   assert.doesNotMatch(domain, /FREE_SHIPPING_THRESHOLD|COUPON_REGISTRY|compareAtPriceInPaise|availability: 'in_stock'/);
-  assert.doesNotMatch(productPage, /schema.org\\/InStock/);
+  assert.doesNotMatch(productPage, /InStock/);
   assert.match(pincodeChecker, /We do not simulate courier coverage/);
 });
 
