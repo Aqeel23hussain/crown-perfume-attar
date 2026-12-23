@@ -1,4 +1,5 @@
 name: Temporary Next.js security update
+# Branch bootstrap commit: trigger the guarded dependency update workflow.
 
 on:
   push:
