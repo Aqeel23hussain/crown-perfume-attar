@@ -219,7 +219,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-3 font-serif text-xl sm:text-3xl text-white/90 tracking-wide font-normal">
-                Original Fragrance For Every Moment
+                Fragrance For Every Moment
               </p>
 
               <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-white/80">
@@ -289,7 +289,7 @@ export default function HomePage() {
       {/* 1A. ROYAL GOLD MARQUEE RIBBON */}
       <RoyalMarqueeRibbon />
 
-      {/* 1B. MOTION GRAPHICS ATELIER REEL (USING NEW AUTHENTIC ASSETS) */}
+      {/* 1B. MOTION GRAPHICS ATELIER REEL (using curated product imagery) */}
       <MotionAtelierReel />
 
       {/* 1C. CATEGORIZED OFFICIAL INSTAGRAM REELS & PRODUCT VIDEOS */}
@@ -301,13 +301,13 @@ export default function HomePage() {
           {/* Section Header */}
           <div className="text-center mb-12">
             <span className="font-serif text-xs uppercase tracking-[0.25em] text-[#D4AF37]">
-              👑 Original Fragrance Menu • Direct Atelier Rates
+              👑 Crown Fragrance Menu • WhatsApp Enquiries
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-bold text-gold-foil mt-1.5">
               The Sovereign Collection
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-white/75 max-w-xl mx-auto">
-              Original Fragrance For Every Moment. No middleman markups. Every perfume and attar is bottled fresh and sealed in Gujarat by Saiyed Mohammed Faizan.
+              Fragrance For Every Moment. Explore the catalogue and contact the owner directly on WhatsApp for availability, final pricing and delivery details.
             </p>
 
             {/* Master Catalog Presentation Switcher */}
@@ -542,9 +542,9 @@ export default function HomePage() {
                           }}
                         />
 
-                        {/* Longevity Badge */}
+                        {/* Fragrance Family */}
                         <div className="absolute top-2.5 left-2.5 rounded-full bg-black/75 px-2 py-0.5 text-[9px] text-white/80 border border-white/10 backdrop-blur-md">
-                          {product.longevityHours}h+ Wear
+                          {product.olfactoryFamily}
                         </div>
 
                         {/* 3D Inspect Trigger */}
@@ -817,7 +817,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. GATEWAY TO THE 3D VIRTUAL FRAGRANCE WORLD (MADINA SHARIF HERITAGE) */}
+      {/* 4. GATEWAY TO THE 3D VIRTUAL FRAGRANCE WORLD (ARABIAN ARCHITECTURAL HERITAGE) */}
       <section className="relative py-20 sm:py-24 border-b border-[#C5A059]/30 bg-[#041812]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl border-2 border-[#D4AF37]/60 bg-[#06231A] p-8 sm:p-14 shadow-xl">
