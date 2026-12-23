@@ -211,7 +211,7 @@ export default function HomePage() {
               className="lg:col-span-7 text-left"
             >
               <span className="font-serif text-sm sm:text-base tracking-[0.26em] uppercase text-[#D4AF37] block mb-2 font-medium">
-                Ahmedabad Fragrance House • Perfumes &amp; Pure Attars
+                Ahmedabad Fragrance House • Perfumes &amp; Attars
               </span>
 
               <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-gold-foil leading-[1.02]">
@@ -383,7 +383,7 @@ export default function HomePage() {
                       : 'border border-[#C5A059]/30 bg-black/40 text-white/80 hover:bg-[#C5A059]/20 hover:text-[#D4AF37]'
                   }`}
                 >
-                  <span>10ml Pure Attars ({attars.length})</span>
+                  <span>10ml Attar Products ({attars.length})</span>
                 </button>
 
                 <a
@@ -508,7 +508,7 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* TAB 2: 10ML PURE ATTARS (9 CONCENTRATED OILS FROM CLIENT'S MENU CARD) */}
+          {/* TAB 2: 10ML ATTAR PRODUCTS (CATALOGUE-DRIVEN) */}
           {activeTab === 'attars' && (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {attars.map((item) => {
@@ -527,7 +527,7 @@ export default function HomePage() {
                           {product.arabicName}
                         </span>
                         <span className="rounded-full border border-[#C5A059]/40 bg-black/60 px-2.5 py-0.5 text-[9px] font-mono text-[#D4AF37] uppercase">
-                          10ml Pure Attar
+                          10ml Attar
                         </span>
                       </div>
 
