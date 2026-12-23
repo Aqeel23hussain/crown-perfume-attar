@@ -152,7 +152,7 @@ export default function HomePage() {
 
     addItem({
       productId: comboOffer.product.id,
-      variantId: v.id,
+      variantId: `${v.id}:${comboSlots.join('-')}`,
       productSlug: comboOffer.product.slug,
       productName: comboOffer.product.posterName,
       variantTitle: `${v.title} — ${selectedNames}`,
