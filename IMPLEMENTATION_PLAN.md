@@ -1,7 +1,7 @@
 # CROWN PERFUME & ATTAR — MASTER IMPLEMENTATION PLAN
 **Document:** `IMPLEMENTATION_PLAN.md`  
 **Date:** 2026-10-30  
-**Status:** CANONICAL EXECUTION BLUEPRINT  
+**Status:** HISTORICAL PROPOSED EXECUTION BLUEPRINT — VERIFY AGAINST CURRENT SOURCE  
 **Delivery Model:** Loop-Engineered Iterative Verification (Sprints S0 – S8)  
 
 ---
