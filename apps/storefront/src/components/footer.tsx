@@ -59,7 +59,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                Best Price
+                Displayed Prices
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
                 Displayed catalogue prices; final quote on WhatsApp
@@ -111,7 +111,7 @@ export function Footer() {
               </div>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-[var(--color-ivory)]/75">
-              Original Fragrance For Every Moment. Crown Perfume & Attar brings you concentrated attars and exquisite luxury perfumes with a range of fragrance profiles and displayed catalogue prices.
+              Fragrance For Every Moment. Crown Perfume & Attar brings you concentrated attars and exquisite luxury perfumes with a range of fragrance profiles and displayed catalogue prices.
             </p>
 
             <div className="mt-4 text-xs text-[var(--color-gold)]/90 font-serif italic">
