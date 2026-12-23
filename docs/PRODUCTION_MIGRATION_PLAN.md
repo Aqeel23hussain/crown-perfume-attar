@@ -19,7 +19,7 @@ This fits the current WhatsApp-first business model. Product browsing should not
 - On the main branch before this hardening PR, the admin layout treated the presence of ADMIN_AUTH_SECRET as authorization. That is not authentication. This PR makes the admin surface fail closed.
 - On the main branch, the admin orders page contained illustrative customer-like records and browser-only state changes. This PR removes those records and mutations.
 - Analytics approval actions were local UI state, not persisted approvals; they are not production workflow capabilities.
-- The old wrangler.toml points main at a build directory instead of a Worker entry point and contains a placeholder D1 database ID. It is not a verified deployable configuration.
+- A legacy root wrangler.toml pointed main at a build directory instead of a Worker entry point and contained a placeholder D1 database ID. It has been removed; no deployable Cloudflare Worker configuration exists yet.
 - The PWA implementation is in draft PR #1, not merged or deployed. Its service worker should exclude /orders/ and all private/customer-specific paths from caching.
 - The current repository is public. Browser-delivered frontend code is always inspectable; privacy of the repository does not hide browser code.
 
