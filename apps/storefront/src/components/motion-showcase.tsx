@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Sparkles, ChevronLeft, ChevronRight, Pause, Play, Crown } from 'lucide-react';
 import { useReducedMotion } from '@crown/motion-system';
 import { ThreeDTiltCard } from './three-d-tilt-card';
+import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
 
 export function AmbientGoldMotion() {
   return (
@@ -15,9 +16,9 @@ export function AmbientGoldMotion() {
 }
 
 const MARQUEE_ITEMS = [
-  '👑 QUALITY-CHECKED FORMULATIONS',
+  '👑 CROWN FRAGRANCE COLLECTION',
   '✦ CONCENTRATED ATTAR COLLECTION',
-  '✦ ₹300 – ₹800 DIRECT SHOP PRICES',
+  '✦ DISPLAYED CATALOGUE PRICES',
   '✦ THREE-ATTAR GIFT SET',
   '✦ DELIVERY OPTIONS CONFIRMED ON WHATSAPP',
   '✦ WHATSAPP CONCIERGE: 9825140115',
@@ -51,48 +52,38 @@ interface ReelSlide {
   waText: string;
 }
 
-const REEL_SLIDES: ReelSlide[] = [
-  {
-    id: 'islamic-trio-550',
-    tag: 'Attar Collection',
-    title: 'Saudi Combo (3 × 5ml Attars)',
-    arabicTitle: 'مجموعة العطور الإسلامية المباركة',
-    subtitle: 'Explore Rawdha, Hajre Aswad and Kiswah in the attar collection. Contact the owner to confirm product-specific formulation and details.',
-    priceLabel: '₹550 Special Offer',
-    imageUrl: '/brand/islamic-attar-trio-550.jpg',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about the Saudi Combo (Rawdha, Hajre Aswad, Kiswah) at ₹550.',
-  },
-  {
-    id: 'combo-786-box',
-    tag: 'Signature Combo Offer',
-    title: 'Arabic Combo — Buy 3 × 10ml Attars @ ₹786',
-    arabicTitle: 'عرض التاج الخاص ٧٨٦',
-    subtitle: 'Featuring Ameer Al Oud, Zohrana, and Shaya in our signature 3-attar combo offer.',
-    priceLabel: '₹786 Arabic Combo',
-    imageUrl: '/brand/arabic-combo-786.jpg',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about the Arabic Combo (Buy 3 @ ₹786).',
-  },
-  {
-    id: 'crown-mini-399',
-    tag: 'Combo For 3 Perfumes',
-    title: 'Crown Mini — Any 3 × 10ml @ ₹399',
-    arabicTitle: 'كراون ميني',
-    subtitle: 'Choose any 3 perfumes in 10ml travel bottles from our collection for just ₹399.',
-    priceLabel: '₹399 Crown Mini',
-    imageUrl: '/brand/crown-mini-399.jpg',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about the Crown Mini combo (any 3 × 10ml perfumes @ ₹399).',
-  },
-  {
-    id: 'crown-royal-flacon',
-    tag: 'Flagship Extrait Reserve',
-    title: 'Crown Imperial 786 Reserve',
-    arabicTitle: 'تاج إمبريال ٧٨٦',
-    subtitle: 'Aged Kashmiri saffron, Taif rose, and Dehn Al Oud crystal-bottled in Ahmedabad, Gujarat.',
-    priceLabel: '₹786 Signature Reserve',
-    imageUrl: '/products/crown-imperial-786.jpg',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about Crown Imperial 786 Reserve.',
-  },
-];
+const formatINR = (paise: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(paise / 100);
+
+const featuredProducts = SIGNATURE_FRAGRANCES.filter((item) => item.product.isFeatured).slice(0, 3);
+const comboOffer = SIGNATURE_FRAGRANCES.find((item) => item.product.category === 'combo_offer');
+const slideProducts = [
+  ...featuredProducts,
+  ...(comboOffer && !featuredProducts.some((item) => item.product.id === comboOffer.product.id) ? [comboOffer] : []),
+].slice(0, 4);
+
+const REEL_SLIDES: ReelSlide[] = slideProducts.map((item) => {
+  const categoryLabel =
+    item.product.category === 'perfume_50ml'
+      ? '50ml Perfume'
+      : item.product.category === 'attar_10ml'
+        ? 'Attar Product'
+        : 'Combo Offer';
+  return {
+    id: item.product.id,
+    tag: categoryLabel,
+    title: item.product.posterName,
+    arabicTitle: item.product.arabicName || item.product.posterName,
+    subtitle: item.product.subtitle,
+    priceLabel: `Displayed: ${formatINR(item.variants[0]?.priceInPaise ?? 0)}`,
+    imageUrl: item.product.imageUrl,
+    waText: `Hello Crown Perfume & Attar, I would like to enquire about ${item.product.posterName}. Please confirm availability, final price and delivery options.`,
+  };
+});
 
 export function MotionAtelierReel() {
   const [index, setIndex] = useState(0);
