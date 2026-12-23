@@ -22,7 +22,7 @@ import {
   Clock,
   Wind
 } from 'lucide-react';
-import { SIGNATURE_FRAGRANCES, type SeedProductWithVariants } from '@crown/commerce-domain';
+import { ATTAR_COMBO_RULES, SIGNATURE_FRAGRANCES, type SeedProductWithVariants } from '@crown/commerce-domain';
 import { useCart } from '../context/cart-context';
 import { RoyalMotionStage } from '../components/royal-motion-stage';
 import { RoyalMenuBoard } from '../components/royal-menu-board';
@@ -66,7 +66,7 @@ class LuxurySoundFX {
   }
 
   // Resonant Solfeggio 528Hz golden gong for combo unlocks & bag additions
-  public playAuspiciousGong() {
+  public playComboChime() {
     if (!this.enabled) return;
     this.initCtx();
     if (!this.ctx) return;
@@ -121,7 +121,7 @@ export default function HomePage() {
     const next = !soundEnabled;
     setSoundEnabled(next);
     soundFX.enabled = next;
-    if (next) soundFX.playAuspiciousGong();
+    if (next) soundFX.playComboChime();
   };
 
   const handleQuickAdd = (fragrance: SeedProductWithVariants) => {
@@ -138,7 +138,7 @@ export default function HomePage() {
       quantity: 1,
     });
     setAddedFeedbackId(fragrance.product.id);
-    soundFX.playAuspiciousGong();
+    soundFX.playComboChime();
     setTimeout(() => setAddedFeedbackId(null), 2000);
   };
 
@@ -154,23 +154,22 @@ export default function HomePage() {
       productId: comboOffer.product.id,
       variantId: v.id,
       productSlug: comboOffer.product.slug,
-      productName: `Arabic Combo (${selectedNames})`,
-      variantTitle: v.title,
+      productName: comboOffer.product.posterName,
+      variantTitle: `${v.title} — ${selectedNames}`,
       format: v.format,
       unitPriceInPaise: v.priceInPaise,
       quantity: 1,
     });
     setAddedFeedbackId(comboOffer.product.id);
-    soundFX.playAuspiciousGong();
+    soundFX.playComboChime();
     setTimeout(() => setAddedFeedbackId(null), 2200);
   };
 
-  // Calculate regular total of selected combo items
-  const regularComboTotalPaise = comboSlots.reduce((acc, id) => {
-    const attar = attars.find((a) => a.product.id === id);
-    return acc + (attar?.variants[0]?.priceInPaise ?? 0);
-  }, 0);
-  const savingsPaise = Math.max(0, regularComboTotalPaise - 78600);
+  const comboPriceInPaise = comboOffer?.variants[0]?.priceInPaise ?? 0;
+  const comboPriceLabel = comboPriceInPaise ? formatINR(comboPriceInPaise) : 'Confirm on WhatsApp';
+  const selectedComboNames = comboSlots
+    .map((id) => attars.find((a) => a.product.id === id)?.product.name)
+    .filter((name): name is string => Boolean(name));
 
   return (
     <div className="min-h-screen bg-[#041812] text-[#FDFBF7] selection:bg-[#C5A059] selection:text-black">
@@ -244,7 +243,7 @@ export default function HomePage() {
                   className="flex items-center gap-2 rounded-full border border-[#C5A059]/60 bg-[#C5A059]/15 px-6 py-4 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#C5A059]/25 hover:text-[#D4AF37] transition-all"
                 >
                   <Sparkles className="h-4 w-4 text-[#D4AF37]" />
-                  <span>3-Attar Trio (₹786)</span>
+                  <span>3-Attar Gift Set ({comboPriceLabel})</span>
                 </a>
 
                 <a
@@ -350,7 +349,7 @@ export default function HomePage() {
             <RoyalMenuBoard
               onInspect3D={setInspect3DProduct}
               onAudioChime={(freq) => soundFX.playChime(freq)}
-              onAudioGong={() => soundFX.playAuspiciousGong()}
+              onAudioGong={() => soundFX.playComboChime()}
             />
           )}
 
@@ -393,7 +392,7 @@ export default function HomePage() {
                   className="flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-all"
                 >
                   <Flame className="h-3.5 w-3.5" />
-                  <span>3-Attar Trio ₹786</span>
+                  <span>3-Attar Gift Set {comboPriceLabel}</span>
                 </a>
               </div>
 
@@ -630,19 +629,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. THE AUSPICIOUS 3-ATTAR VELVET PRESENTATION TRAY (₹786 ROYAL GIFT SET) */}
+      {/* 3. THREE-ATTAR GIFT SET BUILDER */}
       <section id="combostudio" className="relative py-20 sm:py-28 border-b border-[#C5A059]/25 bg-gradient-to-b from-black via-[#06231A] to-black">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#D4AF37]/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">
               <Flame className="h-4 w-4 text-[#D4AF37]" />
-              <span>Auspicious Sacred Offer • Same Fragrance • More Happiness</span>
+              <span>Choose Your Selection • Three-Attar Gift Set</span>
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-gold)]">
-              Arabic Combo — Build Your 3-Attar Box
+              {comboOffer?.product.posterName ?? '3-Attar Gift Set'} — Build Your Gift Set
             </h2>
             <p className="mt-3 text-sm sm:text-base font-semibold text-white/90 max-w-2xl mx-auto">
-              Select any 3 eligible 10ml attars (₹300–₹350 range) for just ₹786. ₹400+ attars are quoted separately. Fancy bottle option is ₹50 extra per bottle.
+              Choose three eligible 10ml attars from the current catalogue. The listed gift-set price is shown below; the owner confirms selected items, availability, final quote and delivery terms on WhatsApp.
             </p>
           </div>
 
@@ -702,16 +701,11 @@ export default function HomePage() {
               {/* Pricing & Live Savings Counter */}
               <div className="mt-6 flex items-center justify-between w-full max-w-lg px-2">
                 <div>
-                  <span className="text-xs font-bold text-white/80 uppercase block">Arabic Combo Price</span>
-                  <p className="font-serif text-4xl sm:text-5xl font-black text-[#D4AF37]">₹786</p>
+                  <span className="text-xs font-bold text-white/80 uppercase block">Displayed Gift Set Price</span>
+                  <p className="font-serif text-4xl sm:text-5xl font-black text-[#D4AF37]">{comboPriceLabel}</p>
                 </div>
-                <div className="text-right">
-                  <span className="text-sm font-semibold text-white/75 line-through">
-                    Regular: {formatINR(regularComboTotalPaise)}
-                  </span>
-                  <span className="block text-base font-extrabold text-emerald-400">
-                    You Save: {formatINR(savingsPaise)}!
-                  </span>
+                <div className="max-w-[12rem] text-right text-xs leading-relaxed text-white/65">
+                  Final price and eligible selections are confirmed by the owner on WhatsApp.
                 </div>
               </div>
             </div>
@@ -723,14 +717,14 @@ export default function HomePage() {
                   <span className="font-serif text-sm font-extrabold uppercase tracking-wider text-[#D4AF37]">
                     Tap an Attar for Slot #{activeSlotToSelect + 1}
                   </span>
-                  <span className="text-xs font-bold text-white/80">{attars.length} Pure Oils</span>
+                  <span className="text-xs font-bold text-white/80">{attars.length} Attar Products</span>
                 </div>
 
                 {/* Attar Grid Pills */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
                   {attars.map((attar) => {
                     const pricePaise = attar.variants[0]?.priceInPaise ?? 0;
-                    const isEligible = pricePaise <= 35000;
+                    const isEligible = pricePaise <= ATTAR_COMBO_RULES.maxUnitPriceInPaise;
                     const isAlreadySelected = comboSlots[activeSlotToSelect] === attar.product.id;
                     const isPickedElsewhere = comboSlots.some(
                       (id, idx) => idx !== activeSlotToSelect && id === attar.product.id
@@ -771,7 +765,7 @@ export default function HomePage() {
                           <div className="flex items-center justify-between gap-2 mt-0.5">
                             <span className="text-xs font-medium text-white/75 truncate">
                               {!isEligible
-                                ? 'Not in ₹786 combo'
+                                ? 'Not eligible for this gift set'
                                 : isPickedElsewhere
                                   ? 'Already in another slot'
                                   : attar.product.arabicName}
@@ -796,32 +790,26 @@ export default function HomePage() {
                   {addedFeedbackId === comboOffer?.product.id ? (
                     <>
                       <Check className="h-4 w-4" />
-                      <span>Custom Trio Added to Bag!</span>
+                      <span>Gift Set Added to Enquiry Bag!</span>
                     </>
                   ) : (
                     <>
                       <ShoppingBag className="h-4 w-4" />
-                      <span>Add Royal Trio to Bag • ₹786</span>
+                      <span>Add Gift Set to Enquiry Bag • {comboPriceLabel}</span>
                     </>
                   )}
                 </button>
 
                 <a
                   href={`https://wa.me/919825140115?text=${encodeURIComponent(
-                    `Hello Crown Perfume & Attar! I would like to order the Custom 3-Attar Royal Gift Set for ₹786 with: 1) ${
-                      attars.find((a) => a.product.id === comboSlots[0])?.product.name
-                    }, 2) ${
-                      attars.find((a) => a.product.id === comboSlots[1])?.product.name
-                    }, 3) ${
-                      attars.find((a) => a.product.id === comboSlots[2])?.product.name
-                    }.`
+                    `Hello Crown Perfume & Attar, I would like to enquire about the ${comboOffer?.product.posterName ?? '3-Attar Gift Set'} with these selections: ${selectedComboNames.join(', ')}. Please confirm availability, final price and delivery charges.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 rounded-full border border-[#25D366] bg-[#25D366]/20 px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all shadow-md"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Order on WhatsApp</span>
+                  <span>Enquire on WhatsApp</span>
                 </a>
               </div>
             </div>
