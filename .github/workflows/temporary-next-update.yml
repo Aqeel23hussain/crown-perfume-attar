@@ -1,0 +1,48 @@
+name: Temporary Next.js security update
+
+on:
+  push:
+    branches:
+      - "deps/nextjs-15-5-31"
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout dependency update branch
+        uses: actions/checkout@v4
+        with:
+          ref: deps/nextjs-15-5-31
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Upgrade to patched Next.js 15.5.31
+        run: npm install --workspace=@crown/storefront next@15.5.31 --save-exact
+
+      - name: Verify installed framework and React versions
+        run: npm ls next react react-dom
+
+      - name: Unit and domain tests
+        run: npm run test
+
+      - name: TypeScript checks
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Commit verified dependency update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/storefront/package.json package-lock.json
+          git commit -m "fix(deps): upgrade Next.js to patched 15.5.31"
+          git push origin HEAD:deps/nextjs-15-5-31
