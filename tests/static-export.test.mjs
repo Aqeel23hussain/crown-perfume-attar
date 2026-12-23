@@ -28,6 +28,16 @@ test('server-only and dynamic customer routes are not shipped in the public stor
   for (const route of removedRoutes) assert.equal(exists(route), false, route);
 });
 
+test('unverified commerce rules and synthetic stock data are not reintroduced', () => {
+  const domain = read('packages/commerce-domain/src/index.ts');
+  const pincodeChecker = read('apps/storefront/src/components/pincode-checker.tsx');
+  const productPage = read('apps/storefront/src/app/products/[slug]/page.tsx');
+
+  assert.doesNotMatch(domain, /FREE_SHIPPING_THRESHOLD|COUPON_REGISTRY|compareAtPriceInPaise|availability: 'in_stock'/);
+  assert.doesNotMatch(productPage, /schema.org\\/InStock/);
+  assert.match(pincodeChecker, /We do not simulate courier coverage/);
+});
+
 test('the public AEO endpoint is a build-time GET route only', () => {
   const route = read('apps/storefront/src/app/api/aeo/route.ts');
   assert.match(route, /dynamic\s*=\s*'force-static'/);
