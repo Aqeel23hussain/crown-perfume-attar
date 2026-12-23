@@ -8,7 +8,8 @@ Customer-facing fragrance catalogue and WhatsApp enquiry storefront.
 - Customers build an enquiry selection and hand off to the business through WhatsApp.
 - The business owner confirms availability, final price, payment method and delivery directly.
 - This repository does **not** implement online checkout, payment processing, order fulfilment or live order tracking.
-- The owner admin area and analytics API are intentionally disabled until proper server-side authentication, authorization and persistent storage are implemented.
+- The public storefront is configured for Next.js static export; it contains no public admin routes, customer/order APIs or analytics API.
+- Separate `apps/admin` and `apps/api` boundaries are documented but are not runnable applications yet.
 
 ## Technology
 
@@ -21,15 +22,17 @@ Customer-facing fragrance catalogue and WhatsApp enquiry storefront.
 
 ## Repository layout
 
-- `apps/storefront` — current customer storefront
+- `apps/storefront` — public static customer storefront
+- `apps/admin` — reserved private owner-console boundary; not implemented or deployable
+- `apps/api` — reserved backend API boundary; no Worker entry point or database binding yet
 - `packages/commerce-domain` — catalogue and commerce domain types/data
 - `packages/design-system` — shared visual components and tokens
 - `packages/motion-system` — shared motion primitives
-- `tests` — domain, money and design-token tests
+- `tests` — domain, money, design-token and static-export boundary tests
 - `docs/PRODUCTION_MIGRATION_PLAN.md` — proposed production architecture and migration gates
 - `.agents/skills` — project engineering skills and reference guidance
 
-The architecture documents describe proposed target capabilities. They are not evidence that the corresponding backend, admin, analytics, database, 3D boutique or automation systems have been implemented.
+The architecture documents describe proposed target capabilities. They are not evidence that the backend Worker, admin console, analytics, database, 3D boutique or automation systems have been implemented.
 
 ## Local development
 
@@ -57,7 +60,7 @@ The GitHub Actions workflow runs tests, TypeScript checks, production build, ful
 
 The current production deployment has not been migrated by this repository cleanup. No Cloudflare Worker, D1 database, R2 bucket or production DNS configuration is provisioned here.
 
-Do not deploy using a root Wrangler configuration: the previous placeholder file was removed because it did not describe a valid Worker entry point or real database binding. A real Worker configuration belongs beside the Worker application once that application exists.
+The static storefront build emits `apps/storefront/out`. Cloudflare Pages configuration should point to the root workspace build command and that output directory. No Cloudflare account, Worker, D1 database, R2 bucket or production DNS configuration is provisioned here. Do not add a Worker config until `apps/api` has a real entry point and customer-owned bindings.
 
 ## Security rules
 
