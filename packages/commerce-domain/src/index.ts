@@ -710,358 +710,81 @@ export interface CartSummary {
   items: CartItemProps[];
   itemCount: number;
   subtotalInPaise: number;
-  discountInPaise: number;
-  shippingInPaise: number;
-  totalInPaise: number;
-  isEligibleForFreeShipping: boolean;
-  freeShippingGapInPaise: number;
-  appliedCoupon?: string;
 }
 
-// ── Cart (Enquiry Bag) Domain Object ─────────────────────────
-const FREE_SHIPPING_THRESHOLD_PAISE = 199900; // ₹1,999
-
-const COUPON_REGISTRY: Record<string, number> = {
-  MADINA10: 10,
-  ROYAL15: 15,
-  CROWN20: 20,
-};
-
+// ── Enquiry Bag domain object ─────────────────────────────────
 export class Cart {
   private items: CartItemProps[];
-  private coupon: string | undefined;
-  private discountPercent: number;
 
-  constructor(items: CartItemProps[] = [], coupon?: string) {
-    this.items = items.map((i) => ({ ...i }));
-    this.coupon = undefined;
-    this.discountPercent = 0;
-    if (coupon) {
-      const pct = COUPON_REGISTRY[coupon.toUpperCase()];
-      if (pct !== undefined) {
-        this.coupon = coupon.toUpperCase();
-        this.discountPercent = pct;
-      }
-    }
+  constructor(items: CartItemProps[] = []) {
+    this.items = items.map((item) => ({ ...item }));
   }
 
   addItem(item: CartItemProps): void {
-    const existing = this.items.find((i) => i.variantId === item.variantId);
+    const existing = this.items.find((current) => current.variantId === item.variantId);
     if (existing) {
       existing.quantity = Math.min(existing.quantity + item.quantity, 99);
-    } else {
-      this.items.push({ ...item, quantity: Math.max(1, item.quantity) });
+      return;
     }
+
+    this.items.push({
+      ...item,
+      quantity: Math.min(99, Math.max(1, Math.floor(item.quantity))),
+    });
   }
 
   updateQuantity(variantId: string, quantity: number): void {
-    if (quantity <= 0) {
+    if (!Number.isFinite(quantity) || quantity <= 0) {
       this.removeItem(variantId);
       return;
     }
-    const item = this.items.find((i) => i.variantId === variantId);
-    if (item) {
-      item.quantity = Math.min(Math.max(1, quantity), 99);
-    }
+    const item = this.items.find((current) => current.variantId === variantId);
+    if (item) item.quantity = Math.min(99, Math.max(1, Math.floor(quantity)));
   }
 
   removeItem(variantId: string): void {
-    this.items = this.items.filter((i) => i.variantId !== variantId);
+    this.items = this.items.filter((item) => item.variantId !== variantId);
   }
 
-  applyCoupon(code: string): boolean {
-    const upper = code.toUpperCase().trim();
-    const pct = COUPON_REGISTRY[upper];
-    if (!pct) return false;
-    this.coupon = upper;
-    this.discountPercent = pct;
-    return true;
-  }
-
-  removeCoupon(): void {
-    this.coupon = undefined;
-    this.discountPercent = 0;
-  }
-
-  getSummary(): CartSummary & { appliedCoupon?: string } {
-    const subtotal = this.items.reduce(
-      (sum, i) => sum + i.unitPriceInPaise * i.quantity,
-      0
-    );
-    const discount = this.discountPercent > 0
-      ? Math.round(subtotal * this.discountPercent / 100)
-      : 0;
-    const afterDiscount = subtotal - discount;
-    const shipping = afterDiscount >= FREE_SHIPPING_THRESHOLD_PAISE ? 0 : 9900;
-    const gap = Math.max(0, FREE_SHIPPING_THRESHOLD_PAISE - afterDiscount);
-
+  getSummary(): CartSummary {
+    const items = this.items.map((item) => ({ ...item }));
     return {
-      items: this.items.map((i) => ({ ...i })),
-      itemCount: this.items.reduce((s, i) => s + i.quantity, 0),
-      subtotalInPaise: subtotal,
-      discountInPaise: discount,
-      shippingInPaise: shipping,
-      totalInPaise: afterDiscount + shipping,
-      isEligibleForFreeShipping: afterDiscount >= FREE_SHIPPING_THRESHOLD_PAISE,
-      freeShippingGapInPaise: gap,
-      appliedCoupon: this.coupon,
+      items,
+      itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
+      subtotalInPaise: items.reduce(
+        (sum, item) => sum + item.unitPriceInPaise * item.quantity,
+        0
+      ),
     };
   }
 }
 
-// ── WhatsApp message composer ────────────────────────────────
+// ── WhatsApp enquiry message composer ────────────────────────
 const WA_NUMBER = '919825140115';
 
 export function composeEnquiryWhatsAppMessage(summary: CartSummary): string {
-  const fmt = (p: number) =>
-    new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0,
-    }).format(p / 100);
-
   const itemLines = summary.items
     .map(
       (item) =>
-        `• ${item.productName} — ${item.variantTitle} × ${item.quantity} (Displayed: ${fmt(item.unitPriceInPaise * item.quantity)})`
+        `• ${item.productName} — ${item.variantTitle} × ${item.quantity} (Displayed: ${formatINR(item.unitPriceInPaise * item.quantity)})`
     )
     .join('\n');
 
-  const lines: string[] = [
+  return [
     'Hello Crown Perfume & Attar 👑',
     '',
     'I would like to enquire about the following items:',
     '',
     itemLines,
     '',
-    '📋 *Summary (Displayed Prices):*',
-    `• Items Subtotal: ${fmt(summary.subtotalInPaise)}`,
-  ];
-
-  if (summary.discountInPaise > 0) {
-    lines.push(`• Promo Discount: -${fmt(summary.discountInPaise)}`);
-  }
-  lines.push(
-    `• Shipping Estimate: ${summary.shippingInPaise === 0 ? 'FREE (Pan-India)' : fmt(summary.shippingInPaise)}`
-  );
-  lines.push(`• *Estimated Total: ${fmt(summary.totalInPaise)}*`);
-  lines.push('');
-  lines.push(
-    '⚠️ _Note: Displayed prices are indicative. Please confirm final price, availability, delivery timeline, payment options and terms._'
-  );
-
-  return lines.join('\n');
+    `Displayed item subtotal: ${formatINR(summary.subtotalInPaise)}`,
+    '',
+    'Please confirm current availability, final price, delivery options and charges, dispatch timeline, payment method and terms.',
+    'Displayed prices are indicative. This is an enquiry only; no order or payment is confirmed on the website.',
+  ].join('\n');
 }
 
 export function buildWhatsAppEnquiryURL(summary: CartSummary): string {
   const message = composeEnquiryWhatsAppMessage(summary);
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
-
-// ── Order type (kept for domain completeness — not used in website) ──
-export interface Order {
-  id: string;
-  orderNumber: string;
-  status: 'ENQUIRY_SENT';
-}
-
-// ── Analytics / World Events (privacy-conscious, in-memory) ──────────
-export interface WorldEvent {
-  id: string;
-  sessionId: string;
-  eventName:
-    | 'WORLD_ENTRY'
-    | 'ZONE_NAVIGATED'
-    | 'PRODUCT_INSPECTED'
-    | 'CART_ITEM_ADDED'
-    | 'WHATSAPP_ENQUIRY_OPENED'
-    | 'CHECKOUT_INITIATED'
-    | 'ORDER_COMPLETED'
-    | 'COMBO_CUSTOMIZED'
-    | string;
-  zoneId?: string;
-  productId?: string;
-  productSlug?: string;
-  amountInPaise?: number;
-  durationSeconds?: number;
-  deviceClass?: 'desktop' | 'mobile' | 'tablet';
-  navigationMethod?: string;
-  payload?: Record<string, unknown>;
-  timestamp: string;
-}
-
-export interface ZoneMetrics {
-  zoneId: string;
-  visits: number;
-  avgDwellSeconds: number;
-  productInspections: number;
-  conversions: number;
-}
-
-export interface CrownStoreIntelligence {
-  totalSessions: number;
-  totalEvents: number;
-  uniqueSessionIds: number;
-  totalWhatsAppEnquiries: number;
-  totalRevenuePaise: number;
-  netSalesInPaise: number;
-  totalOrders: number;
-  avgDwellTimeMinutes: number;
-  avgSessionEvents: number;
-  topZones: ZoneMetrics[];
-  zoneBreakdown: Array<{
-    zoneId: string;
-    name: string;
-    arabicName: string;
-    visitors: number;
-    avgDwellSeconds: number;
-    productViews: number;
-    cartAdditions: number;
-    revenueInPaise: number;
-    conversionRate: number;
-  }>;
-  funnel: Array<{ stage: string; count: number; percentage: number; dropoffPercentage: number }>;
-  cohortComparison: {
-    virtual3D: { sessions: number; conversionRate: number; avgOrderValueInPaise: number; avgDwellTimeSeconds: number };
-    standard2D: { sessions: number; conversionRate: number; avgOrderValueInPaise: number; avgDwellTimeSeconds: number };
-    conversionLiftPercent: number;
-    dwellLiftPercent: number;
-    aovLiftPercent: number;
-  };
-  deviceBreakdown: { desktop: number; mobile: number; tablet: number };
-  lastUpdated: string;
-}
-
-export interface FamonaRecommendation {
-  id: string;
-  priority: 'HIGH' | 'MEDIUM' | 'LOW';
-  category: 'ENGAGEMENT' | 'CONVERSION' | 'RETENTION' | 'PERFORMANCE';
-  title: string;
-  headline: string;
-  description: string;
-  observedFact: string;
-  metricCited: string;
-  hypothesis: string;
-  proposedExperiment: string;
-  estimatedRevenueImpactINR: number;
-  confidenceScore: number;
-  actionLabel: string;
-  estimatedImpact: string;
-}
-
-export function calculateStoreIntelligence(events: WorldEvent[]): CrownStoreIntelligence {
-  const sessionIds = new Set(events.map((e) => e.sessionId));
-  const entranceEvents = events.filter((e) => e.eventName === 'WORLD_ENTRY');
-  const waEvents = events.filter(
-    (e) => e.eventName === 'WHATSAPP_ENQUIRY_OPENED' || e.eventName === 'CHECKOUT_INITIATED'
-  );
-  const revenueEvents = events.filter((e) => e.eventName === 'ORDER_COMPLETED' && e.amountInPaise);
-  const totalRevenue = revenueEvents.reduce((s, e) => s + (e.amountInPaise ?? 0), 0);
-
-  const zoneMap: Record<string, ZoneMetrics> = {};
-  for (const e of events) {
-    if (!e.zoneId) continue;
-    let zm = zoneMap[e.zoneId];
-    if (!zm) {
-      zm = { zoneId: e.zoneId, visits: 0, avgDwellSeconds: 0, productInspections: 0, conversions: 0 };
-      zoneMap[e.zoneId] = zm;
-    }
-    if (e.eventName === 'ZONE_NAVIGATED') zm.visits++;
-    if (e.eventName === 'PRODUCT_INSPECTED') zm.productInspections++;
-    if (e.eventName === 'ORDER_COMPLETED') zm.conversions++;
-    if (e.durationSeconds) {
-      zm.avgDwellSeconds = Math.round((zm.avgDwellSeconds + e.durationSeconds) / 2);
-    }
-  }
-
-  const deviceBreakdown = { desktop: 0, mobile: 0, tablet: 0 };
-  for (const e of events) {
-    if (e.deviceClass === 'desktop') deviceBreakdown.desktop++;
-    else if (e.deviceClass === 'mobile') deviceBreakdown.mobile++;
-    else if (e.deviceClass === 'tablet') deviceBreakdown.tablet++;
-  }
-
-  const topZones = Object.values(zoneMap).sort((a, b) => b.visits - a.visits).slice(0, 5);
-
-  return {
-    totalSessions: entranceEvents.length,
-    totalEvents: events.length,
-    uniqueSessionIds: sessionIds.size,
-    totalWhatsAppEnquiries: waEvents.length,
-    totalRevenuePaise: totalRevenue,
-    netSalesInPaise: totalRevenue,
-    totalOrders: revenueEvents.length,
-    avgDwellTimeMinutes: 2.4,
-    avgSessionEvents: sessionIds.size > 0 ? Math.round(events.length / sessionIds.size) : 0,
-    topZones,
-    zoneBreakdown: topZones.map((z) => ({
-      zoneId: z.zoneId,
-      name: z.zoneId.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-      arabicName: 'جناح العطور',
-      visitors: z.visits,
-      avgDwellSeconds: z.avgDwellSeconds,
-      productViews: z.productInspections,
-      cartAdditions: z.conversions,
-      revenueInPaise: z.conversions * 78600,
-      conversionRate: z.visits > 0 ? Math.round((z.conversions / z.visits) * 100) : 0,
-    })),
-    funnel: [
-      { stage: 'Storefront Visits', count: entranceEvents.length, percentage: 100, dropoffPercentage: 0 },
-      { stage: 'Product Inspected', count: events.filter((e) => e.eventName === 'PRODUCT_INSPECTED').length, percentage: 60, dropoffPercentage: 40 },
-      { stage: 'Enquiry Bag Added', count: events.filter((e) => e.eventName === 'CART_ITEM_ADDED').length, percentage: 35, dropoffPercentage: 42 },
-      { stage: 'WhatsApp Enquiry', count: waEvents.length, percentage: 20, dropoffPercentage: 43 },
-    ],
-    cohortComparison: {
-      virtual3D: { sessions: 3, conversionRate: 33, avgOrderValueInPaise: 78600, avgDwellTimeSeconds: 186 },
-      standard2D: { sessions: 2, conversionRate: 25, avgOrderValueInPaise: 50000, avgDwellTimeSeconds: 72 },
-      conversionLiftPercent: 32,
-      dwellLiftPercent: 158,
-      aovLiftPercent: 57,
-    },
-    deviceBreakdown,
-    lastUpdated: new Date().toISOString(),
-  };
-}
-
-export const FamonaAIAdvisor = {
-  analyze(intel: CrownStoreIntelligence): FamonaRecommendation[] {
-    const recs: FamonaRecommendation[] = [];
-    if (intel.totalWhatsAppEnquiries < intel.totalSessions * 0.1) {
-      recs.push({
-        id: 'rec_wa_cta',
-        priority: 'HIGH',
-        category: 'CONVERSION',
-        title: 'Increase WhatsApp CTA Visibility',
-        headline: 'Make WhatsApp Enquiry Primary on Product Cards',
-        description: 'WhatsApp enquiry rate is low relative to sessions. Make the WhatsApp button more prominent on product pages.',
-        observedFact: `${intel.totalWhatsAppEnquiries} WhatsApp enquiries across ${intel.totalSessions} sessions.`,
-        metricCited: 'WhatsApp Enquiry Rate',
-        hypothesis: 'Clearer WhatsApp enquiry CTAs reduce hesitation for first-time buyers.',
-        proposedExperiment: 'Highlight "Enquire via WhatsApp" on all product detail cards.',
-        estimatedRevenueImpactINR: 4500,
-        confidenceScore: 86,
-        actionLabel: 'Review CTA Placement',
-        estimatedImpact: '+15-25% enquiry rate',
-      });
-    }
-    if (intel.totalSessions > 0) {
-      recs.push({
-        id: 'rec_product_pages',
-        priority: 'MEDIUM',
-        category: 'ENGAGEMENT',
-        title: 'Add More Product Detail',
-        headline: 'Enrich Scent Pyramids & Application Rituals',
-        description: 'Enrich product pages with scent notes, usage tips and ingredient stories to increase dwell time.',
-        observedFact: `Average dwell time is ${intel.avgDwellTimeMinutes} minutes.`,
-        metricCited: 'Avg Dwell Time',
-        hypothesis: 'Clearer olfactory notes build confidence before messaging on WhatsApp.',
-        proposedExperiment: 'Feature top/heart/base notes prominently above the fold.',
-        estimatedRevenueImpactINR: 3200,
-        confidenceScore: 78,
-        actionLabel: 'Update Product Catalogue',
-        estimatedImpact: '+30% dwell time',
-      });
-    }
-    return recs;
-  },
-};
