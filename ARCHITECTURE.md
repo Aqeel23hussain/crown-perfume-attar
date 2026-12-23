@@ -69,7 +69,11 @@ The static storefront is designed for CDN delivery. Public browsing should not r
 
 No claim of 100,000 concurrent visitors is made. Validate real traffic with staged load tests and p95/p99 latency, error rate, cache hit ratio and backend request counts.
 
-## 7. Release gates
+## 7. Owner content sign-off
+
+Before production, the business owner must verify the legal/business name, address and contact channels; every product name, image, note and formulation/ingredient claim; authenticity/originality claims; displayed prices and combo eligibility; current stock; delivery service areas, charges and timelines; packaging promises; testimonials and permissions; refund/return terms; and tax/invoice wording. Do not publish a claim merely because it exists in old source data.
+
+## 8. Release gates
 
 - Exact commit passes dependency audit, Gitleaks, tests, TypeScript, static build and generated-artifact checks.
 - Preview deployment verifies headers, content types, product pages, AEO JSON and WhatsApp handoff.
