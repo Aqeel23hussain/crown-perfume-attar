@@ -20,7 +20,7 @@ export async function generateMetadata({
 
   const priceINR = Math.round((item.variants[0]?.priceInPaise ?? 0) / 100);
   const title = `${item.product.posterName} (₹${priceINR}) | Crown Perfume & Attar`;
-  const description = `${item.product.posterName} — ${item.product.subtitle}. Displayed price ₹${priceINR}. Enquire on WhatsApp (9825140115) for availability and Pan-India dispatch.`;
+  const description = `${item.product.posterName} — ${item.product.subtitle}. Displayed price ₹${priceINR}. Enquire on WhatsApp (9825140115) for availability, final quote and delivery options.`;
 
   return {
     title,
@@ -59,11 +59,11 @@ export default async function ProductPage({
     },
     {
       q: `What does ${name} smell like?`,
-      a: `${name} belongs to the ${item.product.olfactoryFamily} family. It opens with ${topNotes}, develops into ${heartNotes}, and settles on ${baseNotes}.${isAttar ? ' It is alcohol-free.' : ''}`,
+      a: `${name} belongs to the ${item.product.olfactoryFamily} family. It opens with ${topNotes}, develops into ${heartNotes}, and settles on ${baseNotes}.${isAttar ? ' Ask our team to confirm formulation and usage details.' : ''}`,
     },
     {
-      q: `How do I order ${name} across India?`,
-      a: `Add ${name} to your Enquiry Bag and tap "Enquire via WhatsApp" (+91 9825140115). Our Ahmedabad team confirms availability, payment options, delivery charge, and courier dispatch personally.`,
+      q: `How do I enquire about ${name}?`,
+      a: `Add ${name} to your Enquiry Bag and tap "Enquire via WhatsApp" (+91 9825140115). Our team confirms availability, final quote, delivery options and charges, and payment terms personally.`,
     },
   ];
 
@@ -80,7 +80,6 @@ export default async function ProductPage({
           '@type': 'Offer',
           priceCurrency: 'INR',
           price: priceINR,
-          availability: 'https://schema.org/InStock',
           url: `${baseUrl}/products/${slug}`,
         },
       },
@@ -116,7 +115,7 @@ export default async function ProductPage({
             <p className="text-sm leading-relaxed text-white/90">
               <strong>{name}</strong> ({format}) by Crown Perfume &amp; Attar has a displayed price of <strong>₹{priceINR}</strong>.
               It features {topNotes} over {heartNotes} and {baseNotes}.
-              {isAttar ? ' 100% alcohol-free pure oil.' : ''} Enquire on WhatsApp (9825140115) for availability and Pan-India delivery.
+              {isAttar ? ' 100% alcohol-free pure oil.' : ''} Enquire on WhatsApp (9825140115) for availability and delivery options.
             </p>
           </div>
 
