@@ -1,87 +1,80 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Cart, type CartItemProps, type CartSummary } from '@crown/commerce-domain';
 
 interface CartContextValue {
   summary: CartSummary;
   isOpen: boolean;
-  isCheckoutOpen: boolean;
+  isEnquiryOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
-  openCheckout: () => void;
-  closeCheckout: () => void;
+  openEnquiry: () => void;
+  closeEnquiry: () => void;
   addItem: (item: CartItemProps) => void;
   updateQuantity: (variantId: string, quantity: number) => void;
   removeItem: (variantId: string) => void;
-  applyCoupon: (code: string) => boolean;
-  removeCoupon: () => void;
   clearCart: () => void;
 }
 
 const defaultSummary: CartSummary = {
   items: [],
   itemCount: 0,
-  subtotalInPaise: 0 as any,
-  discountInPaise: 0 as any,
-  shippingInPaise: 0 as any,
-  totalInPaise: 0 as any,
-  isEligibleForFreeShipping: false,
-  freeShippingGapInPaise: 199900 as any,
+  subtotalInPaise: 0,
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-const STORAGE_KEY = 'crown_cart_v1';
+const STORAGE_KEY = 'crown_enquiry_bag_v2';
+const LEGACY_STORAGE_KEY = 'crown_cart_v1';
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<Cart>(() => new Cart());
   const [isOpen, setIsOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
 
-  // Hydrate from localStorage on client mount
+  // Restore existing selections, but intentionally discard obsolete coupon/shipping fields.
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored =
+        localStorage.getItem(STORAGE_KEY) ??
+        localStorage.getItem(LEGACY_STORAGE_KEY);
+
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed.items)) {
-          const restored = new Cart(parsed.items, parsed.coupon);
-          setCart(restored);
+          setCart(new Cart(parsed.items));
         }
       }
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
-      // Ignore parse failure; keep clean cart
+      // Ignore invalid local data; keep a clean enquiry bag.
     } finally {
       setIsHydrated(true);
     }
   }, []);
 
-  // Save changes to localStorage after hydration
   useEffect(() => {
     if (!isHydrated) return;
     try {
-      const summary = cart.getSummary();
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({
-          items: summary.items,
-          coupon: summary.appliedCoupon,
-        })
+        JSON.stringify({ items: cart.getSummary().items })
       );
     } catch {
-      // Storage unavailable or quota exceeded
+      // Storage unavailable or quota exceeded.
     }
   }, [cart, isHydrated]);
 
-  const summary = useMemo(() => {
-    return isHydrated ? cart.getSummary() : defaultSummary;
-  }, [cart, isHydrated]);
+  const summary = useMemo(
+    () => (isHydrated ? cart.getSummary() : defaultSummary),
+    [cart, isHydrated]
+  );
 
   const addItem = (item: CartItemProps) => {
-    setCart((prev) => {
-      const updated = new Cart(prev.getSummary().items, prev.getSummary().appliedCoupon);
+    setCart((previous) => {
+      const updated = new Cart(previous.getSummary().items);
       updated.addItem(item);
       return updated;
     });
@@ -89,61 +82,39 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateQuantity = (variantId: string, quantity: number) => {
-    setCart((prev) => {
-      const updated = new Cart(prev.getSummary().items, prev.getSummary().appliedCoupon);
+    setCart((previous) => {
+      const updated = new Cart(previous.getSummary().items);
       updated.updateQuantity(variantId, quantity);
       return updated;
     });
   };
 
   const removeItem = (variantId: string) => {
-    setCart((prev) => {
-      const updated = new Cart(prev.getSummary().items, prev.getSummary().appliedCoupon);
+    setCart((previous) => {
+      const updated = new Cart(previous.getSummary().items);
       updated.removeItem(variantId);
       return updated;
     });
   };
 
-  const applyCoupon = (code: string): boolean => {
-    let success = false;
-    setCart((prev) => {
-      const updated = new Cart(prev.getSummary().items);
-      success = updated.applyCoupon(code);
-      return updated;
-    });
-    return success;
-  };
-
-  const removeCoupon = () => {
-    setCart((prev) => {
-      const updated = new Cart(prev.getSummary().items);
-      updated.removeCoupon();
-      return updated;
-    });
-  };
-
-  const clearCart = () => {
-    setCart(new Cart());
-  };
+  const clearCart = () => setCart(new Cart());
 
   return (
     <CartContext.Provider
       value={{
         summary,
         isOpen,
-        isCheckoutOpen,
+        isEnquiryOpen,
         openCart: () => setIsOpen(true),
         closeCart: () => setIsOpen(false),
-        openCheckout: () => {
+        openEnquiry: () => {
           setIsOpen(false);
-          setIsCheckoutOpen(true);
+          setIsEnquiryOpen(true);
         },
-        closeCheckout: () => setIsCheckoutOpen(false),
+        closeEnquiry: () => setIsEnquiryOpen(false),
         addItem,
         updateQuantity,
         removeItem,
-        applyCoupon,
-        removeCoupon,
         clearCart,
       }}
     >
@@ -153,9 +124,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) {
-    throw new Error('useCart must be used within a CartProvider');
-  }
-  return ctx;
+  const context = useContext(CartContext);
+  if (!context) throw new Error('useCart must be used within a CartProvider');
+  return context;
 }
