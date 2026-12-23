@@ -76,7 +76,7 @@ export interface SeedProductWithVariants {
 }
 
 // ── Canonical Product Catalogue ──────────────────────────────
-// Source: Crown Perfume & Attar authentic menu card (₹300–₹800 range)
+// Source: Crown Perfume & Attar catalogue (displayed prices)
 export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
   // ── 50ml PERFUMES (Row 1) ──────────────────────────────────
   {
@@ -208,7 +208,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       arabicName: 'هوس البحر',
       subtitle: 'Plum, Aquatic Ambergris & Cinnamon Bark',
       description: 'An iconic aquatic-spicy powerhouse blending juicy plum and Italian bergamot with warm grey amber.',
-      story: 'Our most requested summer statement fragrance across Gujarat and Pan-India.',
+      story: 'A bright, fresh fragrance profile for warm-weather wear.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Aquatic Amber',
       notes: { top: ['Apple', 'Bergamot', 'Lemon', 'Cinnamon'], heart: ['Plum', 'Orange Blossom', 'Cardamom'], base: ['Ambergris', 'Musk', 'Driftwood'] },
@@ -550,7 +550,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       description: 'A soft floral-woody attar profile with rose, warm cedar and musk.',
       story: 'A gentle floral profile for everyday wear and gifting.',
       category: 'attar_10ml',
-      olfactoryFamily: 'Sacred Floral Musk',
+      olfactoryFamily: 'Floral Musk',
       notes: { top: ['Rosewater', 'Green Leaves'], heart: ['Damascene Rose', 'Oud'], base: ['White Musk', 'Cedarwood'] },
       imageUrl: '/products/rawdah.jpg',
       isFeatured: true,
@@ -569,7 +569,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       posterName: 'Combo Offer (3 × 10ml)',
       arabicName: 'مجموعة التاج الثلاثية ٧٨٦',
       subtitle: 'Any 3 Pure 10ml Attars in Velvet Presentation Box',
-      description: 'Our auspicious ₹786 bundle: select any 3 pure concentrated 10ml attars, presented in a gold-embossed velvet chest.',
+      description: 'A three-attar gift set featuring selected 10ml attars, presented in a gold-embossed velvet chest.',
       story: 'Same Fragrance • More Happiness. Ideal for gifting, weddings, and personal attar wardrobes.',
       category: 'combo_offer',
       olfactoryFamily: 'Curated Trio',
