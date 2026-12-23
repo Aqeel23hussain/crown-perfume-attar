@@ -23,5 +23,9 @@
     "madina-sharif"
   ],
   "author": "Crown Perfume & Attar",
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "postcss": "8.5.35",
+    "semver": "7.8.6"
+  }
 }
