@@ -4,16 +4,16 @@ import { LayoutShell } from '../components/layout-shell';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app'),
-  title: 'Original Attars & 50ml Perfumes | Crown Perfume & Attar',
+  title: 'Attars & 50ml Perfumes | Crown Perfume & Attar',
   description:
-    'Quality-checked alcohol-free attars (₹300-₹550) & 50ml perfumes (₹500-₹800) from Crown Perfume & Attar, Ahmedabad. Enquire on WhatsApp: 9825140115.',
+    'Explore perfumes and attar products in Ahmedabad, Gujarat. WhatsApp-first enquiries; displayed prices are indicative and availability, final price and delivery terms are confirmed by the owner.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Original Attars & 50ml Perfumes | Crown Perfume & Attar',
+    title: 'Attars & 50ml Perfumes | Crown Perfume & Attar',
     description:
-      'Alcohol-free attars (₹300-₹550) and 50ml spray perfumes (₹500-₹800) in Ahmedabad, Gujarat. Enquire on WhatsApp: 9825140115.',
+      'Perfume and attar products in Ahmedabad, Gujarat. Enquire on WhatsApp to confirm availability, final price and delivery details.',
     type: 'website',
     locale: 'en_IN',
   },
@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     'Rawdha',
     'Crown Imperial 786',
     'Saiyed Mohammed Faizan',
-    'Alcohol-Free Attar',
   ],
 };
 
@@ -57,7 +56,7 @@ export default function RootLayout({
               '@type': 'LocalBusiness',
               name: 'Crown Perfume & Attar',
               description:
-                'Crown Perfume & Attar is a fragrance house in Ahmedabad, Gujarat offering alcohol-free attars (₹300–₹550) and 50ml spray perfumes (₹500–₹800) via WhatsApp enquiry.',
+                'Crown Perfume & Attar is a fragrance business in Ahmedabad, Gujarat offering perfume and attar products through WhatsApp-first enquiries. Availability, final price and delivery terms are confirmed by the owner.',
               url: process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app',
               telephone: '+91-9825140115',
               address: {
