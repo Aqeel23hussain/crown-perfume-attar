@@ -1,81 +1,71 @@
-// tests/commerce-domain.test.mjs
-// Crown Perfume & Attar — Commerce Domain Tests
+// Crown Perfume & Attar — tests against the actual commerce-domain module.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import {
+  SIGNATURE_FRAGRANCES,
+  buildWhatsAppEnquiryURL,
+  composeEnquiryWhatsAppMessage,
+  validateIndianMobile,
+  validateIndianPincode,
+} from '../packages/commerce-domain/src/index.ts';
 
-// ── Inline validation functions (mirrors commerce-domain) ────
-function validateIndianMobile(phone) {
-  if (!phone) return false;
-  const cleaned = phone.replace(/\s+/g, '').replace(/^(\+91|0)/, '');
-  return /^[6-9]\d{9}$/.test(cleaned);
-}
-
-function validateIndianPincode(pincode) {
-  if (!pincode) return false;
-  return /^[1-9]\d{5}$/.test(pincode.trim());
-}
-
-// ── Mobile validation ────────────────────────────────────────
-test('validateIndianMobile accepts valid 10-digit numbers', () => {
-  assert.equal(validateIndianMobile('9825140115'), true);
-  assert.equal(validateIndianMobile('9998237861'), true);
-  assert.equal(validateIndianMobile('+919825140115'), true);
-  assert.equal(validateIndianMobile('09825140115'), true);
-  assert.equal(validateIndianMobile('7000000000'), true);
-  assert.equal(validateIndianMobile('6999999999'), true);
+test('validateIndianMobile accepts valid Indian mobile numbers', () => {
+  for (const phone of ['9825140115', '9998237861', '+919825140115', '09825140115']) {
+    assert.equal(validateIndianMobile(phone), true, phone);
+  }
 });
 
 test('validateIndianMobile rejects invalid numbers', () => {
-  assert.equal(validateIndianMobile('1234567890'), false); // starts with 1
-  assert.equal(validateIndianMobile('5000000000'), false); // starts with 5
-  assert.equal(validateIndianMobile('98251401'), false);   // too short
-  assert.equal(validateIndianMobile(''), false);
-  assert.equal(validateIndianMobile(null), false);
+  for (const phone of ['1234567890', '5000000000', '98251401', '', null]) {
+    assert.equal(validateIndianMobile(phone), false);
+  }
 });
 
-// ── Pincode validation ────────────────────────────────────────
-test('validateIndianPincode accepts valid pincodes', () => {
-  assert.equal(validateIndianPincode('380001'), true);  // Ahmedabad
-  assert.equal(validateIndianPincode('400001'), true);  // Mumbai
-  assert.equal(validateIndianPincode('110001'), true);  // Delhi
-  assert.equal(validateIndianPincode('560001'), true);  // Bengaluru
+test('validateIndianPincode accepts valid six-digit pincodes', () => {
+  for (const pincode of ['380001', '400001', '110001', '560001']) {
+    assert.equal(validateIndianPincode(pincode), true, pincode);
+  }
 });
 
 test('validateIndianPincode rejects invalid pincodes', () => {
-  assert.equal(validateIndianPincode('000000'), false); // starts with 0
-  assert.equal(validateIndianPincode('12345'), false);  // too short
-  assert.equal(validateIndianPincode('1234567'), false); // too long
-  assert.equal(validateIndianPincode(''), false);
-  assert.equal(validateIndianPincode(null), false);
-});
-
-// ── WhatsApp number ────────────────────────────────────────────
-test('Crown WhatsApp number is valid', () => {
-  assert.equal(validateIndianMobile('9825140115'), true);
-});
-
-// ── Product catalogue ──────────────────────────────────────────
-test('All product variants have positive paise prices', () => {
-  // Spot-check representative prices from catalogue
-  const prices = [59900, 29900, 49900, 69900, 99900, 78600, 24900, 19900];
-  for (const p of prices) {
-    assert.ok(p > 0, `Price ${p} must be positive`);
-    assert.equal(Number.isInteger(p), true, `Price ${p} must be integer paise`);
+  for (const pincode of ['000000', '12345', '1234567', '', null]) {
+    assert.equal(validateIndianPincode(pincode), false);
   }
 });
 
-test('No price exceeds 1,000,000 paise (₹10,000) without being a gift set', () => {
-  const prices = [59900, 29900, 49900, 69900, 99900, 78600];
-  for (const p of prices) {
-    assert.ok(p <= 1000000, `Price ${p} seems unreasonably high`);
+test('catalogue contains products with positive integer paise prices', () => {
+  assert.equal(SIGNATURE_FRAGRANCES.length, 25);
+  for (const item of SIGNATURE_FRAGRANCES) {
+    assert.ok(item.product.id);
+    assert.ok(item.product.slug);
+    assert.ok(item.variants.length > 0);
+    for (const variant of item.variants) {
+      assert.ok(Number.isSafeInteger(variant.priceInPaise));
+      assert.ok(variant.priceInPaise > 0);
+    }
   }
 });
 
-// ── Business invariants ────────────────────────────────────────
-test('WhatsApp enquiry never claims order is confirmed', () => {
-  const message = 'Hello Crown Perfume & Attar, I would like to enquire about these items.';
-  assert.ok(!message.includes('Order Confirmed'), 'Message must not say Order Confirmed');
-  assert.ok(!message.includes('payment completed'), 'Message must not say payment completed');
-  assert.ok(!message.includes('stock reserved'), 'Message must not say stock reserved');
+test('WhatsApp enquiry is not represented as a confirmed order', () => {
+  const summary = {
+    items: [{
+      variantId: 'test-variant',
+      productSlug: 'test-fragrance',
+      productName: 'Test Fragrance',
+      variantTitle: '50ml Spray',
+      unitPriceInPaise: 59900,
+      quantity: 1,
+    }],
+    itemCount: 1,
+    subtotalInPaise: 59900,
+  };
+  const message = composeEnquiryWhatsAppMessage(summary);
+  const url = buildWhatsAppEnquiryURL(summary);
+
+  assert.match(message, /enquire about the following items/i);
+  assert.match(message, /final price, delivery options and charges/i);
+  assert.match(message, /no order or payment is confirmed/i);
+  assert.match(url, /^https:\/\/wa\.me\/919825140115\?text=/);
+  assert.doesNotMatch(message, /Order Confirmed|payment completed|stock reserved/i);
 });
