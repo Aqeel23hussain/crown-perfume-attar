@@ -34,6 +34,8 @@ The current three-attar gift-set price is read from the single `combo_offer` cat
 
 The website does not calculate shipping charges, promise free delivery, apply coupon discounts or guarantee nationwide delivery. The owner confirms supported locations, delivery charges, dispatch timeline and any offer-specific terms directly on WhatsApp.
 
+Before launch, the owner must also verify product formulation/ingredient claims, authenticity, displayed prices, current availability, combo eligibility, images, contact details, testimonials and any tax, refund or return wording.
+
 ## 4. Environment and deployment
 
 - `NEXT_PUBLIC_SITE_URL` is the only currently consumed build-time public setting. Set it separately for Preview and Production.
