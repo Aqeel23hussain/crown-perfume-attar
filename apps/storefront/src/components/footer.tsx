@@ -17,7 +17,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                Quality-Checked
+                Product Enquiries
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
                 Product details confirmed by our team
