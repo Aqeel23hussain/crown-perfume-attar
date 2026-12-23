@@ -692,6 +692,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
   },
 ];
 
+// Current catalogue bundle selection rule. Confirm with the owner before changing or publishing the offer.
+export const ATTAR_COMBO_RULES = {
+  selectionCount: 3,
+  maxUnitPriceInPaise: 35000,
+} as const;
+
 // ── Enquiry Bag types (WhatsApp-first commerce) ──────────────
 export interface CartItemProps {
   productId?: string;
