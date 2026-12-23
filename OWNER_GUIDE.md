@@ -1,34 +1,54 @@
-# Crown Perfume & Attar — Owner Configuration Guide
+# Crown Perfume & Attar — Owner Guide
 
-This website is a **WhatsApp-first fragrance discovery and enquiry platform**. It does **not** process online payments, collect GST invoices, or reserve stock automatically.
+**Updated:** 2026-12-24
 
-## 1. Business & Contact Details
-- **Primary WhatsApp Number:** `9825140115` (`+91 9825140115`)
-- **Direct Call Number:** `9998237861` (`+91 9998237861`)
-- **Instagram:** `@saiyedfaizan23`
+## 1. How the current website works
 
-To update the WhatsApp number:
-- Update `WA_NUMBER` in `packages/commerce-domain/src/index.ts`
-- Update `WA_CALL_NUMBER` in `apps/storefront/src/components/enquiry-bag-modal.tsx`
-- Update `CALL_NUMBER` in `apps/storefront/src/app/orders/[orderNumber]/page.tsx`
+The website is a WhatsApp-first product discovery and enquiry channel.
 
-## 2. Managing Products & Prices
-All products, descriptions, scent notes, images, and displayed prices (in **integer paise**, where `1 INR = 100 paise`, e.g. `59900` = ₹599) live in:
-- `packages/commerce-domain/src/index.ts` (`SIGNATURE_FRAGRANCES`)
+1. Customer browses the catalogue.
+2. Customer selects products in the enquiry bag.
+3. Website opens WhatsApp with a pre-filled enquiry message.
+4. Owner confirms stock, final price, delivery, payment method and terms directly.
 
-## 3. Promo Codes (Indicative Enquiry Discounts)
-Configured in `COUPON_REGISTRY` inside `packages/commerce-domain/src/index.ts`:
-- `MADINA10` — 10%
-- `ROYAL15` — 15%
-- `CROWN20` — 20%
+The website does not collect payment, create a confirmed order, reserve inventory or provide order tracking.
 
-## 4. Environment Variables
-- `NEXT_PUBLIC_SITE_URL` — Canonical URL for `sitemap.xml` and `robots.txt` (default: `https://crownperfume.in`)
-- `ADMIN_AUTH_SECRET` — Leave unset in production unless owner authentication is enabled; `/admin/*` is restricted by default when unset.
+## 2. Current product management
 
-## 5. Verification Commands
+There is no working admin dashboard or persistent CMS yet.
+
+The authoritative catalogue is currently stored in:
+- `packages/commerce-domain/src/index.ts` — product records, variants, prices, availability labels, WhatsApp message composition and enquiry discount registry.
+
+Changes to catalogue content currently require a source-code change, review, tests and a new static build. Do not expect browser-only admin edits to persist.
+
+The separate owner console is reserved under `apps/admin` but is not implemented. Do not re-enable public admin routes until real authentication, authorization, durable storage and audit logs exist.
+
+## 3. Contact details and discounts
+
+The current WhatsApp destination is defined by `WA_NUMBER` in `packages/commerce-domain/src/index.ts`. The call link is separately defined in `apps/storefront/src/components/enquiry-bag-modal.tsx`.
+
+These values are duplicated business configuration and must be confirmed with the owner before changing or centralizing them.
+
+The enquiry discount codes `MADINA10`, `ROYAL15` and `CROWN20` are code-defined. Confirm that the owner still authorizes each offer before promoting it publicly.
+
+## 4. Environment and deployment
+
+- `NEXT_PUBLIC_SITE_URL` is the only currently consumed build-time public setting. Set it separately for Preview and Production.
+- No API token, database password, private key or admin secret is required to build the static storefront.
+- Never put credentials in `NEXT_PUBLIC_*` variables or commit them to GitHub.
+- Build command: `npm ci && npm run build`.
+- Static output: `apps/storefront/out`.
+- Deployment settings: `docs/CLOUDFLARE_PAGES_SETUP.md`.
+
+The current production deployment has not been migrated. Do not change DNS or merge to the production branch without owner approval.
+
+## 5. Verification
+
 ```bash
 npm test
 npm run typecheck
-npm run build --workspace=@crown/storefront
+npm run build
 ```
+
+For PWA device testing, use `docs/PWA_DEVICE_QA.md`.
