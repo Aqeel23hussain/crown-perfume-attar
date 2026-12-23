@@ -1,0 +1,51 @@
+name: Temporary PostCSS and semver security update
+
+on:
+  push:
+    branches:
+      - "deps/postcss-semver-security"
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout dependency update branch
+        uses: actions/checkout@v4
+        with:
+          ref: deps/postcss-semver-security
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Resolve patched dependency overrides
+        run: npm install
+
+      - name: Verify resolved security versions
+        run: npm ls next postcss semver sharp
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Unit and domain tests
+        run: npm run test
+
+      - name: TypeScript checks
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Commit verified lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "fix(deps): lock patched PostCSS and semver versions"
+          git push origin HEAD:deps/postcss-semver-security
