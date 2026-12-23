@@ -34,6 +34,20 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Validate service worker syntax when present
+        run: |
+          if [ -f apps/storefront/public/sw.js ]; then
+            node --check apps/storefront/public/sw.js
+          fi
+
+      - name: Validate PWA install assets when present
+        run: |
+          if [ -f apps/storefront/src/app/manifest.ts ]; then
+            test -s apps/storefront/public/crown-pwa-icon-192.png
+            test -s apps/storefront/public/crown-pwa-icon-512.png
+            test -s apps/storefront/public/crown-pwa-icon-180.png
+          fi
+
       - name: Unit and domain tests
         run: npm run test
 
