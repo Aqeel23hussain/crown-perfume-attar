@@ -216,7 +216,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-[var(--color-ivory)]/75">
               <li>
                 <Link href="/#videos" className="hover:text-[var(--color-gold)] transition-colors">
-                  Product Reels &amp; Reviews
+                  Product Reels
                 </Link>
               </li>
               <li>
