@@ -108,7 +108,7 @@ export function CategorizedVideoShowcase() {
             Royal Video &amp; Reel Lounge
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-white/70 max-w-2xl mx-auto">
-            Watch our official Instagram product showcases, attar stories, combo offers, and real customer reviews organized by category.
+            Watch product presentation reels from Crown's Instagram, organized by category.
           </p>
         </div>
 
