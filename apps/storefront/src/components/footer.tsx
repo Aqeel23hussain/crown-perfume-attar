@@ -20,7 +20,7 @@ export function Footer() {
                 Quality-Checked
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Guaranteed genuine formulations
+                Product details confirmed by our team
               </p>
             </div>
           </div>
@@ -34,7 +34,7 @@ export function Footer() {
                 Premium Quality
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Alcohol-free attar oils
+                Explore concentrated attar oils
               </p>
             </div>
           </div>
@@ -45,10 +45,10 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                Pan-India Delivery
+                Delivery Details
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Fast doorstep courier dispatch
+                Availability and charges confirmed on WhatsApp
               </p>
             </div>
           </div>
@@ -62,7 +62,7 @@ export function Footer() {
                 Best Price
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Direct shop prices from ₹300
+                Displayed catalogue prices; final quote on WhatsApp
               </p>
             </div>
           </div>
@@ -221,17 +221,17 @@ export function Footer() {
               </li>
               <li>
                 <span className="text-[var(--color-ivory)]/70">
-                  Pan-India Fast Courier Transit
+                  Delivery options confirmed on WhatsApp
                 </span>
               </li>
               <li>
                 <span className="text-[var(--color-ivory)]/70">
-                  100% Non-Alcoholic Pure Attar Oils
+                  Ask our team about product formulations
                 </span>
               </li>
               <li>
                 <span className="text-[var(--color-ivory)]/70">
-                  Safe & Tamper-Proof Packaging
+                  Packaging details confirmed with each enquiry
                 </span>
               </li>
               <li>
