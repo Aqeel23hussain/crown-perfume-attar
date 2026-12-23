@@ -25,7 +25,9 @@ jobs:
           cache: npm
 
       - name: Resolve patched dependency overrides
-        run: npm install
+        run: |
+          npm update postcss semver --package-lock-only --force
+          npm ci
 
       - name: Verify resolved security versions
         run: npm ls next postcss semver sharp
