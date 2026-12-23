@@ -57,7 +57,7 @@ The blockers identified in the original audit have been addressed on `infra/stat
 3. Kept `/api/aeo` as a GET-only `force-static` route so it can be emitted as a static JSON asset.
 4. Enabled `output: 'export'` and removed unsupported `headers()` configuration.
 5. Set `images.unoptimized: true` for static hosting.
-6. Added Cloudflare Pages `_headers` for security headers, immutable Next static assets, safe image caching, service-worker revalidation and explicit content types for AEO JSON and `llms.txt`.
+6. Added Cloudflare Pages `_headers` for security headers, immutable Next static assets, safe image caching, service-worker revalidation and explicit content types for AEO JSON and `llms.txt`; added matching root `vercel.json` headers to preserve the same policy during the Vercel-to-Cloudflare transition.
 7. Removed the old public admin pages. The private owner console is reserved under `apps/admin`; no admin implementation is deployed.
 8. Added automated tests that fail if dynamic/private routes are reintroduced into the public storefront.
 
