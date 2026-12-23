@@ -34,31 +34,38 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Enforce patched Next.js and Sharp versions
+      - name: Enforce patched runtime dependency versions
         run: |
           node <<'NODE'
-          const nextVersion = require('next/package.json').version;
-          const [major, minor, patch] = nextVersion.split('.').map(Number);
+          function atLeast(actual, minimum) {
+            const a = actual.split('.').map(Number);
+            const m = minimum.split('.').map(Number);
+            for (let i = 0; i < 3; i++) {
+              if ((a[i] || 0) > (m[i] || 0)) return true;
+              if ((a[i] || 0) < (m[i] || 0)) return false;
+            }
+            return true;
+          }
+          const next = require('next/package.json').version;
+          const [major, minor, patch] = next.split('.').map(Number);
           const patchedNext =
             (major === 15 && (minor > 5 || (minor === 5 && patch >= 31))) ||
             (major === 16 && (minor > 5 || (minor === 5 && patch >= 2)));
-          if (!patchedNext) {
-            console.error(`Next.js ${nextVersion} is below the approved security floor.`);
-            process.exit(1);
-          }
-          const sharpVersion = require('sharp').versions.sharp;
-          const [sMajor, sMinor, sPatch] = sharpVersion.split('.').map(Number);
-          const patchedSharp =
-            sMajor > 0 || (sMajor === 0 && (sMinor > 35 || (sMinor === 35 && sPatch >= 5)));
-          if (!patchedSharp) {
-            console.error(`Sharp ${sharpVersion} is below 0.35.5.`);
-            process.exit(1);
-          }
-          console.log(`Approved runtime: Next.js ${nextVersion}; Sharp ${sharpVersion}`);
+          const postcss = require('postcss/package.json').version;
+          const semver = require('semver/package.json').version;
+          const sharp = require('sharp').versions.sharp;
+          if (!patchedNext) throw new Error(`Next.js ${next} is below the approved security floor.`);
+          if (!atLeast(postcss, '8.5.35')) throw new Error(`PostCSS ${postcss} is below 8.5.35.`);
+          if (!atLeast(semver, '7.8.6')) throw new Error(`semver ${semver} is below 7.8.6.`);
+          if (!atLeast(sharp, '0.35.5')) throw new Error(`Sharp ${sharp} is below 0.35.5.`);
+          console.log(`Approved runtime: Next.js ${next}; PostCSS ${postcss}; semver ${semver}; Sharp ${sharp}`);
           NODE
 
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
+      - name: Verify dependency tree
+        run: npm ls next postcss semver sharp
+
+      - name: Audit all dependencies
+        run: npm audit --audit-level=high
 
       - name: Validate service worker syntax when present
         run: |
