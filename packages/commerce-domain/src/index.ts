@@ -37,18 +37,14 @@ export function validateIndianPincode(pincode: string): boolean {
 
 // ── Product types ────────────────────────────────────────────
 export type ProductCategory = 'perfume_50ml' | 'attar_10ml' | 'combo_offer';
-export type AvailabilityLabel = 'in_stock' | 'low_stock' | 'coming_soon' | 'made_to_order';
 
 export interface ProductVariant {
   id: string;
   title: string;
   format: string;
   capacityMl?: number;
-  stockQuantity?: number;
   priceInPaise: number;
-  compareAtPriceInPaise?: number;
   sku?: string;
-  availability: AvailabilityLabel;
 }
 
 export interface ProductEntity {
@@ -62,15 +58,11 @@ export interface ProductEntity {
   story: string;
   category: ProductCategory;
   olfactoryFamily: string;
-  origin: string;
-  longevityHours: number;
-  sillage: string;
   notes: {
     top: string[];
     heart: string[];
     base: string[];
   };
-  applicationRitual: string;
   imageUrl: string;
   isFeatured?: boolean;
   isBestSeller?: boolean;
@@ -99,16 +91,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Crafted for those who command the room with effortless confidence and timeless athletic poise.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Woody Aromatic',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 10,
-      sillage: 'Strong Projection',
       notes: { top: ['Bergamot', 'Cardamom', 'Artemisia'], heart: ['Lavender', 'Iris', 'Cedar'], base: ['Sandalwood', 'Amber', 'Musk'] },
-      applicationRitual: 'Spray twice on pulse points (wrists and collar) from 15cm distance.',
       imageUrl: '/products/crown-legend-7.jpg',
       isFeatured: true,
     },
     variants: [
-      { id: 'var_cr7_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000, availability: 'in_stock' },
+      { id: 'var_cr7_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000 },
     ],
   },
   {
@@ -123,16 +111,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Inspired by sunlit royal botanical gardens in full spring bloom.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Floral Luminous',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 9,
-      sillage: 'Moderate to Strong',
       notes: { top: ['Mandarin', 'Peony', 'Citrus'], heart: ['Rose', 'Osmanthus'], base: ['Patchouli', 'Sandalwood', 'Pink Pepper'] },
-      applicationRitual: 'Mist lightly over wrists and neck after dressing for an airy floral veil.',
       imageUrl: '/products/flora-royale.jpg',
       isFeatured: true,
     },
     variants: [
-      { id: 'var_flora_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000, availability: 'in_stock' },
+      { id: 'var_flora_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000 },
     ],
   },
   {
@@ -147,16 +131,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Designed for nocturnal celebrations and unforgettable late-night impressions.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Oriental Fougère',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 12,
-      sillage: 'Enormous Projection',
       notes: { top: ['Pear', 'Lavender', 'Mint'], heart: ['Cinnamon', 'Clary Sage', 'Caraway'], base: ['Black Vanilla', 'Amber', 'Cedar'] },
-      applicationRitual: 'Two sprays on chest and behind the ears for lasting evening projection.',
       imageUrl: '/products/ultra-seduction.jpg',
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_ultra_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 65000, availability: 'in_stock' },
+      { id: 'var_ultra_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 65000 },
     ],
   },
   {
@@ -171,15 +151,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'A tribute to classical Arabian purity, reimagined as a fine mist spray.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Clean Musk',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 10,
-      sillage: 'Intimate to Moderate',
       notes: { top: ['White Musk', 'Aldehydes'], heart: ['Iris', 'White Rose'], base: ['Creamy Amber', 'Sandalwood'] },
-      applicationRitual: 'Ideal for daily wear, office, and prayer gatherings.',
       imageUrl: '/products/musk-tharwa.jpg',
     },
     variants: [
-      { id: 'var_musk_tharwa_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000, availability: 'in_stock' },
+      { id: 'var_musk_tharwa_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000 },
     ],
   },
   {
@@ -194,16 +170,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Bold, youthful, and unmistakably magnetic from the very first spray.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Fruity Woody',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 11,
-      sillage: 'Strong Projection',
       notes: { top: ['Pineapple', 'Blackcurrant', 'Bergamot'], heart: ['Birch', 'Patchouli', 'Jasmine'], base: ['Oakmoss', 'Ambergris', 'Vanilla'] },
-      applicationRitual: 'Apply to warm pulse points before stepping out.',
       imageUrl: '/products/rave-noir.jpg',
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_rave_noir_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 80000, availability: 'in_stock' },
+      { id: 'var_rave_noir_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 80000 },
     ],
   },
   {
@@ -218,15 +190,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Bottled Mediterranean breeze tailored for warm Indian summers.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Aquatic Fresh',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 8,
-      sillage: 'Moderate Refreshing',
       notes: { top: ['Sea Salt', 'Sicilian Lemon', 'Mint'], heart: ['Neroli', 'Rosemary'], base: ['White Cedar', 'Musk'] },
-      applicationRitual: 'Generously mist on collar and wrists for instant cooling freshness.',
       imageUrl: '/products/aqua-azzurra.jpg',
     },
     variants: [
-      { id: 'var_aqua_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000, availability: 'in_stock' },
+      { id: 'var_aqua_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 50000 },
     ],
   },
 
@@ -243,17 +211,13 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Our most requested summer statement fragrance across Gujarat and Pan-India.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Aquatic Amber',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 12,
-      sillage: 'Beast Mode',
       notes: { top: ['Apple', 'Bergamot', 'Lemon', 'Cinnamon'], heart: ['Plum', 'Orange Blossom', 'Cardamom'], base: ['Ambergris', 'Musk', 'Driftwood'] },
-      applicationRitual: '2-3 sprays are enough for all-day high-humidity performance.',
       imageUrl: '/products/hawas-al-bahr.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_hawas_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000, availability: 'in_stock' },
+      { id: 'var_hawas_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000 },
     ],
   },
   {
@@ -268,15 +232,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Crafted for connoisseurs who love niche, understated Parisian-meets-Eastern artistry.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Green Woody',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 9,
-      sillage: 'Refined Moderate',
       notes: { top: ['Fig Leaf', 'Green Fig'], heart: ['Coconut Milk', 'Green Notes'], base: ['White Cedar', 'Fig Tree Wood'] },
-      applicationRitual: 'Mist on inner elbows and neck for a serene botanical aura.',
       imageUrl: '/products/figuier-botanique.jpg',
     },
     variants: [
-      { id: 'var_figuier_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 65000, availability: 'in_stock' },
+      { id: 'var_figuier_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 65000 },
     ],
   },
   {
@@ -291,17 +251,13 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Celebrated worldwide as the gold standard of executive luxury.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Chypre Fruity',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 12,
-      sillage: 'Commanding',
       notes: { top: ['Pineapple', 'Bergamot', 'Blackcurrant', 'Apple'], heart: ['Birch', 'Patchouli', 'Moroccan Jasmine'], base: ['Musk', 'Oakmoss', 'Ambergris', 'Vanilla'] },
-      applicationRitual: 'Spray on pulse points and lapels for formal occasions.',
       imageUrl: '/products/aventis-imperial.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_aventis_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 55000, availability: 'in_stock' },
+      { id: 'var_aventis_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 55000 },
     ],
   },
   {
@@ -316,15 +272,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Unapologetically bold and festive — made for weddings and grand celebrations.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Warm Spicy Leather',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 11,
-      sillage: 'Strong Projection',
       notes: { top: ['Blood Mandarin', 'Grapefruit', 'Mint'], heart: ['Cinnamon', 'Spicy Notes', 'Rose'], base: ['Amber', 'Leather', 'Patchouli'] },
-      applicationRitual: 'Apply sparingly to chest and wrists for evening festivities.',
       imageUrl: '/products/crown-sovereign-1m.jpg',
     },
     variants: [
-      { id: 'var_1m_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 55000, availability: 'in_stock' },
+      { id: 'var_1m_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 55000 },
     ],
   },
   {
@@ -339,17 +291,13 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'The signature jewel of Crown Perfume & Attar, crafted with reverence and heritage.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Royal Oriental Oud',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 14,
-      sillage: 'Signature Jewel',
       notes: { top: ['Kashmiri Saffron', 'Taif Rose'], heart: ['Dehn Al Oud', 'Amber'], base: ['Royal Musk', 'Sandalwood'] },
-      applicationRitual: 'Mist on pulse points and traditional attire for ceremonies and Jumu’ah.',
       imageUrl: '/products/crown-imperial-786.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_imperial_786_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 78600, availability: 'in_stock' },
+      { id: 'var_imperial_786_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 78600 },
     ],
   },
   {
@@ -364,16 +312,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'A modern signature balanced for warm Indian afternoons and evening gatherings.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Aquatic Fresh',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 10,
-      sillage: 'Strong Projection',
       notes: { top: ['Bergamot', 'Citrus'], heart: ['Marine Accord', 'Cardamom'], base: ['Ambergris', 'Musk'] },
-      applicationRitual: '2-3 sprays on pulse points.',
       imageUrl: '/products/hawas-6.jpg',
       isFeatured: true,
     },
     variants: [
-      { id: 'var_hawas6_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 60000, availability: 'in_stock' },
+      { id: 'var_hawas6_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 60000 },
     ],
   },
   {
@@ -388,16 +332,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Crafted for unforgettable evening presence and statement gifting.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Fruity Oriental',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 12,
-      sillage: 'Commanding',
       notes: { top: ['Blood Orange', 'Red Berry'], heart: ['Damascene Rose', 'Saffron'], base: ['Dark Amber', 'Musk'] },
-      applicationRitual: 'Apply 2 sprays on wrists and collar.',
       imageUrl: '/products/vampire-blood.jpg',
       isFeatured: true,
     },
     variants: [
-      { id: 'var_vampire_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000, availability: 'in_stock' },
+      { id: 'var_vampire_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000 },
     ],
   },
 
@@ -414,17 +354,13 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'A timeless Arabian classic loved for its cozy sweetness and enduring warmth.',
       category: 'attar_10ml',
       olfactoryFamily: 'Sweet Woody Oud',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 16,
-      sillage: 'Rich & Enveloping',
       notes: { top: ['Agarwood (Oud)', 'Woody Notes'], heart: ['Sugar', 'Vanilla'], base: ['Labdanum', 'Amber', 'Musk'] },
-      applicationRitual: 'Dab 1-2 drops on wrists and behind the ears. Alcohol-free.',
       imageUrl: '/products/ameer-al-oud.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_ameer_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
+      { id: 'var_ameer_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -439,15 +375,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Graceful, radiant, and cherished for festive gatherings and gifting.',
       category: 'attar_10ml',
       olfactoryFamily: 'Floral Oriental',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 14,
-      sillage: 'Graceful Trail',
       notes: { top: ['Bergamot', 'Rose Petal'], heart: ['Wild Honey', 'Jasmine'], base: ['Golden Amber', 'Sandalwood'] },
-      applicationRitual: 'Roll gently onto pulse points; warmth activates its honeyed floral heart.',
       imageUrl: '/products/zohrana.jpg',
     },
     variants: [
-      { id: 'var_zohrana_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_zohrana_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
     ],
   },
   {
@@ -457,22 +389,18 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       name: 'Hajre Aswad',
       posterName: 'Hajre Aswad',
       arabicName: 'حجر الأسود',
-      subtitle: 'Sacred Black Musk, Frankincense & Spiced Woods',
-      description: 'A deeply spiritual, meditative attar inspired by sacred sanctuary traditions — pure black musk and resinous oud.',
-      story: 'Revered for daily prayers, Jumu’ah, and serene contemplation.',
+      subtitle: 'Black Musk, Frankincense & Spiced Woods',
+      description: 'A warm, resinous attar profile built around black musk, frankincense and oud.',
+      story: 'A rich, composed profile for evening wear and considered occasions.',
       category: 'attar_10ml',
-      olfactoryFamily: 'Spiritual Musk & Oud',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 18,
-      sillage: 'Sacred & Lingering',
-      notes: { top: ['Frankincense', 'Nutmeg'], heart: ['Sacred Black Musk', 'Rose'], base: ['Aged Oud', 'Sandalwood'] },
-      applicationRitual: 'Apply a single drop to the wrist and collar before prayers.',
+      olfactoryFamily: 'Black Musk & Oud',
+      notes: { top: ['Frankincense', 'Nutmeg'], heart: ['Black Musk', 'Rose'], base: ['Aged Oud', 'Sandalwood'] },
       imageUrl: '/products/hajre-aswad.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_hajre_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
+      { id: 'var_hajre_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -487,15 +415,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'The gateway oud for refined everyday elegance.',
       category: 'attar_10ml',
       olfactoryFamily: 'Clean Woody Oud',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 14,
-      sillage: 'Polished Moderate',
       notes: { top: ['Artemisia', 'Lemon'], heart: ['White Oud', 'Cardamom'], base: ['White Musk', 'Amber'] },
-      applicationRitual: 'Roll on wrists and neck; pairs well layered under 50ml sprays.',
       imageUrl: '/products/white-oud.jpg',
     },
     variants: [
-      { id: 'var_white_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_white_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
     ],
   },
   {
@@ -510,15 +434,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Celebrates the meeting of joyous spice and regal Arabian woods.',
       category: 'attar_10ml',
       olfactoryFamily: 'Spiced Oud',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 15,
-      sillage: 'Vibrant & Regal',
       notes: { top: ['Mandarin', 'Pink Pepper'], heart: ['Saffron', 'Nutmeg'], base: ['Agarwood', 'Amber'] },
-      applicationRitual: 'Dab onto warm pulse points for festive evenings.',
       imageUrl: '/products/purple-oud.jpg',
     },
     variants: [
-      { id: 'var_purple_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
+      { id: 'var_purple_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -533,15 +453,11 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Crafted for effortless charm from morning majlis to evening gatherings.',
       category: 'attar_10ml',
       olfactoryFamily: 'Floral Amber',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 14,
-      sillage: 'Smooth & Alluring',
       notes: { top: ['Bergamot', 'Saffron'], heart: ['Rose', 'Jasmine'], base: ['Amber', 'Oud', 'Musk'] },
-      applicationRitual: 'Apply to wrists and collar; alcohol-free attar oil.',
       imageUrl: '/products/shaya.jpg',
     },
     variants: [
-      { id: 'var_shaya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
+      { id: 'var_shaya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -552,19 +468,15 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       posterName: 'Guilty',
       arabicName: 'جيلتي عطر',
       subtitle: 'Lavender, Orange Blossom & Rich Patchouli',
-      description: 'Modern designer-inspired sophistication concentrated into a long-lasting, alcohol-free pure attar oil.',
-      story: 'Contemporary confidence meets traditional oil longevity.',
+      description: 'A modern, clean fragrance profile presented as a concentrated attar oil.',
+      story: 'A contemporary profile with a warm, traditional oil character.',
       category: 'attar_10ml',
       olfactoryFamily: 'Aromatic Fougère',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 14,
-      sillage: 'Strong Modern',
       notes: { top: ['Lavender', 'Amalfi Lemon'], heart: ['African Orange Flower'], base: ['Patchouli', 'Virginia Cedar'] },
-      applicationRitual: 'Roll onto pulse points for all-day modern poise.',
       imageUrl: '/products/gucci-guilty.jpg',
     },
     variants: [
-      { id: 'var_gucci_guilty_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
+      { id: 'var_gucci_guilty_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -574,22 +486,18 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       name: 'Kiswah',
       posterName: 'Kiswah',
       arabicName: 'كسوة الكعبة',
-      subtitle: 'Taif Rose, Aged Dehn Al Oud & Sacred Black Musk',
-      description: 'Our highest-reserve spiritual attar — inspired by the sacred Kiswah cloth, blending Taif rose with aged oud and musk.',
-      story: 'Reserved for moments of deep devotion, Eid, and sacred gifting.',
+      subtitle: 'Taif Rose, Aged Dehn Al Oud & Black Musk',
+      description: 'A rich attar profile blending Taif rose, aged oud and musk.',
+      story: 'A distinctive floral-oud profile suited to special occasions and gifting.',
       category: 'attar_10ml',
-      olfactoryFamily: 'Sacred Royal Oud',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 20,
-      sillage: 'Majestic & Sacred',
-      notes: { top: ['Taif Rose', 'Saffron'], heart: ['Aged Dehn Al Oud', 'Frankincense'], base: ['Sacred Black Musk', 'Amber'] },
-      applicationRitual: 'A single drop suffices for an entire day of sacred presence.',
+      olfactoryFamily: 'Royal Oud & Rose',
+      notes: { top: ['Taif Rose', 'Saffron'], heart: ['Aged Dehn Al Oud', 'Frankincense'], base: ['Black Musk', 'Amber'] },
       imageUrl: '/products/keswa.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_keswa_10ml', title: '10ml Reserve Attar Roll-On', format: '10ml Attar', priceInPaise: 30000, availability: 'in_stock' },
+      { id: 'var_keswa_10ml', title: '10ml Reserve Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -599,20 +507,16 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       name: 'Chishtya Bland',
       posterName: 'Chishtya Bland',
       arabicName: 'چشتیہ بلینڈ',
-      subtitle: 'Ajmer Rose, Pure Sandalwood & Spiritual Musk',
+      subtitle: 'Ajmer Rose, Sandalwood & Musk',
       description: 'A traditional Sufi-inspired blend of cooling rosewater, Mysore sandalwood, and serene white musk.',
-      story: 'Honoring centuries of spiritual hospitality and tranquil gatherings.',
+      story: 'A soft floral-woody profile with a calm, warm character.',
       category: 'attar_10ml',
       olfactoryFamily: 'Sufi Floral Woody',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 14,
-      sillage: 'Serene & Warm',
       notes: { top: ['Desi Rose', 'Saffron'], heart: ['Sandalwood', 'Kewda'], base: ['White Musk', 'Amber'] },
-      applicationRitual: 'Dab on wrists and collar before spiritual gatherings.',
       imageUrl: '/products/chishtya-bland.jpg',
     },
     variants: [
-      { id: 'var_chishtya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 55000, availability: 'in_stock' },
+      { id: 'var_chishtya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 55000 },
     ],
   },
   {
@@ -627,16 +531,12 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'A timeless Middle Eastern signature crafted for festive occasions and distinguished daily wear.',
       category: 'attar_10ml',
       olfactoryFamily: 'Classical Mukhalat',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 16,
-      sillage: 'Rich & Lingering',
       notes: { top: ['Saffron', 'Bergamot'], heart: ['Taif Rose', 'Jasmine'], base: ['Ambergris', 'Sandalwood', 'Musk'] },
-      applicationRitual: 'Dab 1-2 drops on pulse points. Alcohol-free.',
       imageUrl: '/products/mukhalat.jpg',
       isFeatured: true,
     },
     variants: [
-      { id: 'var_mukhalat_12ml', title: '12ml Pure Attar Roll-On', format: '12ml Attar', priceInPaise: 40000, availability: 'in_stock' },
+      { id: 'var_mukhalat_12ml', title: '12ml Pure Attar Roll-On', format: '12ml Attar', priceInPaise: 40000 },
     ],
   },
   {
@@ -646,21 +546,17 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       name: 'Rawdha',
       posterName: 'Rawdha',
       arabicName: 'عطر الروضة',
-      subtitle: 'Jannat ki Khushboo — Sacred Rose, Musk & Woods',
-      description: 'A serene, uplifting sanctuary attar inspired by blessed gardens — soft rosewater, warm cedar, and pure musk.',
-      story: 'Cherished for daily prayers, peaceful reflection, and spiritual gifting.',
+      subtitle: 'Rose, Musk & Woods',
+      description: 'A soft floral-woody attar profile with rose, warm cedar and musk.',
+      story: 'A gentle floral profile for everyday wear and gifting.',
       category: 'attar_10ml',
       olfactoryFamily: 'Sacred Floral Musk',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 16,
-      sillage: 'Peaceful & Radiant',
       notes: { top: ['Rosewater', 'Green Leaves'], heart: ['Damascene Rose', 'Oud'], base: ['White Musk', 'Cedarwood'] },
-      applicationRitual: 'Apply a single drop to wrists and collar before prayers.',
       imageUrl: '/products/rawdah.jpg',
       isFeatured: true,
     },
     variants: [
-      { id: 'var_rawdah_12ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000, availability: 'in_stock' },
+      { id: 'var_rawdah_12ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
     ],
   },
 
@@ -677,17 +573,13 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       story: 'Same Fragrance • More Happiness. Ideal for gifting, weddings, and personal attar wardrobes.',
       category: 'combo_offer',
       olfactoryFamily: 'Curated Trio',
-      origin: 'Crown Atelier, Gujarat',
-      longevityHours: 16,
-      sillage: 'Customizable Trio',
       notes: { top: ['Your Choice #1'], heart: ['Your Choice #2'], base: ['Your Choice #3'] },
-      applicationRitual: 'Layer two attars together or rotate daily for every mood.',
       imageUrl: '/products/signature-combo-786.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
     variants: [
-      { id: 'var_combo_786', title: '3 × 10ml Velvet Gift Set', format: '3 × 10ml Box', priceInPaise: 78600, compareAtPriceInPaise: 105000, availability: 'in_stock' },
+      { id: 'var_combo_786', title: '3 × 10ml Velvet Gift Set', format: '3 × 10ml Box', priceInPaise: 78600 },
     ],
   },
 ];
@@ -707,7 +599,6 @@ export interface CartItemProps {
   variantTitle: string;
   format?: string;
   unitPriceInPaise: number;
-  compareAtPriceInPaise?: number;
   quantity: number;
   imageUrl?: string;
 }
