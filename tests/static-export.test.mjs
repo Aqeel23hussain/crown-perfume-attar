@@ -46,6 +46,16 @@ test('Cloudflare Pages response headers are present', () => {
   ]) assert.ok(headers.includes(header), header);
 });
 
+test('Vercel transition config preserves security and content-type headers', () => {
+  const config = JSON.parse(read('vercel.json'));
+  const global = config.headers.find((entry) => entry.source === '/(.*)');
+  assert.ok(global, 'global security header rule');
+  for (const key of ['X-Frame-Options', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']) {
+    assert.ok(global.headers.some((header) => header.key === key), key);
+  }
+  assert.ok(config.headers.some((entry) => entry.source === '/api/aeo' && entry.headers.some((header) => header.key === 'Content-Type' && header.value.startsWith('application/json'))));
+});
+
 test('robots and footer do not advertise removed order endpoints', () => {
   const robots = read('apps/storefront/src/app/robots.ts');
   const footer = read('apps/storefront/src/components/footer.tsx');
