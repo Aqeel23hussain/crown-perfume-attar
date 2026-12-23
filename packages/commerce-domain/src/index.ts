@@ -65,7 +65,6 @@ export interface ProductEntity {
   };
   imageUrl: string;
   isFeatured?: boolean;
-  isBestSeller?: boolean;
   isSignature?: boolean;
   tags?: string[];
 }
@@ -133,7 +132,6 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       olfactoryFamily: 'Oriental Fougère',
       notes: { top: ['Pear', 'Lavender', 'Mint'], heart: ['Cinnamon', 'Clary Sage', 'Caraway'], base: ['Black Vanilla', 'Amber', 'Cedar'] },
       imageUrl: '/products/ultra-seduction.jpg',
-      isBestSeller: true,
     },
     variants: [
       { id: 'var_ultra_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 65000 },
@@ -147,7 +145,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       posterName: 'Al Tahara',
       arabicName: 'مسك الثروة',
       subtitle: 'Velvet White Musk, Soft Iris & Creamy Amber',
-      description: 'Pure, serene white musk elevated with powdery iris and warm golden amber for effortless daily elegance.',
+      description: 'Clean, serene white musk elevated with powdery iris and warm golden amber for everyday wear.',
       story: 'A tribute to classical Arabian purity, reimagined as a fine mist spray.',
       category: 'perfume_50ml',
       olfactoryFamily: 'Clean Musk',
@@ -172,7 +170,6 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       olfactoryFamily: 'Fruity Woody',
       notes: { top: ['Pineapple', 'Blackcurrant', 'Bergamot'], heart: ['Birch', 'Patchouli', 'Jasmine'], base: ['Oakmoss', 'Ambergris', 'Vanilla'] },
       imageUrl: '/products/rave-noir.jpg',
-      isBestSeller: true,
     },
     variants: [
       { id: 'var_rave_noir_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 80000 },
@@ -214,7 +211,6 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       notes: { top: ['Apple', 'Bergamot', 'Lemon', 'Cinnamon'], heart: ['Plum', 'Orange Blossom', 'Cardamom'], base: ['Ambergris', 'Musk', 'Driftwood'] },
       imageUrl: '/products/hawas-al-bahr.jpg',
       isFeatured: true,
-      isBestSeller: true,
     },
     variants: [
       { id: 'var_hawas_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 70000 },
@@ -254,7 +250,6 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       notes: { top: ['Pineapple', 'Bergamot', 'Blackcurrant', 'Apple'], heart: ['Birch', 'Patchouli', 'Moroccan Jasmine'], base: ['Musk', 'Oakmoss', 'Ambergris', 'Vanilla'] },
       imageUrl: '/products/aventis-imperial.jpg',
       isFeatured: true,
-      isBestSeller: true,
     },
     variants: [
       { id: 'var_aventis_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 55000 },
@@ -294,7 +289,6 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       notes: { top: ['Kashmiri Saffron', 'Taif Rose'], heart: ['Dehn Al Oud', 'Amber'], base: ['Royal Musk', 'Sandalwood'] },
       imageUrl: '/products/crown-imperial-786.jpg',
       isFeatured: true,
-      isBestSeller: true,
     },
     variants: [
       { id: 'var_imperial_786_50ml', title: '50ml Extrait Spray', format: '50ml Spray', priceInPaise: 78600 },
@@ -357,10 +351,9 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       notes: { top: ['Agarwood (Oud)', 'Woody Notes'], heart: ['Sugar', 'Vanilla'], base: ['Labdanum', 'Amber', 'Musk'] },
       imageUrl: '/products/ameer-al-oud.jpg',
       isFeatured: true,
-      isBestSeller: true,
     },
     variants: [
-      { id: 'var_ameer_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
+      { id: 'var_ameer_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -379,7 +372,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/zohrana.jpg',
     },
     variants: [
-      { id: 'var_zohrana_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
+      { id: 'var_zohrana_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
     ],
   },
   {
@@ -397,10 +390,9 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       notes: { top: ['Frankincense', 'Nutmeg'], heart: ['Black Musk', 'Rose'], base: ['Aged Oud', 'Sandalwood'] },
       imageUrl: '/products/hajre-aswad.jpg',
       isFeatured: true,
-      isBestSeller: true,
     },
     variants: [
-      { id: 'var_hajre_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
+      { id: 'var_hajre_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -419,7 +411,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/white-oud.jpg',
     },
     variants: [
-      { id: 'var_white_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
+      { id: 'var_white_oud_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
     ],
   },
   {
@@ -438,7 +430,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/purple-oud.jpg',
     },
     variants: [
-      { id: 'var_purple_oud_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
+      { id: 'var_purple_oud_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -457,7 +449,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/shaya.jpg',
     },
     variants: [
-      { id: 'var_shaya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
+      { id: 'var_shaya_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -476,7 +468,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/gucci-guilty.jpg',
     },
     variants: [
-      { id: 'var_gucci_guilty_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
+      { id: 'var_gucci_guilty_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
     ],
   },
   {
@@ -494,7 +486,6 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       notes: { top: ['Taif Rose', 'Saffron'], heart: ['Aged Dehn Al Oud', 'Frankincense'], base: ['Black Musk', 'Amber'] },
       imageUrl: '/products/keswa.jpg',
       isFeatured: true,
-      isBestSeller: true,
     },
     variants: [
       { id: 'var_keswa_10ml', title: '10ml Reserve Attar Roll-On', format: '10ml Attar', priceInPaise: 30000 },
@@ -516,7 +507,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       imageUrl: '/products/chishtya-bland.jpg',
     },
     variants: [
-      { id: 'var_chishtya_10ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 55000 },
+      { id: 'var_chishtya_10ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 55000 },
     ],
   },
   {
@@ -527,7 +518,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       posterName: 'Mukhalat',
       arabicName: 'مخلط ملكي',
       subtitle: 'Traditional Arabian Rose, Saffron & Ambergris Blend',
-      description: 'An opulent classical mukhalat weaving Taif rose, warm saffron, and crystalline ambergris in pure oil form.',
+      description: 'An opulent classical mukhalat weaving Taif rose, warm saffron, and crystalline ambergris in concentrated oil form.',
       story: 'A timeless Middle Eastern signature crafted for festive occasions and distinguished daily wear.',
       category: 'attar_10ml',
       olfactoryFamily: 'Classical Mukhalat',
@@ -536,7 +527,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isFeatured: true,
     },
     variants: [
-      { id: 'var_mukhalat_12ml', title: '12ml Pure Attar Roll-On', format: '12ml Attar', priceInPaise: 40000 },
+      { id: 'var_mukhalat_12ml', title: '12ml Attar Roll-On', format: '12ml Attar', priceInPaise: 40000 },
     ],
   },
   {
@@ -556,7 +547,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       isFeatured: true,
     },
     variants: [
-      { id: 'var_rawdah_12ml', title: '10ml Pure Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
+      { id: 'var_rawdah_12ml', title: '10ml Attar Roll-On', format: '10ml Attar', priceInPaise: 35000 },
     ],
   },
 
@@ -568,7 +559,7 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       name: 'Majlis-e-Crown 3-Attar Royal Gift Set',
       posterName: 'Combo Offer (3 × 10ml)',
       arabicName: 'مجموعة التاج الثلاثية ٧٨٦',
-      subtitle: 'Any 3 Pure 10ml Attars in Velvet Presentation Box',
+      subtitle: 'Any 3 eligible 10ml Attars in Velvet Presentation Box',
       description: 'A three-attar gift set featuring selected 10ml attars, presented in a gold-embossed velvet chest.',
       story: 'Same Fragrance • More Happiness. Ideal for gifting, weddings, and personal attar wardrobes.',
       category: 'combo_offer',
@@ -576,7 +567,6 @@ export const SIGNATURE_FRAGRANCES: SeedProductWithVariants[] = [
       notes: { top: ['Your Choice #1'], heart: ['Your Choice #2'], base: ['Your Choice #3'] },
       imageUrl: '/products/signature-combo-786.jpg',
       isFeatured: true,
-      isBestSeller: true,
     },
     variants: [
       { id: 'var_combo_786', title: '3 × 10ml Velvet Gift Set', format: '3 × 10ml Box', priceInPaise: 78600 },
