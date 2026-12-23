@@ -15,30 +15,30 @@ const WA_CALL_NUMBER = '9825140115';
 const IG_HANDLE = '@saiyedfaizan23';
 
 export function EnquiryBagModal() {
-  const { isCheckoutOpen, closeCheckout, summary, clearCart } = useCart();
+  const { isEnquiryOpen, closeEnquiry, summary } = useCart();
   const [copiedMsg, setCopiedMsg] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   // Escape key handler
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isCheckoutOpen) closeCheckout();
+      if (e.key === 'Escape' && isEnquiryOpen) closeEnquiry();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isCheckoutOpen, closeCheckout]);
+  }, [isEnquiryOpen, closeEnquiry]);
 
   // Focus trap
   useEffect(() => {
-    if (isCheckoutOpen && dialogRef.current) {
+    if (isEnquiryOpen && dialogRef.current) {
       const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
       );
       if (focusable[0]) focusable[0].focus();
     }
-  }, [isCheckoutOpen]);
+  }, [isEnquiryOpen]);
 
-  if (!isCheckoutOpen) return null;
+  if (!isEnquiryOpen) return null;
 
   const formatINR = (paise: number) =>
     new Intl.NumberFormat('en-IN', {
@@ -52,11 +52,11 @@ export function EnquiryBagModal() {
     window.open(url, '_blank', 'noopener,noreferrer');
     // Do NOT clear cart or show "confirmed" — owner has not confirmed anything
     // Customer will receive response from owner on WhatsApp
-    closeCheckout();
+    closeEnquiry();
   };
 
   const handleClose = () => {
-    closeCheckout();
+    closeEnquiry();
   };
 
   return (
@@ -97,7 +97,7 @@ export function EnquiryBagModal() {
             </h2>
           </div>
           <p className="text-xs text-[var(--color-ivory)]/65 max-w-sm">
-            Share your fragrance selection with our team. We'll confirm availability, final pricing, delivery timeline and payment options personally.
+            Share your fragrance selection with our team. The owner will confirm availability, final price, delivery options and charges, and payment terms.
           </p>
         </div>
 
@@ -120,30 +120,15 @@ export function EnquiryBagModal() {
             ))}
           </div>
 
-          {/* Price summary */}
-          <div className="mt-3 pt-3 border-t border-[var(--color-gold)]/15 space-y-1 text-xs">
+          {/* Indicative item subtotal only — delivery is confirmed by the owner. */}
+          <div className="mt-3 border-t border-[var(--color-gold)]/15 pt-3 text-xs">
             <div className="flex justify-between text-[var(--color-ivory)]/70">
-              <span>Subtotal (Displayed)</span>
-              <span>{formatINR(summary.subtotalInPaise)}</span>
+              <span>Displayed item subtotal</span>
+              <strong className="text-[var(--color-gold)]">{formatINR(summary.subtotalInPaise)}</strong>
             </div>
-            {summary.discountInPaise > 0 && (
-              <div className="flex justify-between text-[#25D366]">
-                <span>Promo Saving</span>
-                <span>-{formatINR(summary.discountInPaise)}</span>
-              </div>
-            )}
-            <div className="flex justify-between text-[var(--color-ivory)]/70">
-              <span>Shipping (Estimate)</span>
-              <span>
-                {summary.shippingInPaise === 0 ? (
-                  <strong className="text-[#25D366]">FREE</strong>
-                ) : formatINR(summary.shippingInPaise)}
-              </span>
-            </div>
-            <div className="flex justify-between pt-1.5 border-t border-[var(--color-gold)]/20 font-bold text-sm text-[var(--color-gold)]">
-              <span className="font-serif">Estimated Total</span>
-              <span>{formatINR(summary.totalInPaise)}</span>
-            </div>
+            <p className="mt-2 leading-relaxed text-[var(--color-ivory)]/60">
+              Delivery availability, charges, final price and payment terms are confirmed by the owner on WhatsApp.
+            </p>
           </div>
         </div>
 
@@ -152,7 +137,7 @@ export function EnquiryBagModal() {
           <div className="flex items-start gap-2">
             <ShieldCheck className="h-4 w-4 text-[var(--color-gold)] shrink-0 mt-0.5" />
             <div className="text-[11px] text-[var(--color-ivory)]/75 leading-relaxed">
-              <strong className="text-[var(--color-gold)]">Please note:</strong> Prices displayed are indicative. Final price, availability, delivery charges, payment mode and terms are confirmed by our team personally via WhatsApp. No payment is collected on this website.
+              <strong className="text-[var(--color-gold)]">Please note:</strong> Displayed prices are indicative. Availability, final price, delivery options and charges, and payment terms are confirmed by the owner on WhatsApp. No payment or order confirmation takes place on this website.
             </div>
           </div>
         </div>
