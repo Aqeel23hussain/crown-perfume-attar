@@ -1,7 +1,7 @@
 # CROWN PERFUME & ATTAR — SYSTEM ARCHITECTURE & GOVERNANCE
 **Document:** `ARCHITECTURE.md`  
 **Date:** 2026-10-30  
-**Status:** CANONICAL ARCHITECTURE SPECIFICATION  
+**Status:** PROPOSED TARGET ARCHITECTURE — NOT AN IMPLEMENTED SYSTEM  
 **Architect:** Lead Autonomous Engineering Architect  
 
 ---
