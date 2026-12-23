@@ -115,7 +115,7 @@ export default async function ProductPage({
             <p className="text-sm leading-relaxed text-white/90">
               <strong>{name}</strong> ({format}) by Crown Perfume &amp; Attar has a displayed price of <strong>₹{priceINR}</strong>.
               It features {topNotes} over {heartNotes} and {baseNotes}.
-              {isAttar ? ' 100% alcohol-free pure oil.' : ''} Enquire on WhatsApp (9825140115) for availability and delivery options.
+              {isAttar ? ' Contact our team to confirm product-specific formulation and ingredient details.' : ''} Enquire on WhatsApp (9825140115) for availability and delivery options.
             </p>
           </div>
 
