@@ -16,10 +16,10 @@ export function AmbientGoldMotion() {
 
 const MARQUEE_ITEMS = [
   '👑 QUALITY-CHECKED FORMULATIONS',
-  '✦ ALCOHOL-FREE CONCENTRATED ATTARS',
+  '✦ CONCENTRATED ATTAR COLLECTION',
   '✦ ₹300 – ₹800 DIRECT SHOP PRICES',
-  '✦ ₹786 AUSPICIOUS 3-ATTAR TRIO',
-  '✦ PAN-INDIA COURIER DISPATCH',
+  '✦ THREE-ATTAR GIFT SET',
+  '✦ DELIVERY OPTIONS CONFIRMED ON WHATSAPP',
   '✦ WHATSAPP CONCIERGE: 9825140115',
 ];
 
@@ -54,10 +54,10 @@ interface ReelSlide {
 const REEL_SLIDES: ReelSlide[] = [
   {
     id: 'islamic-trio-550',
-    tag: 'Sacred Spiritual Collection',
+    tag: 'Attar Collection',
     title: 'Saudi Combo (3 × 5ml Attars)',
     arabicTitle: 'مجموعة العطور الإسلامية المباركة',
-    subtitle: 'Rawdha (Jannat ki Khushboo) • Hajre Aswad (Imaan ki Mehak) • Kiswah (Roohani Sukoon). Alcohol-free concentrated oils.',
+    subtitle: 'Explore Rawdha, Hajre Aswad and Kiswah in the attar collection. Contact the owner to confirm product-specific formulation and details.',
     priceLabel: '₹550 Special Offer',
     imageUrl: '/brand/islamic-attar-trio-550.jpg',
     waText: 'Hello Crown Perfume & Attar, I would like to enquire about the Saudi Combo (Rawdha, Hajre Aswad, Kiswah) at ₹550.',
