@@ -268,7 +268,7 @@ export default function HomePage() {
                   <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">Displayed Catalogue Range</p>
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
-                  <p className="font-serif text-xl font-bold text-[#D4AF37]">₹786</p>
+                  <p className="font-serif text-xl font-bold text-[#D4AF37]">{comboPriceLabel}</p>
                   <p className="text-[10px] text-white/75 uppercase tracking-wider mt-0.5">3-Attar Gift Set</p>
                 </ThreeDTiltCard>
                 <ThreeDTiltCard maxTilt={10} scale={1.04} className="rounded-xl border border-[#C5A059]/40 bg-black/50 p-3.5 backdrop-blur-md">
