@@ -220,11 +220,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/orders/CRN-2026-001" className="hover:text-[var(--color-gold)] transition-colors">
-                  Order Status & Tracking
-                </Link>
-              </li>
-              <li>
                 <span className="text-[var(--color-ivory)]/70">
                   Pan-India Fast Courier Transit
                 </span>
