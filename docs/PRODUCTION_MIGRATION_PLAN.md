@@ -87,7 +87,7 @@ Do not send one analytics API request per click. Batch events, cap payload sizes
 
 ## Security blockers
 
-The hardening branch pins Next.js to 15.5.31 and resolves Sharp to 0.35.5, including matching SWC packages. CI enforces the patched framework/image-processing floors and audits production dependencies. This does not replace review of application-level authorization or deployment configuration.
+The hardening branch pins Next.js to 15.5.31, PostCSS to 8.5.35, semver to 7.8.6 and Sharp to 0.35.5, including matching SWC packages. CI enforces these patched dependency floors, validates the dependency tree and audits all dependencies for high-severity advisories. This does not replace review of application-level authorization or deployment configuration.
 
 1. Implement actual owner authentication; an environment-variable presence check is not authentication.
 2. Remove hard-coded sample customer-like records and fake operational data from the frontend bundle.
