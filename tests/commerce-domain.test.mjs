@@ -8,6 +8,7 @@ import {
   composeEnquiryWhatsAppMessage,
   validateIndianMobile,
   validateIndianPincode,
+  validateAttarComboSelection,
 } from '../packages/commerce-domain/src/index.ts';
 
 test('validateIndianMobile accepts valid Indian mobile numbers', () => {
@@ -45,6 +46,26 @@ test('catalogue contains products with positive integer paise prices', () => {
       assert.ok(variant.priceInPaise > 0);
     }
   }
+});
+
+test('custom gift set requires exactly three distinct eligible attars', () => {
+  const eligibleIds = SIGNATURE_FRAGRANCES
+    .filter((item) =>
+      item.product.category === 'attar_10ml' &&
+      (item.variants[0]?.priceInPaise ?? Number.POSITIVE_INFINITY) <= 35000
+    )
+    .slice(0, 3)
+    .map((item) => item.product.id);
+
+  assert.equal(eligibleIds.length, 3, 'catalogue must provide at least three eligible attars');
+  assert.equal(validateAttarComboSelection(eligibleIds), true);
+  assert.equal(validateAttarComboSelection(eligibleIds.slice(0, 2)), false);
+  assert.equal(validateAttarComboSelection([eligibleIds[0], eligibleIds[0], eligibleIds[2]]), false);
+  assert.equal(
+    validateAttarComboSelection([eligibleIds[0], eligibleIds[1], SIGNATURE_FRAGRANCES.find((item) => item.product.category === 'perfume_50ml')?.product.id ?? 'not-a-product']),
+    false
+  );
+  assert.equal(validateAttarComboSelection(['missing-1', 'missing-2', 'missing-3']), false);
 });
 
 test('WhatsApp enquiry is not represented as a confirmed order', () => {
