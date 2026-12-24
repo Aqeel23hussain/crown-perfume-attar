@@ -214,7 +214,7 @@ export function RoyalMenuBoard({
             <div className="mt-3 inline-flex items-center gap-3">
               <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#D4AF37]" />
               <p className="font-serif text-xs sm:text-sm tracking-[0.2em] uppercase text-white/90">
-                Original Fragrance For Every Moment
+                Fragrance For Every Moment
               </p>
               <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#D4AF37]" />
             </div>
@@ -513,27 +513,27 @@ export function RoyalMenuBoard({
             </a>
           </div>
 
-          {/* 5 Verified Trust Badges from physical poster */}
+          {/* Business information and enquiry guidance */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center border-t border-[#C5A059]/20 pt-6">
             <div className="flex flex-col items-center">
               <span className="text-lg">🛡️</span>
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Quality Checked</span>
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Owner Confirmation</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="text-lg">💎</span>
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Premium Quality</span>
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Product Catalogue</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="text-lg">⏱️</span>
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Concentrated Oil</span>
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Product Details</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="text-lg">🏷️</span>
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Best Price</span>
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Displayed Prices</span>
             </div>
             <div className="col-span-2 sm:col-span-1 flex flex-col items-center">
               <span className="text-lg">👑</span>
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Trusted Brand</span>
+              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mt-1">Direct Contact</span>
             </div>
           </div>
 
@@ -547,7 +547,7 @@ export function RoyalMenuBoard({
       </div>
 
       {/* ======================================================== */}
-      {/* COMPARISON MODAL: AUTHENTIC PHYSICAL MENU SCAN */}
+      {/* MENU CARD REFERENCE */}
       {/* ======================================================== */}
       {showPosterScan && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-xl">
@@ -561,17 +561,17 @@ export function RoyalMenuBoard({
 
             <div className="text-center mb-3">
               <h4 className="font-serif text-lg font-bold text-gold-foil">
-                Saiyed Mohammed Faizan's Authentic Menu Card
+                Crown Perfume & Attar Menu Card
               </h4>
               <p className="text-xs text-white/70">
-                Direct physical menu board of Crown Perfume & Attar (Gujarat, India).
+                Menu card reference shared for Crown Perfume & Attar.
               </p>
             </div>
 
             <div className="max-h-[75vh] overflow-y-auto rounded-xl border border-[#C5A059]/30">
               <img
                 src="/brand/client-authentic-menu-poster.jpg"
-                alt="Client Authentic Menu Poster"
+                alt="Crown Perfume & Attar menu card reference"
                 className="w-full h-auto object-contain"
                 onError={(e) => {
                   e.currentTarget.src = '/brand/crown-menu-poster.jpg';
