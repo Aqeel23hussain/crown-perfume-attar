@@ -101,6 +101,15 @@ export default function HomePage() {
   const attars = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'attar_10ml');
   const comboOffer = SIGNATURE_FRAGRANCES.find((p) => p.product.category === 'combo_offer');
 
+  const getPriceRange = (items: SeedProductWithVariants[]) => {
+    const prices = items.flatMap((item) => item.variants.map((variant) => variant.priceInPaise));
+    if (!prices.length) return 'Confirm on WhatsApp';
+    return `${formatINR(Math.min(...prices))}–${formatINR(Math.max(...prices))}`;
+  };
+
+  const perfumePriceRange = getPriceRange(perfumes);
+  const attarPriceRange = getPriceRange(attars);
+
   // Interactive 3-Attar Velvet Tray State
   const [comboSlots, setComboSlots] = useState<string[]>([
     attars[0]?.product.id ?? '',
@@ -225,7 +234,7 @@ export default function HomePage() {
               </p>
 
               <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-white/80">
-                Handpicked by Saiyed Mohammed Faizan in Ahmedabad. Browse 13 spray perfumes (50ml, ₹500–₹800) and 11 attar oils (₹300–₹550). Message us on WhatsApp to confirm current availability, final price, product details and delivery options.
+                Explore the Crown catalogue in Ahmedabad. Browse {perfumes.length} 50ml perfumes ({perfumePriceRange}) and {attars.length} attar products ({attarPriceRange}). Displayed prices are indicative; confirm availability, final price, product details and delivery options on WhatsApp.
               </p>
 
               {/* Action Buttons */}
