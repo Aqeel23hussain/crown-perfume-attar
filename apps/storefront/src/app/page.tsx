@@ -96,7 +96,7 @@ export default function HomePage() {
   const [addedFeedbackId, setAddedFeedbackId] = useState<string | null>(null);
   const [inspect3DProduct, setInspect3DProduct] = useState<SeedProductWithVariants | null>(null);
 
-  // Separate perfumes (50ml) and attars (10ml)
+  // Separate catalogue categories; actual formats come from each variant.
   const perfumes = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'perfume_50ml');
   const attars = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'attar_10ml');
   const comboOffer = SIGNATURE_FRAGRANCES.find((p) => p.product.category === 'combo_offer');
@@ -394,7 +394,7 @@ export default function HomePage() {
                       : 'border border-[#C5A059]/30 bg-black/40 text-white/80 hover:bg-[#C5A059]/20 hover:text-[#D4AF37]'
                   }`}
                 >
-                  <span>10ml Attar Products ({attars.length})</span>
+                  <span>Attar Products ({attars.length})</span>
                 </button>
 
                 <a
@@ -510,7 +510,7 @@ export default function HomePage() {
                         className="flex items-center justify-center gap-1 rounded-full border border-[#25D366]/60 bg-[#25D366]/15 py-2 text-xs font-semibold text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
-                        <span>Order</span>
+                        <span>Enquire</span>
                       </a>
                     </div>
                   </div>
@@ -519,7 +519,7 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* TAB 2: 10ML ATTAR PRODUCTS (CATALOGUE-DRIVEN) */}
+          {/* TAB 2: ATTAR PRODUCTS (CATALOGUE-DRIVEN) */}
           {activeTab === 'attars' && (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {attars.map((item) => {
@@ -620,7 +620,7 @@ export default function HomePage() {
 
                       <a
                         href={`https://wa.me/919825140115?text=${encodeURIComponent(
-                          `Hello Crown Perfume & Attar! I would like to order ${product.name} (10ml Attar) for ${formatINR(price)}.`
+                          `Hello Crown Perfume & Attar! I would like to enquire about ${product.name} (${variants[0]?.title ?? variants[0]?.format ?? 'Attar'}). Displayed price: ${formatINR(price)}. Please confirm current availability, final price and delivery options.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
