@@ -38,6 +38,11 @@ const EDITIONS: StageEdition[] = stageProducts.map((item) => {
   const variant = item.variants[0];
   const isCombo = item.product.category === 'combo_offer';
   const notes = item.product.notes;
+  const noteTriplet: [string, string, string] = [
+    notes.top[0] || item.product.olfactoryFamily,
+    notes.heart[0] || item.product.olfactoryFamily,
+    notes.base[0] || item.product.olfactoryFamily,
+  ];
   return {
     id: item.product.id,
     badge: isCombo
@@ -49,11 +54,7 @@ const EDITIONS: StageEdition[] = stageProducts.map((item) => {
     arabicName: item.product.arabicName || item.product.posterName,
     price: variant ? formatINR(variant.priceInPaise) : 'Enquire',
     imageUrl: item.product.imageUrl,
-    notes: [
-      notes.top[0] || item.product.olfactoryFamily,
-      notes.heart[0] || item.product.olfactoryFamily,
-      notes.base[0] || item.product.olfactoryFamily,
-    ],
+    notes: noteTriplet,
     story: item.product.description,
     waText: `Hello Crown Perfume & Attar, I would like to enquire about ${item.product.posterName}. Please confirm current availability, final price and delivery options.`,
   };
