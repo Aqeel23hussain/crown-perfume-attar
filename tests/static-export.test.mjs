@@ -38,6 +38,28 @@ test('unverified commerce rules and synthetic stock data are not reintroduced', 
   assert.match(pincodeChecker, /We do not simulate courier coverage/);
 });
 
+test('PWA install assets are present and correctly referenced', () => {
+  const manifest = read('apps/storefront/src/app/manifest.ts');
+  const prompt = read('apps/storefront/src/components/pwa-install-prompt.tsx');
+  assert.ok(manifest.includes('/crown-pwa-icon-192.png'));
+  assert.ok(manifest.includes('/crown-pwa-icon-512.png'));
+  assert.ok(exists('apps/storefront/public/crown-pwa-icon-180.png'));
+  assert.ok(exists('apps/storefront/public/crown-pwa-icon-192.png'));
+  assert.ok(exists('apps/storefront/public/crown-pwa-icon-512.png'));
+  assert.match(prompt, /beforeinstallprompt/);
+  assert.match(prompt, /appinstalled/);
+  assert.match(prompt, /Not now/);
+  assert.match(prompt, /Later/);
+});
+
+test('service worker never intercepts private, mutating or cross-origin requests', () => {
+  const worker = read('apps/storefront/public/sw.js');
+  assert.ok(worker.includes("request.method !== 'GET'"));
+  assert.ok(worker.includes('url.origin !== self.location.origin'));
+  assert.ok(worker.includes("['/admin', '/api', '/orders'"));
+  assert.ok(worker.includes("request.mode === 'navigate'"));
+});
+
 test('featured motion stage and menu board do not resurrect retired offers or unsupported claims', () => {
   const stage = read('apps/storefront/src/components/royal-motion-stage.tsx');
   const menu = read('apps/storefront/src/components/royal-menu-board.tsx');
