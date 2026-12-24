@@ -619,24 +619,64 @@ export interface CartSummary {
 }
 
 // ── Enquiry Bag domain object ─────────────────────────────────
+function normalizeCartItem(value: unknown): CartItemProps | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const item = value as Record<string, unknown>;
+  const requiredStrings = ['variantId', 'productSlug', 'productName', 'variantTitle'] as const;
+
+  for (const key of requiredStrings) {
+    if (typeof item[key] !== 'string' || !item[key].trim() || item[key].length > 200) return null;
+  }
+
+  if (
+    typeof item.unitPriceInPaise !== 'number' ||
+    !Number.isSafeInteger(item.unitPriceInPaise) ||
+    item.unitPriceInPaise <= 0 ||
+    typeof item.quantity !== 'number' ||
+    !Number.isFinite(item.quantity) ||
+    item.quantity <= 0
+  ) {
+    return null;
+  }
+
+  const optionalString = (key: 'productId' | 'format' | 'imageUrl', maxLength: number) => {
+    const candidate = item[key];
+    return typeof candidate === 'string' && candidate.length <= maxLength ? candidate : undefined;
+  };
+
+  return {
+    productId: optionalString('productId', 200),
+    variantId: (item.variantId as string).trim(),
+    productSlug: (item.productSlug as string).trim(),
+    productName: (item.productName as string).trim(),
+    variantTitle: (item.variantTitle as string).trim(),
+    format: optionalString('format', 100),
+    unitPriceInPaise: item.unitPriceInPaise,
+    quantity: Math.min(99, Math.max(1, Math.floor(item.quantity))),
+    imageUrl: optionalString('imageUrl', 500),
+  };
+}
+
 export class Cart {
   private items: CartItemProps[];
 
   constructor(items: CartItemProps[] = []) {
-    this.items = items.map((item) => ({ ...item }));
+    this.items = items
+      .map((item) => normalizeCartItem(item))
+      .filter((item): item is CartItemProps => item !== null);
   }
 
   addItem(item: CartItemProps): void {
-    const existing = this.items.find((current) => current.variantId === item.variantId);
+    const normalized = normalizeCartItem(item);
+    if (!normalized) return;
+
+    const existing = this.items.find((current) => current.variantId === normalized.variantId);
     if (existing) {
-      existing.quantity = Math.min(existing.quantity + item.quantity, 99);
+      existing.quantity = Math.min(existing.quantity + normalized.quantity, 99);
       return;
     }
 
-    this.items.push({
-      ...item,
-      quantity: Math.min(99, Math.max(1, Math.floor(item.quantity))),
-    });
+    this.items.push(normalized);
   }
 
   updateQuantity(variantId: string, quantity: number): void {
