@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Play, Film, ExternalLink, MessageCircle, Sparkles, Crown } from 'lucide-react';
 import { ThreeDTiltCard } from './three-d-tilt-card';
 
-export type VideoCategory = 'all' | 'perfumes' | 'attars' | 'combos' | 'reviews';
+export type VideoCategory = 'all' | 'perfumes' | 'attars';
 
 export interface ProductReel {
   id: string;
@@ -27,7 +27,7 @@ export const PRODUCT_REELS: ProductReel[] = [
     category: 'perfumes',
     categoryLabel: '50ml Perfumes',
     title: 'Crown Imperial Eau de Parfum (50ml)',
-    caption: 'Royal presence, effortless confidence. Crafted for moments that stay memorable.',
+    caption: 'A closer look at the Crown Imperial bottle and fragrance presentation.',
     productHighlight: 'Crown Imperial 786 (50ml)',
     posterImage: '/products/crown-imperial-786.jpg',
     reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DghVXgMOjoO/',
@@ -39,7 +39,7 @@ export const PRODUCT_REELS: ProductReel[] = [
     category: 'perfumes',
     categoryLabel: '50ml Perfumes',
     title: 'Crown Aventus (50ml EDP)',
-    caption: 'Bold character, strong presence, and long-lasting performance for daily wear, office, or special evenings.',
+    caption: 'A closer look at the Crown Aventus bottle and fragrance presentation.',
     productHighlight: 'Aventis Imperial (50ml)',
     posterImage: '/products/aventis-imperial.jpg',
     reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgR5G3HOOla/',
@@ -50,81 +50,31 @@ export const PRODUCT_REELS: ProductReel[] = [
     reelCode: 'DgXCKvmu77Z',
     category: 'perfumes',
     categoryLabel: '50ml Perfumes',
-    title: '8 Iconic Perfumes Ultimate Collection',
-    caption: 'Khushbu jo aapki pehchan bane — explore our eight iconic signature perfumes.',
-    productHighlight: '50ml Signature Lineup',
+    title: 'Perfume Collection Showcase',
+    caption: 'Browse a selection of perfume presentations from the Crown collection.',
+    productHighlight: '50ml Perfume Collection',
     posterImage: '/products/crown-imperial-786.jpg',
     reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgXCKvmu77Z/',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about your 8 Iconic Perfumes collection.',
+    waText: 'Hello Crown Perfume & Attar, I would like to enquire about your 50ml perfume collection.',
   },
   {
-    id: 'reel-ajmer-attar',
+    id: 'reel-chishtya-attar',
     reelCode: 'DgewfUlOypF',
     category: 'attars',
-    categoryLabel: '10ml Attars',
-    title: 'Ajmer Sharif Inspired Ruhani Attar',
-    caption: 'Pure spiritual attar inspired by Khwaja Garib Nawaz (R.A) — tranquil, devotional aroma.',
-    productHighlight: 'Chishtya Bland / Spiritual Attars',
+    categoryLabel: 'Attar Products',
+    title: 'Chishtya Bland Attar',
+    caption: 'A closer look at Chishtya Bland Attar and its fragrance presentation.',
+    productHighlight: 'Chishtya Bland Attar',
     posterImage: '/products/chishtya-bland.jpg',
     reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgewfUlOypF/',
-    waText: 'Hello Crown Perfume & Attar, I saw your Ajmer Sharif / Chishtya Attar Reel and would like to enquire.',
-  },
-  {
-    id: 'reel-combo-999',
-    reelCode: 'DgcLsTMu0KS',
-    category: 'combos',
-    categoryLabel: 'Combo Offers',
-    title: 'Crown Imperial + Choice Perfume Combo (₹999)',
-    caption: 'Take home Crown Imperial along with any favorite perfume in our special ₹999 combo offer.',
-    productHighlight: '2-Perfume Royal Combo',
-    posterImage: '/brand/arabic-combo-786.jpg',
-    reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgcLsTMu0KS/',
-    waText: 'Hello Crown Perfume & Attar, I saw your ₹999 Perfume Combo Reel and would like to enquire.',
-  },
-  {
-    id: 'reel-sarkhej-approval',
-    reelCode: 'DgZm99zu5aw',
-    category: 'reviews',
-    categoryLabel: 'Reviews & Approvals',
-    title: 'Sarkhej Royal Approval — Crown Imperial',
-    caption: 'Malik Nizamuddin Bapu tries Crown Imperial in Sarkhej and praises its long-lasting richness.',
-    productHighlight: 'Crown Imperial 786',
-    posterImage: '/products/crown-imperial-786.jpg',
-    reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgZm99zu5aw/',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about Crown Imperial after seeing the Sarkhej Reel.',
-  },
-  {
-    id: 'reel-botswana-1',
-    reelCode: 'DgUdTysuUFk',
-    category: 'reviews',
-    categoryLabel: 'Reviews & Approvals',
-    title: 'Global Love from Botswana, Africa',
-    caption: 'International customer appreciation from Botswana praising Crown long-lasting fragrances & authentic attars.',
-    productHighlight: 'Global Export / Pan-India',
-    posterImage: '/products/ameer-al-oud.jpg',
-    reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgUdTysuUFk/',
-    waText: 'Hello Crown Perfume & Attar, I saw your Botswana customer review Reel and would like to enquire.',
-  },
-  {
-    id: 'reel-botswana-2',
-    reelCode: 'DgPTvOJODaH',
-    category: 'reviews',
-    categoryLabel: 'Reviews & Approvals',
-    title: 'India to Botswana Customer Review',
-    caption: 'Genuine customer review highlighting rich fragrance and enduring projection.',
-    productHighlight: 'Signature Perfumes & Attars',
-    posterImage: '/products/keswa.jpg',
-    reelUrl: 'https://www.instagram.com/saiyedfaizan23/reel/DgPTvOJODaH/',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about your signature fragrances.',
+    waText: 'Hello Crown Perfume & Attar, I saw your Chishtya Bland Attar Reel and would like to enquire.',
   },
 ];
 
 const CATEGORIES: Array<{ id: VideoCategory; label: string }> = [
   { id: 'all', label: 'All Product Videos' },
   { id: 'perfumes', label: '50ml Perfumes' },
-  { id: 'attars', label: '10ml Attars' },
-  { id: 'combos', label: 'Combo Offers' },
-  { id: 'reviews', label: 'Reviews & Approvals' },
+  { id: 'attars', label: 'Attar Products' },
 ];
 
 export function CategorizedVideoShowcase() {
@@ -165,7 +115,7 @@ export function CategorizedVideoShowcase() {
             Royal Video &amp; Reel Lounge
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-white/70 max-w-2xl mx-auto">
-            Watch our official Instagram product showcases, attar stories, combo offers, and real customer reviews organized by category.
+            Watch product presentation reels from Crown's Instagram, organized by category.
           </p>
         </div>
 

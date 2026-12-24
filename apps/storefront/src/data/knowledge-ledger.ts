@@ -1,9 +1,18 @@
 import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
 
-const perfumes = SIGNATURE_FRAGRANCES.filter((i) => i.product.category === 'perfume_50ml');
-const attars = SIGNATURE_FRAGRANCES.filter((i) => i.product.category === 'attar_10ml');
+const perfumes = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'perfume_50ml');
+const attars = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'attar_10ml');
+const combos = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'combo_offer');
 
 const fmt = (paise: number) => `₹${Math.round(paise / 100)}`;
+
+const mapProduct = (item: (typeof SIGNATURE_FRAGRANCES)[number]) => ({
+  name: item.product.posterName,
+  slug: item.product.slug,
+  price: fmt(item.variants[0]?.priceInPaise ?? 0),
+  format: item.variants[0]?.format ?? '',
+  notes: item.product.subtitle,
+});
 
 export const KNOWLEDGE_LEDGER = {
   brand: 'Crown Perfume & Attar',
@@ -15,47 +24,20 @@ export const KNOWLEDGE_LEDGER = {
   phone: '9825140115',
   instagram: '@saiyedfaizan23',
   policy: {
-    model: 'WhatsApp-first enquiry (no online payment gateway, no website checkout, no GST invoice).',
-    fancyBottleExtraInr: 50,
-    freeDeliveryThresholdInr: 1999,
-    shipping: 'Pan-India carefully packed courier dispatch from Ahmedabad, Gujarat. Payment options, delivery charge, dispatch timeline, and damaged/leaking bottle assistance are confirmed on WhatsApp.',
+    model: 'WhatsApp-first enquiry. No online checkout or payment collection on this website.',
+    delivery:
+      'Delivery availability, supported locations, charges and dispatch timeline are confirmed directly by the owner on WhatsApp. The website does not promise nationwide delivery.',
+    displayedPrices: 'Catalogue prices are indicative. The owner confirms the final quote and current availability.',
   },
   counts: {
     perfumes: perfumes.length,
     attars: attars.length,
-    total: perfumes.length + attars.length,
+    combos: combos.length,
+    total: SIGNATURE_FRAGRANCES.length,
   },
-  combos: [
-    {
-      name: 'Crown Mini',
-      price: '₹399',
-      details: 'Buy any 3 × 10ml spray perfumes from our collection.',
-    },
-    {
-      name: 'Saudi Combo',
-      price: '₹550',
-      details: '3 × 5ml devotional attars: Rawdha, Hajre Aswad, Kiswah.',
-    },
-    {
-      name: 'Arabic Combo',
-      price: '₹786',
-      details: 'Any 3 eligible 10ml alcohol-free attars from the ₹300–₹350 range (e.g., Ameer Al Oud, Zohrana, Shaya). ₹400+ attars quoted separately on WhatsApp.',
-    },
-  ],
-  perfumes: perfumes.map((i) => ({
-    name: i.product.posterName,
-    slug: i.product.slug,
-    price: fmt(i.variants[0]?.priceInPaise ?? 0),
-    format: i.variants[0]?.format ?? '50ml',
-    notes: i.product.subtitle,
-  })),
-  attars: attars.map((i) => ({
-    name: i.product.posterName,
-    slug: i.product.slug,
-    price: fmt(i.variants[0]?.priceInPaise ?? 0),
-    format: i.variants[0]?.format ?? '10ml Attar',
-    notes: i.product.subtitle,
-  })),
+  combos: combos.map(mapProduct),
+  perfumes: perfumes.map(mapProduct),
+  attars: attars.map(mapProduct),
 } as const;
 
 export function buildLedgerReply(query: string): {
@@ -64,75 +46,86 @@ export function buildLedgerReply(query: string): {
   recommendationSlug?: string;
 } {
   const q = query.toLowerCase();
+  const catalogue = [...KNOWLEDGE_LEDGER.perfumes, ...KNOWLEDGE_LEDGER.attars, ...KNOWLEDGE_LEDGER.combos];
 
-  // Direct product lookup against real catalog
-  const match = [...KNOWLEDGE_LEDGER.perfumes, ...KNOWLEDGE_LEDGER.attars].find((item) =>
-    q.includes(item.name.toLowerCase())
+  const match = catalogue.find((item) =>
+    q.includes(item.name.toLowerCase()) || q.includes(item.slug.toLowerCase())
   );
+
   if (match) {
     return {
       specialist: 'Catalog Desk',
-      text: `${match.name} (${match.format}) is displayed at ${match.price}. Notes: ${match.notes}. Fancy bottle option is ₹${KNOWLEDGE_LEDGER.policy.fancyBottleExtraInr} extra. Confirm stock and final quote on WhatsApp (${KNOWLEDGE_LEDGER.whatsapp}).`,
+      text: `${match.name} (${match.format}) has a displayed catalogue price of ${match.price}. ${match.notes}. Please confirm current availability, final price and delivery options with the owner on WhatsApp (${KNOWLEDGE_LEDGER.whatsapp}).`,
       recommendationSlug: match.slug,
     };
   }
 
-  if (q.includes('combo') || q.includes('786') || q.includes('399') || q.includes('550') || q.includes('offer') || q.includes('mini') || q.includes('arabic') || q.includes('saudi')) {
+  if (q.includes('combo') || q.includes('offer') || q.includes('786')) {
+    const list = KNOWLEDGE_LEDGER.combos
+      .map((item) => `• ${item.name} — ${item.price} (${item.format})`)
+      .join('\n');
     return {
       specialist: 'Combo Offers Desk',
-      text: `Our 3 combos:\n• Crown Mini — ₹399 (any 3 × 10ml perfumes)\n• Saudi Combo — ₹550 (3 × 5ml: Rawdha, Hajre Aswad, Kiswah)\n• Arabic Combo — ₹786 (any 3 × 10ml attars like Ameer Al Oud, Zohrana, Shaya).\nFancy bottle option is ₹50 extra. Enquire on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`,
-      recommendationSlug: 'premium-attar-combo-3-attar-10ml',
+      text: KNOWLEDGE_LEDGER.combos.length
+        ? `Current catalogue combo offer(s):\n${list}\nPlease confirm availability and final details on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`
+        : `Please contact the owner on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp} for current offers.`,
+      recommendationSlug: KNOWLEDGE_LEDGER.combos[0]?.slug,
     };
   }
 
-  if (q.includes('fancy') || q.includes('bottle')) {
+  if (q.includes('fancy') || q.includes('bottle') || q.includes('packaging')) {
     return {
       specialist: 'Packaging Desk',
-      text: `Standard bottle is included in the displayed price. Fancy bottle presentation is ₹${KNOWLEDGE_LEDGER.policy.fancyBottleExtraInr} extra per bottle (confirmed on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}).`,
+      text: `Please contact the owner on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp} to confirm available packaging options and any additional charges.`,
     };
   }
 
-  if (q.includes('spiritual') || q.includes('prayer') || q.includes('kaaba') || q.includes('kiswah') || q.includes('keswa') || q.includes('aswad') || q.includes('rawdha')) {
+  if (q.includes('alcohol') || q.includes('ingredient') || q.includes('formulation') || q.includes('prayer') || q.includes('spiritual')) {
     return {
-      specialist: 'Attar Specialist',
-      text: 'All attars are 100% alcohol-free. For prayer & gifting: Hajre Aswad (₹300), Kiswah (₹300), Rawdha (₹350), and Saudi Combo 3 × 5ml (₹550).',
-      recommendationSlug: 'hajre-aswad-attar-10ml',
+      specialist: 'Product Information Desk',
+      text: `Please ask the owner to confirm the formulation, ingredients and usage suitability of the specific product before purchase. WhatsApp: ${KNOWLEDGE_LEDGER.whatsapp}.`,
     };
   }
 
   if (q.includes('oud') || q.includes('ameer') || q.includes('white oud') || q.includes('purple')) {
+    const list = KNOWLEDGE_LEDGER.attars
+      .filter((item) => /oud/i.test(item.name))
+      .map((item) => `${item.name} (${item.price})`)
+      .join(', ');
     return {
       specialist: 'Attar Specialist',
-      text: 'Oud attars (10ml, alcohol-free): Ameer Al Oud (₹300), Purple Oud (₹300), White Oud (₹350). Add any 3 attars to the Arabic Combo for ₹786.',
-      recommendationSlug: 'ameer-al-oud-attar-10ml',
+      text: list
+        ? `Oud options currently listed in the catalogue: ${list}. Confirm availability and final quote on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`
+        : `Please ask the owner about current oud options on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`,
+      recommendationSlug: KNOWLEDGE_LEDGER.attars.find((item) => /oud/i.test(item.name))?.slug,
     };
   }
 
   if (q.includes('perfume') || q.includes('spray') || q.includes('hawas') || q.includes('fresh') || q.includes('summer') || q.includes('legend')) {
-    const list = KNOWLEDGE_LEDGER.perfumes.slice(0, 6).map((p) => `${p.name} (${p.price})`).join(', ');
+    const list = KNOWLEDGE_LEDGER.perfumes.slice(0, 6).map((item) => `${item.name} (${item.price})`).join(', ');
     return {
       specialist: 'Perfume Specialist',
-      text: `We have ${KNOWLEDGE_LEDGER.counts.perfumes} spray perfumes (50ml, ₹500–₹800), including: ${list}. Fancy bottle is ₹50 extra.`,
-      recommendationSlug: 'hawas-al-bahr-perfume-50ml',
+      text: `The catalogue currently lists ${KNOWLEDGE_LEDGER.counts.perfumes} spray perfumes (50ml), including: ${list}. Displayed prices are indicative; confirm availability and the final quote on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`,
+      recommendationSlug: KNOWLEDGE_LEDGER.perfumes[0]?.slug,
     };
   }
 
   if (q.includes('delivery') || q.includes('shipping') || q.includes('india') || q.includes('contact') || q.includes('whatsapp') || q.includes('phone') || q.includes('instagram')) {
     return {
       specialist: 'Support Desk',
-      text: `Located in ${KNOWLEDGE_LEDGER.location}. ${KNOWLEDGE_LEDGER.policy.shipping} Enquiries above ₹${KNOWLEDGE_LEDGER.policy.freeDeliveryThresholdInr} qualify for free delivery. WhatsApp: ${KNOWLEDGE_LEDGER.whatsapp} | Call: ${KNOWLEDGE_LEDGER.phone} | Instagram: ${KNOWLEDGE_LEDGER.instagram}.`,
+      text: `Located in ${KNOWLEDGE_LEDGER.location}. ${KNOWLEDGE_LEDGER.policy.delivery} WhatsApp: ${KNOWLEDGE_LEDGER.whatsapp} | Call: ${KNOWLEDGE_LEDGER.phone} | Instagram: ${KNOWLEDGE_LEDGER.instagram}.`,
     };
   }
 
-  if (q.includes('price') || q.includes('discount') || q.includes('refund') || q.includes('pay') || q.includes('gst')) {
+  if (q.includes('price') || q.includes('discount') || q.includes('refund') || q.includes('pay') || q.includes('gst') || q.includes('tax')) {
     return {
       specialist: 'Policy Gate',
-      text: `${KNOWLEDGE_LEDGER.policy.model} Perfumes: ₹500–₹800 (50ml). Attars: ₹300–₹550. Fancy bottle: +₹50. Confirm final quote on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`,
+      text: `${KNOWLEDGE_LEDGER.policy.model} ${KNOWLEDGE_LEDGER.policy.displayedPrices} Payment methods, tax documentation and any return/refund terms must be confirmed with the owner on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`,
     };
   }
 
   return {
     specialist: 'Crown Concierge',
-    text: `Welcome to ${KNOWLEDGE_LEDGER.brand} (${KNOWLEDGE_LEDGER.location}). We offer ${KNOWLEDGE_LEDGER.counts.perfumes} spray perfumes (50ml, ₹500–₹800), ${KNOWLEDGE_LEDGER.counts.attars} alcohol-free attars (₹300–₹550), Crown Mini (₹399), Saudi Combo (₹550), and Arabic Combo (₹786). Fancy bottle is ₹50 extra. Ask any product name or tap WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`,
+    text: `Welcome to ${KNOWLEDGE_LEDGER.brand} (${KNOWLEDGE_LEDGER.location}). The current catalogue lists ${KNOWLEDGE_LEDGER.counts.perfumes} spray perfumes, ${KNOWLEDGE_LEDGER.counts.attars} attar products and ${KNOWLEDGE_LEDGER.counts.combos} combo offers. ${KNOWLEDGE_LEDGER.policy.displayedPrices} Ask about any product or contact the owner on WhatsApp ${KNOWLEDGE_LEDGER.whatsapp}.`,
   };
 }

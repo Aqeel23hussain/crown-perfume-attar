@@ -10,19 +10,22 @@
   "scripts": {
     "dev": "npm run dev --workspace=@crown/storefront",
     "build": "npm run build --workspaces --if-present",
-    "test": "node --experimental-strip-types tests/design-tokens.test.mjs && node --experimental-strip-types tests/money.test.mjs && node --experimental-strip-types tests/commerce-domain.test.mjs",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present"
+    "test": "node --experimental-strip-types tests/design-tokens.test.mjs && node --experimental-strip-types tests/money.test.mjs && node --experimental-strip-types tests/commerce-domain.test.mjs && node --experimental-strip-types tests/static-export.test.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "keywords": [
     "perfume",
     "attar",
     "oud",
     "luxury",
-    "ecommerce",
-    "threejs",
-    "madina-sharif"
+    "whatsapp-first",
+    "nextjs",
+    "static-storefront"
   ],
   "author": "Crown Perfume & Attar",
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "postcss": "8.5.35",
+    "semver": "7.8.6"
+  }
 }

@@ -42,7 +42,7 @@ export function Navbar({ onOpenConcierge: _onOpenConcierge }: NavbarProps) {
               CROWN PERFUME &amp; ATTAR
             </span>
             <p className="hidden sm:block font-serif text-[11px] font-semibold tracking-wide text-[var(--color-gold)]">
-              Original Fragrance For Every Moment • Luxury in Every Spray
+              Fragrance For Every Moment • Luxury in Every Spray
             </p>
           </div>
         </Link>

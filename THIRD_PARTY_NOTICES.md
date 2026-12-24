@@ -1,56 +1,33 @@
-# Third-Party Notices & Open-Source Attributions
-## Crown Perfume & Attar
+# Third-Party Notices — Crown Perfume & Attar
 
-This project incorporates open-source software and algorithmic shader implementations under permissive licenses.
+**Updated:** 2026-12-24
 
----
+This file records the current direct application dependencies and project-owned packages. The exact resolved versions are in `package-lock.json`. Transitive dependency notices remain governed by their upstream licence files and the release-time dependency inventory.
 
-### 1. Three.js
-- **Repository:** https://github.com/mrdoob/three.js
-- **License:** MIT License
-- **Copyright:** (c) 2010-2026 Three.js Authors
+## Current direct application dependencies
 
-```
-The MIT License
+| Package | Purpose | Licence |
+|---|---|---|
+| Next.js | React framework and static export | MIT |
+| React / React DOM | UI runtime | MIT |
+| Tailwind CSS / @tailwindcss/postcss | Styling and build integration | MIT |
+| Motion | UI motion primitives | MIT |
+| Lucide React | Icon set | ISC |
+| clsx | Conditional class composition | MIT |
+| tailwind-merge | Tailwind class conflict resolution | MIT |
+| PostCSS | CSS transformation pipeline | MIT |
+| TypeScript | Type checking and compilation | Apache-2.0 |
 
-Copyright © 2010-2026 three.js authors
+## Project-owned packages
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+- `@crown/commerce-domain`
+- `@crown/design-system`
+- `@crown/motion-system`
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-```
+These are maintained in this repository and currently declare MIT in their package manifests.
 
----
+## Research-only / not currently bundled
 
-### 2. Motion (Motion for React)
-- **Repository:** https://github.com/motiondivision/motion
-- **License:** MIT License
-- **Copyright:** (c) 2018-2026 Framer B.V.
+The historical research register mentions Three.js, React Three Fiber, Drei, GSAP, shader utility libraries and other UI libraries. They are not current direct storefront dependencies and must not be represented as shipped functionality or bundled third-party code.
 
----
-
-### 3. Ashima Arts GLSL Simplex & Curl Noise
-- **Authors:** Ian McEwan, Stefan Gustavson (Ashima Arts)
-- **License:** MIT License
-- **Description:** Algorithmic procedural noise functions for volumetric fluids and Bakhoor incense smoke particles.
-
----
-
-### 4. Lygia Shader Utilities
-- **Author:** Patricio Gonzalez Vivo
-- **Repository:** https://lygia.xyz
-- **License:** MIT License
-- **Description:** Mathematical shader functions for procedural optics, fresnel reflection, and color space transformations.
-
----
-
-### 5. Lucide Icons
-- **Repository:** https://github.com/lucide-icons/lucide
-- **License:** ISC License
-- **Copyright:** (c) 2022-2026 Lucide Contributors
+Before adding any new library, verify its current licence and commercial terms, add the dependency through the workspace package manager, update the lockfile and record any required attribution here.

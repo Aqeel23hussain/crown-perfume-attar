@@ -2,8 +2,9 @@
 
 @layer base {
   :root {
-    --font-serif: var(--font-cormorant), Georgia, serif;
-    --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Local system stacks keep production builds independent of Google Fonts availability. */
+    --font-serif: 'Baskerville', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 
     /* Theme Tokens */
     --color-emerald-50: #F0F7F4;

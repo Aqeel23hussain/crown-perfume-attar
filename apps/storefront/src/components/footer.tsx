@@ -17,10 +17,10 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                Quality-Checked
+                Product Enquiries
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Guaranteed genuine formulations
+                Product details confirmed by our team
               </p>
             </div>
           </div>
@@ -34,7 +34,7 @@ export function Footer() {
                 Premium Quality
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Alcohol-free attar oils
+                Explore concentrated attar oils
               </p>
             </div>
           </div>
@@ -45,10 +45,10 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                Pan-India Delivery
+                Delivery Details
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Fast doorstep courier dispatch
+                Availability and charges confirmed on WhatsApp
               </p>
             </div>
           </div>
@@ -59,10 +59,10 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                Best Price
+                Displayed Prices
               </h4>
               <p className="text-[11px] text-[var(--color-ivory)]/70">
-                Direct shop prices from ₹300
+                Displayed catalogue prices; final quote on WhatsApp
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export function Footer() {
               </div>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-[var(--color-ivory)]/75">
-              Original Fragrance For Every Moment. Crown Perfume & Attar brings you pure concentrated attars and exquisite luxury perfumes crafted with devotion, high longevity, and accessible pricing.
+              Fragrance For Every Moment. Crown Perfume & Attar brings you concentrated attars and exquisite luxury perfumes with a range of fragrance profiles and displayed catalogue prices.
             </p>
 
             <div className="mt-4 text-xs text-[var(--color-gold)]/90 font-serif italic">
@@ -202,7 +202,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/products/premium-attar-combo-3-attar-10ml" className="font-semibold text-[var(--color-gold)] hover:underline">
-                  ★ Majlis-e-Crown 3-Attar Trio (₹786)
+                  ★ 3-Attar Gift Set
                 </Link>
               </li>
             </ul>
@@ -216,27 +216,22 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-[var(--color-ivory)]/75">
               <li>
                 <Link href="/#videos" className="hover:text-[var(--color-gold)] transition-colors">
-                  Product Reels &amp; Reviews
-                </Link>
-              </li>
-              <li>
-                <Link href="/orders/CRN-2026-001" className="hover:text-[var(--color-gold)] transition-colors">
-                  Order Status & Tracking
+                  Product Reels
                 </Link>
               </li>
               <li>
                 <span className="text-[var(--color-ivory)]/70">
-                  Pan-India Fast Courier Transit
+                  Delivery options confirmed on WhatsApp
                 </span>
               </li>
               <li>
                 <span className="text-[var(--color-ivory)]/70">
-                  100% Non-Alcoholic Pure Attar Oils
+                  Ask our team about product formulations
                 </span>
               </li>
               <li>
                 <span className="text-[var(--color-ivory)]/70">
-                  Safe & Tamper-Proof Packaging
+                  Packaging details confirmed with each enquiry
                 </span>
               </li>
               <li>

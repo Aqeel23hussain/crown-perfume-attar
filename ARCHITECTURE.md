@@ -1,224 +1,82 @@
-# CROWN PERFUME & ATTAR — SYSTEM ARCHITECTURE & GOVERNANCE
-**Document:** `ARCHITECTURE.md`  
-**Date:** 2026-10-30  
-**Status:** CANONICAL ARCHITECTURE SPECIFICATION  
-**Architect:** Lead Autonomous Engineering Architect  
+# Crown Perfume & Attar — Current Architecture
 
----
+**Updated:** 2026-12-24  
+**Status:** Current verified implementation plus explicitly separated future architecture.
 
-## 1. Architectural Philosophy: Composable Commerce with Three Loops
+## 1. Business model
 
-Crown Perfume & Attar is engineered not as a static monolithic template, but as a **Composable Commerce Platform** driven by three continuously improving feedback loops:
+Crown is a WhatsApp-first fragrance discovery and enquiry storefront.
 
-```mermaid
-flowchart TD
-    subgraph LoopA["LOOP A: Development & Quality Loop"]
-        D1["Discover & Plan"] --> D2["Implement Feature"]
-        D2 --> D3["Automated Tests (Type, Unit, E2E)"]
-        D3 --> D4["Browser & Mobile Screenshot Inspection"]
-        D4 --> D5{"Criteria Met?"}
-        D5 -- No --> D6["Critique & Repair (Max 3 Tries)"]
-        D6 --> D3
-        D5 -- Yes --> D7["Verified Milestone Release"]
-    end
+- Customers browse products, select items and prepare an enquiry.
+- The website opens WhatsApp with a pre-filled message.
+- The owner confirms availability, final price, delivery, payment method and terms directly with the customer.
+- The website does not collect payments, create confirmed orders, reserve stock or provide live order tracking.
 
-    subgraph LoopB["LOOP B: 24/7 Business Operations Loop"]
-        B1["Incoming Event (Order / Payment / Stock)"] --> B2["Validate Signature & Idempotency Key"]
-        B2 --> B3["Classify against Deterministic Policy"]
-        B3 --> B4{"Risk Level?"}
-        B4 -- Low Risk --> B5["Execute Permitted Tool"]
-        B4 -- Financial Mutation --> B6["Create Pending HITL Approval Token"]
-        B5 --> B7["Append to Immutable Audit Trail"]
-        B6 --> B8["Push Owner Alert (WhatsApp / Dashboard)"]
-        B7 --> B9["Event Accounted For"]
-    end
+Online checkout, payment gateways, order processing and automated fulfilment are out of scope unless the business owner explicitly changes the model.
 
-    subgraph LoopC["LOOP C: Growth & Intelligence Loop"]
-        C1["Collect Privacy-Conscious Storefront Events"] --> C2["Reconcile Funnel (2D vs 3D, Margin, Returns)"]
-        C2 --> C3["Detect Statistical Anomalies / Friction"]
-        C3 --> C4["Generate Structured Action Blueprint"]
-        C4 --> C5["Observation -> Evidence -> Hypothesis -> Action"]
-        C5 --> C6["Owner Signs Off Experiment"]
-        C6 --> C7["Measure Delta Against Baseline"]
-    end
-```
+## 2. Current verified implementation
 
----
+| Area | Current state |
+|---|---|
+| Public storefront | Next.js 15.5.31, React 19, TypeScript, Tailwind CSS 4 |
+| Rendering | Next.js static export to `apps/storefront/out` |
+| Catalogue source | `packages/commerce-domain/src/index.ts` |
+| Catalogue size | 25 current product/offer entries; source data is code-managed |
+| Customer conversion | Enquiry bag → WhatsApp handoff |
+| SEO assets | Build-time AEO JSON, `llms.txt`, `robots.txt`, `sitemap.xml` |
+| Security headers | Cloudflare Pages `_headers` and Vercel `vercel.json` transition configuration |
+| Admin | No public admin routes; separate private app is not implemented |
+| Backend | No production Worker, database or object-storage integration |
+| Analytics | No production analytics API or durable analytics store |
+| PWA | Draft PR #1; real Android/iOS acceptance tests remain outstanding |
 
-## 2. Monorepo Structure & File Ownership
+The public app contains no owner-only API handlers, order API or dynamic order-tracking route.
 
-The codebase is organized as a unified monorepo to guarantee that business invariants (prices in paise, catalogue records, validation schemas) are defined in one authoritative package and consumed across all applications:
+## 3. Repository boundaries
 
-```
-crown-perfume/
-├── apps/
-│   ├── storefront/             # Next.js 15 customer web application (SSR / SSG)
-│   ├── virtual-boutique/       # React Three Fiber 3D interactive boutique canvas
-│   ├── admin/                  # Owner operations & HITL approval dashboard
-│   └── api/                    # Cloudflare Worker / edge API route handlers
-│
-├── packages/
-│   ├── design-system/          # Shared luxury theme tokens, Radix UI & components
-│   ├── motion-system/          # Motion choreography, spring presets, reduced-motion hooks
-│   ├── commerce-domain/        # Pure domain entities: Money, Product, Cart, Order, Inventory
-│   ├── agent-core/             # Deterministic policies, state machine & orchestration
-│   ├── agent-tools/            # Allowlisted, Zod-typed tool contracts (Zero SQL)
-│   ├── analytics/              # First-party privacy event definitions & metric math
-│   ├── contracts/              # Zod schemas for all API payloads and webhooks
-│   └── security/               # HMAC signing, constant-time compare, token verification
-│
-├── database/
-│   ├── migrations/             # Drizzle ORM declarative SQL migrations
-│   ├── seed/                   # 6 signature Madina Sharif fragrances seed data
-│   └── tests/                  # Database integrity & transactional isolation tests
-│
-├── assets/
-│   ├── product-photography/    # High-resolution flacon & packaging imagery
-│   ├── 3d-models/              # Compressed GLB assets (DRACO / Meshopt)
-│   ├── textures/               # Power-of-two WebP PBR maps
-│   └── fonts/                  # Cormorant Garamond & Montserrat web fonts
-│
-├── .agents/
-│   └── skills/                 # Antigravity persistent Agent Skills (SKILL.md)
-│       ├── research-and-license-audit/
-│       ├── motion-ui-engineering/
-│       ├── commerce-implementation/
-│       ├── agent-security/
-│       ├── browser-qa/
-│       └── release-engineering/
-│
-├── docs/
-│   ├── PRODUCT_SPEC.md
-│   ├── ARCHITECTURE.md
-│   ├── DESIGN_SYSTEM.md
-│   ├── MOTION_GUIDE.md
-│   ├── SECURITY_MODEL.md
-│   ├── DATA_DICTIONARY.md
-│   ├── LICENCE_REGISTER.md
-│   ├── COST_REGISTER.md
-│   ├── RUNBOOK.md
-│   └── ACCEPTANCE_TESTS.md
-├── THIRD_PARTY_NOTICES.md
-├── SECURITY.md
-└── README.md
-```
+- `apps/storefront`: public static website only.
+- `apps/admin`: documented boundary for a future private owner console; not a runnable application.
+- `apps/api`: documented boundary for a future backend; no Worker entry point or bindings yet.
+- `packages/commerce-domain`: shared product data, money calculations and WhatsApp enquiry composition.
+- `packages/design-system`, `packages/motion-system`: shared presentation components.
+- `database/`: no production schema or migrations are currently implemented.
 
----
+## 4. Target architecture — not yet implemented
 
-## 3. Cost Boundaries & Quota Limits (Cloudflare Free Tier)
+The intended separation is:
 
-All architecture decisions are grounded in Cloudflare’s current published quotas:
+1. **Storefront:** static public assets delivered through a CDN. No private credentials or owner operations in the browser.
+2. **API:** separate Cloudflare Worker, customer-owned, with D1 for structured catalogue data and R2 for product images if approved.
+3. **Admin:** separately deployed private owner console. Authenticate with a verified identity provider/Cloudflare Access, enforce MFA and roles, and call only protected API endpoints.
+4. **Audit:** record every owner mutation with actor, timestamp, request ID and before/after values.
+5. **Publishing:** define a tested catalogue publication mechanism before implementing product editing. The current static catalogue is compiled from source, so changing product data currently requires a code update and rebuild.
 
-| Service | Published Free Tier Quota | Crown Architectural Enforcement | Failure Mode Mitigation |
-|---|---|---|---|
-| **Cloudflare Workers** | 100,000 requests / day<br>10 ms CPU time per request<br>5 Cron Triggers per account | Thin edge functions (<3ms CPU); all heavy rendering offloaded to client WebGL; batch background tasks. | Daily monitoring alert at 75,000 requests. |
-| **Cloudflare D1 (SQLite)** | 5,000,000 row reads / day<br>100,000 row writes / day<br>500 MB max DB size | Strict compound indexes (`slug`, `status`, `created_at`) to eliminate full table scans. In-memory edge cache (`stale-while-revalidate`) for product catalogue. | D1 queries stop on exhaustion; static cached JSON catalog serves browse traffic. |
-| **Cloudflare R2** | 10 GB storage / month<br>1,000,000 Class A writes / mo<br>10,000,000 Class B reads / mo<br>**Zero Egress Fees** | 3D models and high-res photography hosted on R2. Client caches assets via HTTP `Cache-Control: public, max-age=31536000, immutable`. | Assets compressed before upload (<8MB total scene). |
-| **Cloudflare Pages** | Unlimited bandwidth<br>500 builds / month<br>25 MiB max single file size | Single-page application build output optimized; files >25 MiB routed to R2. | Zero bandwidth overages possible. |
+The exact public catalogue delivery mechanism (runtime read-only JSON versus build-triggered static publication) remains an architecture decision to settle before the admin app is implemented.
 
----
+## 5. Security invariants
 
-## 4. Day-One Migration Strategy (Hexagonal Architecture)
+- Never place secrets in `NEXT_PUBLIC_*`, browser bundles or Git history.
+- Public storefront code must not contain admin credentials or privileged API operations.
+- Keep owner routes outside the public storefront.
+- Require server-side authorization for every admin mutation; hiding a button or checking whether an environment variable exists is not authentication.
+- Validate all inputs, restrict CORS to known origins, rate-limit public ingestion and avoid collecting unnecessary personal data.
+- Never cache private or no-store responses in the service worker or CDN.
+- Customer owns the production GitHub, domain, Cloudflare and business data accounts; FAMONA receives delegated least-privilege access.
 
-To eliminate vendor lock-in, all commerce operations follow **Hexagonal Ports & Adapters**:
+## 6. Hosting and capacity
 
-```
-                       ┌──────────────────────────────────────────────┐
-                       │          Pure Domain Core (TypeScript)       │
-                       │   Entities: Money(Paise), Product, Order     │
-                       │   Rules: Stock reservation, Discount limits  │
-                       └──────────────────────┬───────────────────────┘
-                                              │
-                     ┌────────────────────────┴────────────────────────┐
-                     ▼                                                 ▼
-        ┌─────────────────────────┐                       ┌─────────────────────────┐
-        │  IProductRepository     │                       │  IPaymentGateway        │
-        │  IOrderRepository       │                       │  IShippingAdapter       │
-        └────────────┬────────────┘                       └────────────┬────────────┘
-                     │                                                 │
-          ┌──────────┴──────────┐                           ┌──────────┴──────────┐
-          ▼                     ▼                           ▼                     ▼
-┌──────────────────┐  ┌──────────────────┐        ┌──────────────────┐  ┌──────────────────┐
-│ Cloudflare D1    │  │ PostgreSQL /     │        │ Razorpay /       │  │ Cashfree /       │
-│ Drizzle Adapter  │  │ Medusa Adapter   │        │ Stripe Adapter   │  │ Delhivery Adapt. │
-│ (Current Tier 0) │  │ (Migration Ready)│        │ (Current Tier 0) │  │ (Configurable)   │
-└──────────────────┘  └──────────────────┘        └──────────────────┘  └──────────────────┘
-```
+The static storefront is designed for CDN delivery. Public browsing should not require a Worker or database request per page view. Any future Worker usage must be measured separately against the customer's actual plan and current provider quotas.
 
-**Portability Invariant:** If Crown scales beyond D1 free quotas, switching persistence to PostgreSQL / Medusa requires implementing the `IOrderRepository` and `IProductRepository` interfaces in `packages/commerce-domain/`. The Next.js storefront, 3D boutique, and Crown Agent remain 100% untouched.
+No claim of 100,000 concurrent visitors is made. Validate real traffic with staged load tests and p95/p99 latency, error rate, cache hit ratio and backend request counts.
 
----
+## 7. Owner content sign-off
 
-## 5. Non-Negotiable Engineering Contracts
+Before production, the business owner must verify the legal/business name, address and contact channels; every product name, image, note and formulation/ingredient claim; authenticity/originality claims; displayed prices and combo eligibility; current stock; delivery service areas, charges and timelines; packaging promises; testimonials and permissions; refund/return terms; and tax/invoice wording. Do not publish a claim merely because it exists in old source data.
 
-### 5.1. Commerce Contract
-1. **Integer Paise Financial Representation:** All monetary values are strictly stored and computed as integer paise (`type Paise = number & { readonly __brand: unique symbol }`). Zero floating point calculations.
-2. **Single Authoritative Record:** Inventory is reserved atomically in the database during order creation.
-3. **Verified Gateway Evidence:** Order payment state can ONLY transition from `PENDING` to `PAID` via cryptographically verified webhook payload with HMAC-SHA256 signature.
-4. **Idempotency:** Every checkout initiation and webhook event requires a unique idempotency key (`idempotency_key = hash(order_id, event_type, timestamp)`).
+## 8. Release gates
 
-### 5.2. Motion Contract
-1. **Zero Blocking:** No animation may ever block user navigation, product inspection, or checkout.
-2. **Accessibility First:** All motion components must query `useReducedMotion()`. If reduced motion is requested, transitions snap immediately (`duration: 0`).
-3. **Hardware Acceleration:** Animations strictly utilize `transform` (GPU translate/scale) and `opacity`. Never animate `width`, `height`, `margin`, or `top` to prevent layout thrashing.
-4. **Zero Autoplay Audio:** Sound effects, if ever added, are opt-in only.
-
-### 5.3. Crown Agent v1 Governance Contract
-1. **Zero Direct Database Mutation:** The AI agent possesses zero raw SQL privileges. It cannot run `DROP`, `UPDATE`, or `DELETE`.
-2. **Allowlisted Tools with Zod Schemas:** The agent interacts exclusively through typed tools (`findProductsByNote`, `checkPincodeServiceability`, `getOrderTrackingStatus`).
-3. **Human-in-the-Loop (HITL) Gate:** The agent cannot autonomously:
-   - Issue refunds.
-   - Change product prices or create discount codes > 15%.
-   - Override payment statuses.
-   - Send mass broadcast marketing messages.
-   - Export customer personal phone numbers or addresses.
-   Any such proposal creates a signed record in `agent_pending_approvals` requiring human owner sign-off.
-4. **Untrusted Model Output:** All model inferences are treated as untrusted user input until validated against strict business rules.
-
----
-
-## 6. Dual Checkout Architecture
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Customer
-    participant Store as Storefront (Next.js)
-    participant Edge as Cloudflare Edge API
-    participant D1 as D1 Database
-    participant Gateway as Razorpay / Cashfree
-    participant WhatsApp as WhatsApp wa.me
-
-    Customer->>Store: Click "Checkout" (Select Online or WhatsApp)
-    Store->>Edge: POST /api/checkout/initiate (Items, Address, Method)
-    Edge->>Edge: Server recalculates integer paise total & reserves stock
-    Edge->>D1: Insert Order (Status: PAYMENT_PENDING)
-
-    alt Online Payment Selected
-        Edge->>Gateway: Create Gateway Order (Paise Total)
-        Gateway-->>Edge: Gateway Order ID
-        Edge-->>Store: Return Gateway Credentials
-        Store->>Customer: Launch Hosted Payment Modal
-        Customer->>Gateway: Complete UPI / Card Payment
-        Gateway->>Edge: POST /api/webhooks/payment (HMAC-SHA256 Signature)
-        Edge->>Edge: Verify Signature (crypto.timingSafeEqual)
-        Edge->>D1: Update Order (Status: PAID), Decrement Reserved Stock
-        Edge-->>Gateway: HTTP 200 OK
-        Store->>Customer: Display Order Confirmation
-    else WhatsApp Assisted Order Selected
-        Edge->>Edge: Generate Tamper-Proof Signed Link (HMAC of Order Payload)
-        Edge-->>Store: Return https://wa.me/91XXXXXXXXXX?text=SignedPayload
-        Store->>Customer: Redirect to WhatsApp with Structured Order Summary
-        Customer->>WhatsApp: Send Message to Official Store Number
-    end
-```
-
----
-
-## 7. Security, DPDP & Threat Model
-
-- **India DPDP Act (2023) Compliance:** Minimal PII storage. Customer phone numbers are masked in internal agent logs (`+91 98****1234`).
-- **Input Sanitization:** All user inputs (chat concierge, checkout address fields) sanitized against XSS and SQL injection via Zod schemas.
-- **Constant-Time Verification:** All signature verifications employ `crypto.timingSafeEqual` to eliminate timing attack vectors.
-- **Audit Logging:** Every administrative action, agent tool invocation, and approval decision is immutably logged with timestamp, actor ID, and IP address hash.
-
+- Exact commit passes dependency audit, Gitleaks, tests, TypeScript, static build and generated-artifact checks.
+- Preview deployment verifies headers, content types, product pages, AEO JSON and WhatsApp handoff.
+- PWA passes the checklist in `docs/PWA_DEVICE_QA.md` on real devices.
+- Admin remains disabled until identity, authorization, persistence and audit logging are implemented.
+- No production merge, deployment or DNS cutover without explicit owner approval.

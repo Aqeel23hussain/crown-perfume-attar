@@ -9,17 +9,20 @@ out/
 build/
 dist/
 
-# Cloudflare & Edge tooling
+# Cloudflare & deployment tooling
 .wrangler/
 .cloudflare/
-
-# Environment and secrets (Strictly no secrets in source control)
-.env
-.env*.local
-.env.development
-.env.test
-.env.production
 .dev.vars
+.dev.vars.*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.secrets/
+.secrets.*
 
 # Logs and debugging
 npm-debug.log*
@@ -48,9 +51,8 @@ coverage/
 *.sln
 *.sw?
 
-
 # TypeScript build cache
 *.tsbuildinfo
 
-.vercel
-.env*
+# Vercel
+.vercel/

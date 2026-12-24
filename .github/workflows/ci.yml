@@ -1,0 +1,128 @@
+name: Quality and secret scanning
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "hardening/**"
+      - "infra/**"
+      - "feat/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Typecheck, tests and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Enforce patched runtime dependency versions
+        run: |
+          node <<'NODE'
+          function atLeast(actual, minimum) {
+            const a = actual.split('.').map(Number);
+            const m = minimum.split('.').map(Number);
+            for (let i = 0; i < 3; i++) {
+              if ((a[i] || 0) > (m[i] || 0)) return true;
+              if ((a[i] || 0) < (m[i] || 0)) return false;
+            }
+            return true;
+          }
+          const next = require('next/package.json').version;
+          const [major, minor, patch] = next.split('.').map(Number);
+          const patchedNext =
+            (major === 15 && (minor > 5 || (minor === 5 && patch >= 31))) ||
+            (major === 16 && (minor > 5 || (minor === 5 && patch >= 2)));
+          const postcss = require('postcss/package.json').version;
+          const semver = require('semver/package.json').version;
+          const sharp = require('sharp').versions.sharp;
+          if (!patchedNext) throw new Error(`Next.js ${next} is below the approved security floor.`);
+          if (!atLeast(postcss, '8.5.35')) throw new Error(`PostCSS ${postcss} is below 8.5.35.`);
+          if (!atLeast(semver, '7.8.6')) throw new Error(`semver ${semver} is below 7.8.6.`);
+          if (!atLeast(sharp, '0.35.5')) throw new Error(`Sharp ${sharp} is below 0.35.5.`);
+          console.log(`Approved runtime: Next.js ${next}; PostCSS ${postcss}; semver ${semver}; Sharp ${sharp}`);
+          NODE
+
+      - name: Verify dependency tree
+        run: npm ls next postcss semver sharp
+
+      - name: Audit all dependencies
+        run: npm audit --audit-level=high
+
+      - name: Validate service worker syntax when present
+        run: |
+          if [ -f apps/storefront/public/sw.js ]; then
+            node --check apps/storefront/public/sw.js
+          fi
+
+      - name: Validate PWA install assets when present
+        run: |
+          if [ -f apps/storefront/src/app/manifest.ts ]; then
+            test -s apps/storefront/public/crown-pwa-icon-192.png
+            test -s apps/storefront/public/crown-pwa-icon-512.png
+            test -s apps/storefront/public/crown-pwa-icon-180.png
+          fi
+
+      - name: Unit and domain tests
+        run: npm run test
+
+      - name: TypeScript checks
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify static export artifacts when export mode is enabled
+        run: |
+          if grep -q "output: 'export'" apps/storefront/next.config.ts; then
+            find apps/storefront/out -maxdepth 4 -type f | sort | head -100
+            test -s apps/storefront/out/index.html
+            test -s apps/storefront/out/llms.txt
+            test -s apps/storefront/out/robots.txt
+            test -s apps/storefront/out/sitemap.xml
+            test -s apps/storefront/out/_headers
+            test -n "$(find apps/storefront/out/api -type f -print -quit)"
+            test -n "$(find apps/storefront/out/products -name '*.html' -print -quit)"
+            if [ -f apps/storefront/public/sw.js ]; then
+              test -s apps/storefront/out/sw.js
+              test -s apps/storefront/out/manifest.webmanifest
+              test -s apps/storefront/out/offline.html
+              test -s apps/storefront/out/crown-pwa-icon-180.png
+              test -s apps/storefront/out/crown-pwa-icon-192.png
+              test -s apps/storefront/out/crown-pwa-icon-512.png
+            fi
+          fi
+
+
+  secrets:
+    name: Full-history secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout complete Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan repository history for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

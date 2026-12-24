@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, MessageCircle, Crown, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from '@crown/motion-system';
-import { ThreeDTiltCard } from './three-d-tilt-card';
+import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
 
 interface StageEdition {
   id: string;
@@ -13,50 +13,52 @@ interface StageEdition {
   arabicName: string;
   price: string;
   imageUrl: string;
-  accentGlow: string;
   notes: [string, string, string];
   story: string;
   waText: string;
 }
 
-const EDITIONS: StageEdition[] = [
-  {
-    id: 'islamic_550',
-    badge: 'Sacred Trio • 3 × 5ml',
-    name: 'Saudi Combo',
-    arabicName: 'مجموعة العطور المباركة',
-    price: '₹550',
-    imageUrl: '/brand/islamic-attar-trio-550.jpg',
-    accentGlow: 'rgba(16, 185, 129, 0.38)',
-    notes: ['Rawdha', 'Hajre Aswad', 'Kiswah'],
-    story: 'Alcohol-free devotional attars crafted for prayer & gifting.',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about the Saudi Combo (3 × 5ml, ₹550).',
-  },
-  {
-    id: 'trio_786',
-    badge: 'Auspicious Gift Box • 3 × 10ml',
-    name: 'Arabic Combo',
-    arabicName: 'عرض التاج الخاص ٧٨٦',
-    price: '₹786',
-    imageUrl: '/brand/arabic-combo-786.jpg',
-    accentGlow: 'rgba(245, 222, 150, 0.38)',
-    notes: ['Ameer Al Oud', 'Zohrana', 'Shaya'],
-    story: 'Any 3 concentrated 10ml attars in a presentation box.',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about the Arabic Combo (Buy 3 @ ₹786).',
-  },
-  {
-    id: 'crown_mini_399',
-    badge: 'Combo Offer • 3 × 10ml',
-    name: 'Crown Mini',
-    arabicName: 'كراون ميني 399',
-    price: '₹399',
-    imageUrl: '/brand/crown-mini-399.jpg',
-    accentGlow: 'rgba(212, 175, 55, 0.42)',
-    notes: ['Any 3 Perfumes', '10ml Bottles', 'Unisex Collection'],
-    story: 'Buy any 3 × 10ml perfumes from our collection for only ₹399.',
-    waText: 'Hello Crown Perfume & Attar, I would like to enquire about the Crown Mini Combo (Buy any 3 × 10ml @ ₹399).',
-  },
-];
+const formatINR = (paise: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(paise / 100);
+
+const comboProducts = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'combo_offer');
+const featuredProducts = SIGNATURE_FRAGRANCES.filter(
+  (item) => item.product.category !== 'combo_offer' && item.product.isFeatured
+).slice(0, 2);
+const fallbackProducts = SIGNATURE_FRAGRANCES.filter(
+  (item) => item.product.category !== 'combo_offer' && !item.product.isFeatured
+).slice(0, Math.max(0, 2 - featuredProducts.length));
+const stageProducts = [...featuredProducts, ...fallbackProducts, ...comboProducts].slice(0, 3);
+
+const EDITIONS: StageEdition[] = stageProducts.map((item) => {
+  const variant = item.variants[0];
+  const isCombo = item.product.category === 'combo_offer';
+  const notes = item.product.notes;
+  const noteTriplet: [string, string, string] = [
+    notes.top[0] || item.product.olfactoryFamily,
+    notes.heart[0] || item.product.olfactoryFamily,
+    notes.base[0] || item.product.olfactoryFamily,
+  ];
+  return {
+    id: item.product.id,
+    badge: isCombo
+      ? 'Current Gift Set'
+      : item.product.category === 'perfume_50ml'
+        ? '50ml Perfume'
+        : 'Attar Product',
+    name: item.product.posterName,
+    arabicName: item.product.arabicName || item.product.posterName,
+    price: variant ? formatINR(variant.priceInPaise) : 'Enquire',
+    imageUrl: item.product.imageUrl,
+    notes: noteTriplet,
+    story: item.product.description,
+    waText: `Hello Crown Perfume & Attar, I would like to enquire about ${item.product.posterName}. Please confirm current availability, final price and delivery options.`,
+  };
+});
 
 export function RoyalMotionStage({ onChime }: { onChime?: () => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -85,12 +87,12 @@ export function RoyalMotionStage({ onChime }: { onChime?: () => void }) {
         {/* Top Stage Bar */}
         <div className="flex items-center justify-between border-b border-[#D4AF37]/25 pb-3 mb-4">
           <span className="font-serif text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-[#D4AF37]">
-            Combo Offers
+            Featured Fragrances
           </span>
           <button
             type="button"
             onClick={() => setAutoPlay((p) => !p)}
-            aria-label={autoPlay ? 'Pause combo cycle' : 'Play combo cycle'}
+            aria-label={autoPlay ? 'Pause featured fragrance rotation' : 'Play featured fragrance rotation'}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-black/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#F5DE96] hover:border-[#D4AF37]"
           >
             {autoPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}

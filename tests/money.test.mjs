@@ -1,50 +1,79 @@
-// tests/money.test.mjs
-// Crown Perfume & Attar — Money / Paise Calculation Tests
+// Crown Perfume & Attar — actual money and enquiry-domain tests.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import {
+  Cart,
+  composeEnquiryWhatsAppMessage,
+  formatINR,
+  paiseToINR,
+  toPaise,
+} from '../packages/commerce-domain/src/index.ts';
 
-test('Paise to INR conversion is correct', () => {
-  const paise = 59900;
-  const inr = paise / 100;
-  assert.equal(inr, 599.00);
-});
+const sampleItem = {
+  variantId: 'variant-test-50ml',
+  productSlug: 'test-fragrance',
+  productName: 'Test Fragrance',
+  variantTitle: '50ml Spray',
+  unitPriceInPaise: 59900,
+  quantity: 2,
+};
 
 test('INR to paise conversion rounds correctly', () => {
-  const inr = 599.99;
-  const paise = Math.round(inr * 100);
-  assert.equal(paise, 59999);
+  assert.equal(toPaise(599.99), 59999);
+  assert.equal(paiseToINR(toPaise(599.99)), 599.99);
 });
 
-test('formatINR formats correctly for Indian locale', () => {
-  const formatted = new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(599);
-  // Should contain ₹ and 599
-  assert.ok(formatted.includes('599'), `Expected 599 in ${formatted}`);
+test('formatINR uses Indian currency formatting', () => {
+  assert.match(formatINR(59900), /599/);
+  assert.match(formatINR(59900), /₹/);
 });
 
-test('Free shipping threshold is 1999 INR = 199900 paise', () => {
-  const threshold = 199900;
-  assert.equal(threshold / 100, 1999);
+test('enquiry bag subtotal uses displayed item prices only', () => {
+  const cart = new Cart([sampleItem]);
+  const summary = cart.getSummary();
+
+  assert.equal(summary.itemCount, 2);
+  assert.equal(summary.subtotalInPaise, 119800);
+  assert.deepEqual(Object.keys(summary).sort(), ['itemCount', 'items', 'subtotalInPaise']);
 });
 
-test('Cart subtotal calculation is correct', () => {
-  const items = [
-    { unitPriceInPaise: 59900, quantity: 2 },
-    { unitPriceInPaise: 29900, quantity: 1 },
-  ];
-  const subtotal = items.reduce((s, i) => s + i.unitPriceInPaise * i.quantity, 0);
-  assert.equal(subtotal, 149700); // 119800 + 29900
+test('different custom gift-set selections remain separate enquiry lines', () => {
+  const cart = new Cart();
+  cart.addItem({ ...sampleItem, variantId: 'combo:attar-a-attar-b-attar-c', productName: 'Three-Attar Gift Set' });
+  cart.addItem({ ...sampleItem, variantId: 'combo:attar-a-attar-b-attar-d', productName: 'Three-Attar Gift Set' });
+
+  const summary = cart.getSummary();
+  assert.equal(summary.items.length, 2);
+  assert.notEqual(summary.items[0].variantId, summary.items[1].variantId);
 });
 
-test('10% coupon discount rounds to integer paise', () => {
-  const subtotal = 59900;
-  const pct = 10;
-  const discount = Math.round(subtotal * pct / 100);
-  assert.equal(discount, 5990);
-  assert.equal(typeof discount, 'number');
-  assert.equal(Number.isInteger(discount), true);
+test('enquiry bag rejects malformed persisted items and clamps quantities', () => {
+  const cart = new Cart([
+    sampleItem,
+    { ...sampleItem, variantId: 'negative-price', unitPriceInPaise: -1 },
+    { ...sampleItem, variantId: 'fractional-price', unitPriceInPaise: 10.5 },
+    { ...sampleItem, variantId: 'invalid-quantity', quantity: Number.NaN },
+    null,
+    'not-an-item',
+  ]);
+
+  const summary = cart.getSummary();
+  assert.equal(summary.items.length, 1);
+  assert.equal(summary.subtotalInPaise, 119800);
+
+  cart.addItem({ ...sampleItem, variantId: 'too-many', quantity: 500 });
+  assert.equal(cart.getSummary().items.find((item) => item.variantId === 'too-many')?.quantity, 99);
+
+  cart.addItem({ ...sampleItem, variantId: 'invalid-add', unitPriceInPaise: 0 });
+  assert.equal(cart.getSummary().items.some((item) => item.variantId === 'invalid-add'), false);
+});
+
+test('enquiry message does not invent shipping, discount or payable totals', () => {
+  const message = composeEnquiryWhatsAppMessage(new Cart([sampleItem]).getSummary());
+
+  assert.match(message, /Displayed item subtotal/);
+  assert.match(message, /delivery options and charges/);
+  assert.match(message, /no order or payment is confirmed/i);
+  assert.doesNotMatch(message, /shipping estimate|free delivery|coupon|total payable/i);
 });

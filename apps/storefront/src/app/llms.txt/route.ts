@@ -5,9 +5,9 @@ export const dynamic = 'force-static';
 export function GET() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app';
 
-  const perfumes = SIGNATURE_FRAGRANCES.filter((i) => i.product.category === 'perfume_50ml');
-  const attars = SIGNATURE_FRAGRANCES.filter((i) => i.product.category === 'attar_10ml');
-  const combos = SIGNATURE_FRAGRANCES.filter((i) => i.product.category === 'combo_offer');
+  const perfumes = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'perfume_50ml');
+  const attars = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'attar_10ml');
+  const combos = SIGNATURE_FRAGRANCES.filter((item) => item.product.category === 'combo_offer');
 
   const fmt = (item: (typeof SIGNATURE_FRAGRANCES)[number]) => {
     const price = Math.round((item.variants[0]?.priceInPaise ?? 0) / 100);
@@ -17,7 +17,7 @@ export function GET() {
   const body = [
     '# Crown Perfume & Attar',
     '',
-    '> Crown Perfume & Attar is a fragrance house in Ahmedabad, Gujarat offering alcohol-free attars (₹300–₹550) and 50ml spray perfumes (₹500–₹800) via WhatsApp enquiry.',
+    '> A fragrance house in Ahmedabad, Gujarat offering perfumes and attar products through WhatsApp-first enquiries. Displayed prices are indicative; availability, final price and delivery terms are confirmed by the owner.',
     '',
     '## Quick Facts',
     '- Business Name: Crown Perfume & Attar',
@@ -25,26 +25,23 @@ export function GET() {
     '- Promoted By: Saiyed Mohammed Faizan',
     '- WhatsApp & Call: +91 9825140115 (https://wa.me/919825140115)',
     '- Instagram: https://www.instagram.com/saiyedfaizan23/',
-    '- Ordering Model: WhatsApp-first enquiry (no online payment gateway; displayed prices are indicative and confirmed on WhatsApp)',
-    '- Fancy Bottle Option: ₹50 extra per bottle when requested',
-    '- Updated: 2026-12-20',
+    '- Enquiry Model: WhatsApp-first; no online checkout or payment collection on this website.',
+    '- Delivery: Availability, supported locations, charges and dispatch timeline are confirmed directly by the owner.',
+    `- Updated: ${new Date().toISOString().slice(0, 10)}`,
     '',
-    `## 50ml Spray Perfumes (${perfumes.length} items, ₹500–₹800)`,
+    `## 50ml Spray Perfumes (${perfumes.length} catalogue entries)`,
     ...perfumes.map(fmt),
     '',
-    `## Alcohol-Free Concentrated Attars (${attars.length} items, ₹300–₹550)`,
+    `## Attar Products (${attars.length} catalogue entries)`,
     ...attars.map(fmt),
     '',
     '## Combo Offers',
     ...combos.map(fmt),
-    '- Crown Mini (Buy any 3 × 10ml perfumes) — ₹399',
-    '- Saudi Combo (3 × 5ml: Rawdha, Hajre Aswad, Kiswah) — ₹550',
-    '- Arabic Combo (3 × 10ml eligible ₹300–₹350 attars: e.g., Ameer Al Oud, Zohrana, Shaya) — ₹786',
     '',
     '## Common Questions',
-    '- **How to order?** Add items to the Enquiry Bag on the website and tap "Enquire via WhatsApp". Our team confirms stock, final price, payment method, and Pan-India delivery.',
-    '- **Are attars alcohol-free?** Yes. All Crown attar oils are alcohol-free.',
-    '- **Is Pan-India delivery available?** Yes. Orders ship from Ahmedabad, Gujarat via carefully packed courier. Delivery charge, dispatch timing, payment options, and damaged/leaking bottle assistance are confirmed on WhatsApp.',
+    '- **How do I enquire?** Add items to the Enquiry Bag and tap Enquire via WhatsApp. The owner confirms availability, final price, delivery options and charges, and payment terms.',
+    '- **Are the products alcohol-free?** Contact the owner for product-specific formulation and ingredient confirmation.',
+    '- **Is nationwide delivery guaranteed?** The website does not make a nationwide delivery promise. Supported locations, charges and timelines are confirmed directly on WhatsApp.',
     '',
   ].join('\n');
 
