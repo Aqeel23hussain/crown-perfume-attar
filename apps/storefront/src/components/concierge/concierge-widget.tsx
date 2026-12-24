@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Sparkles, X, Send, Bot, User, MessageCircle, ShieldAlert } from 'lucide-react';
+import { Sparkles, X, Send, Bot, User, MessageCircle, ShieldAlert, Mic, MicOff } from 'lucide-react';
 import { SIGNATURE_FRAGRANCES } from '@crown/commerce-domain';
-import { buildLedgerReply } from '../../data/knowledge-ledger';
+import { buildLedgerReply, type ConciergeLang } from '../../data/knowledge-ledger';
 
 interface Message {
   sender: 'user' | 'agent';
@@ -21,13 +21,64 @@ export function ConciergeWidget() {
     return () => window.removeEventListener('crown:open-concierge', onOpen);
   }, []);
   const [input, setInput] = useState('');
+  const [lang, setLang] = useState<ConciergeLang>('en');
+  const [listening, setListening] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'agent',
-      text: 'Salam Alaykum! I am Crown Concierge. How can I help you pick a perfume or attar today?',
-      specialist: 'Concierge Specialist',
+      text: 'Salam Alaykum! I am Crown Digital Fragrance Concierge. How can I help you pick a perfume or attar today?',
+      specialist: 'Digital Fragrance Concierge',
     },
   ]);
+
+  const startVoiceInput = () => {
+    const w = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        maxAlternatives: number;
+        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        maxAlternatives: number;
+        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+      };
+    };
+    const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SR) {
+      setVoiceNote('Voice not supported in this browser. Please type your question.');
+      return;
+    }
+    const rec = new SR();
+    rec.lang = lang === 'hi' ? 'hi-IN' : lang === 'gu' ? 'gu-IN' : 'en-IN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    setListening(true);
+    setVoiceNote('Microphone active — no audio is stored.');
+    rec.onresult = (e) => {
+      const transcript = e.results[0]?.[0]?.transcript ?? '';
+      if (transcript) {
+        setInput(transcript);
+      }
+    };
+    rec.onerror = () => {
+      setVoiceNote('Microphone permission denied or unavailable. Use text input.');
+      setListening(false);
+    };
+    rec.onend = () => {
+      setListening(false);
+    };
+    rec.start();
+  };
 
   const quickPrompts = [
     'Recommend the Auspicious Combo Offer (₹786)',
@@ -45,7 +96,7 @@ export function ConciergeWidget() {
     if (!textToSend) setInput('');
 
     setTimeout(() => {
-      const result = buildLedgerReply(text);
+      const result = buildLedgerReply(text, lang);
       const reply: Message = {
         sender: 'agent',
         specialist: result.specialist,
@@ -151,7 +202,30 @@ export function ConciergeWidget() {
           </div>
 
           {/* Input Box */}
-          <div className="border-t border-[var(--color-gold)]/20 p-3 bg-[var(--color-emerald)]">
+          <div className="border-t border-[var(--color-gold)]/20 p-3 bg-[var(--color-emerald)] space-y-2">
+            <div className="flex items-center justify-between text-[10px]">
+              <div className="flex gap-1" role="group" aria-label="Concierge language">
+                {(['en', 'hi', 'gu'] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLang(code)}
+                    className={`rounded px-2 py-0.5 font-bold uppercase ${
+                      lang === code
+                        ? 'bg-[var(--color-gold)] text-[var(--color-emerald)]'
+                        : 'border border-[var(--color-gold)]/30 text-[var(--color-gold)]'
+                    }`}
+                  >
+                    {code === 'en' ? 'EN' : code === 'hi' ? 'हिंदी' : 'ગુજ'}
+                  </button>
+                ))}
+              </div>
+              {voiceNote && (
+                <span className="text-[var(--color-ivory)]/75 truncate max-w-[180px]" title={voiceNote}>
+                  {voiceNote}
+                </span>
+              )}
+            </div>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -161,13 +235,28 @@ export function ConciergeWidget() {
             >
               <input
                 type="text"
-                placeholder="Ask about notes, oudh, rituals..."
+                placeholder="Ask about perfumes, shipping, returns..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 className="flex-1 rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/5 px-4 py-2 text-xs text-[var(--color-ivory)] placeholder-[var(--color-ivory)]/40 focus:border-[var(--color-gold)] focus:outline-none"
               />
               <button
+                type="button"
+                onClick={startVoiceInput}
+                disabled={listening}
+                aria-label={listening ? 'Microphone active' : 'Ask using microphone'}
+                title={listening ? 'Listening...' : 'Optional voice input (browser speech API)'}
+                className={`flex h-8 w-8 items-center justify-center rounded-full border transition-all ${
+                  listening
+                    ? 'border-red-400 bg-red-500 text-white'
+                    : 'border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 text-[var(--color-gold)] hover:bg-[var(--color-gold)]/25'
+                }`}
+              >
+                {listening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+              </button>
+              <button
                 type="submit"
+                aria-label="Send message"
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-emerald)] hover:bg-[var(--color-gold)]/90 transition-all"
               >
                 <Send className="h-3.5 w-3.5" />

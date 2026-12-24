@@ -220,19 +220,19 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/orders/CRN-2026-001" className="hover:text-[var(--color-gold)] transition-colors">
-                  Order Status & Tracking
+                <Link href="/shipping" className="hover:text-[var(--color-gold)] transition-colors">
+                  Shipping &amp; Delivery Policy
                 </Link>
               </li>
               <li>
-                <span className="text-[var(--color-ivory)]/70">
-                  Pan-India Fast Courier Transit
-                </span>
+                <Link href="/returns" className="hover:text-[var(--color-gold)] transition-colors">
+                  Returns, Refunds &amp; Damage
+                </Link>
               </li>
               <li>
-                <span className="text-[var(--color-ivory)]/70">
-                  100% Non-Alcoholic Pure Attar Oils
-                </span>
+                <Link href="/legal" className="hover:text-[var(--color-gold)] transition-colors">
+                  Terms, Privacy &amp; Grievance
+                </Link>
               </li>
               <li>
                 <span className="text-[var(--color-ivory)]/70">

@@ -58,12 +58,35 @@ export const KNOWLEDGE_LEDGER = {
   })),
 } as const;
 
-export function buildLedgerReply(query: string): {
+export type ConciergeLang = 'en' | 'hi' | 'gu';
+
+export function buildLedgerReply(
+  query: string,
+  lang: ConciergeLang = 'en'
+): {
   specialist: string;
   text: string;
   recommendationSlug?: string;
 } {
   const q = query.toLowerCase();
+
+  if (q.includes('return') || q.includes('refund') || q.includes('damage') || q.includes('broken') || q.includes('leak') || q.includes('वापसी') || q.includes('रिफंड') || q.includes('રિટર્ન') || q.includes('રિફંડ')) {
+    const map: Record<ConciergeLang, string> = {
+      en: 'For damaged or leaking bottles, please record an unboxing video if possible and send photos + details on WhatsApp (9825140115), preferably within 48 hours. Alternative reasonable evidence is accepted; claims are never auto-denied solely for missing video. All refunds/replacements are reviewed by the owner.',
+      hi: 'क्षतिग्रस्त या लीक बोतल के लिए संभव हो तो अनबॉक्सिंग वीडियो और फोटो 48 घंटे के भीतर WhatsApp (9825140115) पर भेजें। वीडियो न होने पर भी उचित अन्य सबूत स्वीकार किए जाते हैं। सभी रिफंड/रिप्लेसमेंट की समीक्षा ओनर द्वारा की जाती है।',
+      gu: 'તૂટેલી કે લીક બોટલ માટે શક્ય હોય તો અનબોક્સિંગ વિડિયો અને ફોટા 48 કલાકમાં WhatsApp (9825140115) પર મોકલો. વિડિયો ન હોય તો પણ યોગ્ય અન્ય પુરાવા સ્વીકારવામાં આવે છે. બધા રિફંડ/રિપ્લેસમેન્ટની સમીક્ષા ઓનર દ્વારા થાય છે.',
+    };
+    return { specialist: 'Returns & Damage Policy', text: map[lang] };
+  }
+
+  if (q.includes('ship') || q.includes('charge') || q.includes('fee') || q.includes('timing') || q.includes('शिपिंग') || q.includes('डिलीवरी') || q.includes('શિપિંગ') || q.includes('ડિલિવરી')) {
+    const map: Record<ConciergeLang, string> = {
+      en: 'Shipping charges and delivery estimates will be confirmed by Crown before your purchase is accepted. Dispatch time and delivery time are shared separately on WhatsApp (9825140115). No hidden charges.',
+      hi: 'शिपिंग शुल्क और डिलीवरी समय की पुष्टि खरीदारी स्वीकार होने से पहले WhatsApp (9825140115) पर की जाती है। डिस्पैच और डिलीवरी समय अलग से बताए जाते हैं। कोई छिपा शुल्क नहीं।',
+      gu: 'શિપિંગ ચાર્જ અને ડિલિવરી સમયની પુષ્ટિ ખરીદી સ્વીકારતાં પહેલાં WhatsApp (9825140115) પર કરવામાં આવે છે. ડિસ્પેચ અને ડિલિવરી સમય અલગથી જણાવાય છે. કોઈ છુપાયેલો ચાર્જ નથી.',
+    };
+    return { specialist: 'Shipping Policy', text: map[lang] };
+  }
 
   // Direct product lookup against real catalog
   const match = [...KNOWLEDGE_LEDGER.perfumes, ...KNOWLEDGE_LEDGER.attars].find((item) =>
