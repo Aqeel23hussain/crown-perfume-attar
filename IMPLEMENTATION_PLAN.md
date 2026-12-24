@@ -30,7 +30,7 @@ Still outstanding:
 - Real Android Chrome installation and offline test.
 - Real iOS Safari Add to Home Screen and offline test.
 - Service-worker update lifecycle verification on a new Preview build.
-- Persistent offline enquiry-bag storage is not implemented.
+- Enquiry-bag state persists in browser localStorage on the same device; verify offline restoration on Android/iOS. It is not server-synced or shared across devices.
 
 ## 3. Next delivery sequence
 
