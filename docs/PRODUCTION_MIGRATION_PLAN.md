@@ -50,7 +50,7 @@ Public browsing must not call the API on every page view. WhatsApp handoff remai
 
 ### Static-export blockers — implementation status
 
-The blockers identified in the original audit have been addressed on `infra/static-storefront-export`:
+The blockers identified in the original audit have been addressed on `hardening/disable-unsecured-admin`:
 
 1. Removed the unbounded `/orders/[orderNumber]` route because no persistent order/enquiry tracking exists.
 2. Removed the analytics and orders handlers from the public app. Future analytics ingestion belongs in the Worker.
@@ -61,7 +61,7 @@ The blockers identified in the original audit have been addressed on `infra/stat
 7. Removed the old public admin pages and internal design-system preview route. The private owner console is reserved under `apps/admin`; no admin implementation is deployed.
 8. Added automated tests that fail if dynamic/private routes or unverified commerce rules are reintroduced into the public storefront.
 
-The hardening branch passed GitHub Actions on commit `596dcec`: tests, TypeScript, production static build, generated-artifact checks, dependency audit and full-history Gitleaks scan. A staging deployment and browser/device inspection are still outstanding.
+The latest hardening PR head `e012130` passed pull-request CI: tests, TypeScript, production static build, generated-artifact checks, dependency audit and full-history Gitleaks scan. A staging deployment and browser/device inspection are still outstanding.
 
 Product route `/products/[slug]` already has `generateStaticParams()` and is the right static-generation pattern.
 
@@ -81,9 +81,9 @@ Create apps/api as a small Cloudflare Worker using TypeScript, a Fetch-native ro
 
 ## Capacity and cost model
 
-Cloudflare Pages static asset requests are published as free and unlimited; the Free plan limits a site to 20,000 files and 25 MiB per individual asset. Cloudflare Workers Free includes 100,000 requests/day and 10 ms CPU per invocation. D1 Free includes 5 million rows read/day, 100,000 rows written/day and 5 GB total storage. R2 Free includes 10 GB-month storage, 1 million Class A operations and 10 million Class B operations per month, with no internet egress charge. Re-check provider limits before launch because quotas can change.
+Cloudflare plan limits, free allowances and billing rules can change and vary by product and account. Verify the current official Pages, Workers, D1 and R2 pricing/limits against the customer's actual account before committing to an operating-cost estimate. Do not promise that hosting or backend operations will remain free.
 
-These are separate limits. Static HTML, CSS, JavaScript and product-image delivery should remain on the CDN and must not invoke the Worker. 100,000 visitors do not automatically mean 100,000 Worker requests, and 100,000 simultaneous users is not a promise implied by a free plan. One Worker request per visitor would consume the full 100,000/day quota with no headroom; five analytics events per visitor would exceed it. Batch or sample analytics, and keep public browsing API-free. API bursts, D1 query latency, image payload size and third-party services still require load testing.
+These are separate limits. Static HTML, CSS, JavaScript and product-image delivery should remain on the CDN and must not invoke the Worker. Visitor counts are not concurrency figures, and a free plan does not imply a guarantee of 100,000 simultaneous users. API bursts, D1 query latency, image payload size and third-party services require load testing.
 
 Do not send one analytics API request per click. Batch events, cap payload sizes, sample where appropriate, and never treat client-submitted events as verified revenue.
 
@@ -109,7 +109,7 @@ Draft PR #1 now includes 192px and 512px raster icons, a 180px Apple touch icon,
 
 ## Execution order
 
-1. Containment: remove default secrets, remove demo customer-like data, and fail closed on admin until authentication exists.
+1. Containment: remove default secrets and demo customer-like data; remove the public admin surface until the separate authenticated owner console exists.
 2. Prove static export for all public routes and verify SEO, images and PWA paths.
 3. Build the isolated API Worker and D1 migrations.
 4. Implement owner authentication, roles, audit trail and persistent catalogue editing.
