@@ -627,7 +627,7 @@ export default function HomePage() {
                         className="flex items-center justify-center gap-1 rounded-full border border-[#25D366]/60 bg-[#25D366]/15 py-2 text-xs font-semibold text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
-                        <span>Order</span>
+                        <span>Enquire</span>
                       </a>
                     </div>
                   </div>
@@ -792,7 +792,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Checkout Actions */}
+              {/* Enquiry Actions */}
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   onClick={handleComboAdd}
@@ -842,7 +842,7 @@ export default function HomePage() {
                 Not Sure Which Scent Fits You?
               </h2>
               <p className="mt-4 text-sm sm:text-base font-semibold text-white/90 leading-relaxed">
-                Tell us what you like—fresh, woody, floral, or oud—and Saiyed Mohammed Faizan&apos;s team will recommend a match directly on WhatsApp. No signup, no online checkout friction.
+                Tell us what you like—fresh, woody, floral, or oud—and Saiyed Mohammed Faizan&apos;s team will recommend a match directly on WhatsApp. No signup or online checkout; the owner confirms final details directly.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
