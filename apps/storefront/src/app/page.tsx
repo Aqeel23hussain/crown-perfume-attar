@@ -22,7 +22,7 @@ import {
   Clock,
   Wind
 } from 'lucide-react';
-import { ATTAR_COMBO_RULES, SIGNATURE_FRAGRANCES, type SeedProductWithVariants } from '@crown/commerce-domain';
+import { ATTAR_COMBO_RULES, SIGNATURE_FRAGRANCES, validateAttarComboSelection, type SeedProductWithVariants } from '@crown/commerce-domain';
 import { useCart } from '../context/cart-context';
 import { RoyalMotionStage } from '../components/royal-motion-stage';
 import { RoyalMenuBoard } from '../components/royal-menu-board';
@@ -142,8 +142,10 @@ export default function HomePage() {
     setTimeout(() => setAddedFeedbackId(null), 2000);
   };
 
+  const isComboSelectionValid = validateAttarComboSelection(comboSlots);
+
   const handleComboAdd = () => {
-    if (!comboOffer || !comboOffer.variants[0]) return;
+    if (!comboOffer || !comboOffer.variants[0] || !isComboSelectionValid) return;
     const v = comboOffer.variants[0];
     const selectedNames = comboSlots
       .map((id) => attars.find((a) => a.product.id === id)?.product.name)
@@ -785,7 +787,9 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   onClick={handleComboAdd}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] via-[#F5DE96] to-[#C5A059] px-8 py-4 text-xs font-bold uppercase tracking-wider text-black shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:scale-105 transition-all"
+                  disabled={!isComboSelectionValid}
+                  aria-disabled={!isComboSelectionValid}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] via-[#F5DE96] to-[#C5A059] px-8 py-4 text-xs font-bold uppercase tracking-wider text-black shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:scale-105 transition-all disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:scale-100"
                 >
                   {addedFeedbackId === comboOffer?.product.id ? (
                     <>
