@@ -38,6 +38,16 @@ test('enquiry bag subtotal uses displayed item prices only', () => {
   assert.deepEqual(Object.keys(summary).sort(), ['itemCount', 'items', 'subtotalInPaise']);
 });
 
+test('different custom gift-set selections remain separate enquiry lines', () => {
+  const cart = new Cart();
+  cart.addItem({ ...sampleItem, variantId: 'combo:attar-a-attar-b-attar-c', productName: 'Three-Attar Gift Set' });
+  cart.addItem({ ...sampleItem, variantId: 'combo:attar-a-attar-b-attar-d', productName: 'Three-Attar Gift Set' });
+
+  const summary = cart.getSummary();
+  assert.equal(summary.items.length, 2);
+  assert.notEqual(summary.items[0].variantId, summary.items[1].variantId);
+});
+
 test('enquiry bag rejects malformed persisted items and clamps quantities', () => {
   const cart = new Cart([
     sampleItem,
