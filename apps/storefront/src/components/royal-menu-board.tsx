@@ -62,7 +62,7 @@ export function RoyalMenuBoard({
     .map((id) => perfumes.find((p) => p.product.id === id))
     .filter((p): p is SeedProductWithVariants => !!p);
 
-  // Exact Attars in order (11 Pure Oils)
+  // Attar products in catalogue order
   const attarIdsInOrder = [
     'prod_ameer_al_oud',
     'prod_zohrana',
@@ -111,7 +111,7 @@ export function RoyalMenuBoard({
             <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D4AF37]"></span>
           </span>
           <p className="text-xs font-serif uppercase tracking-[0.2em] text-[#D4AF37]">
-            Official Menu Board • 100% Faithful Digital Twin
+            Crown Perfume & Attar Catalogue
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export function RoyalMenuBoard({
           className="flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-black/60 px-4 py-1.5 text-xs font-semibold text-[#D4AF37] backdrop-blur-md hover:bg-[#D4AF37] hover:text-black transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)]"
         >
           <Eye className="h-3.5 w-3.5" />
-          <span>Compare with Original Menu Scan</span>
+          <span>View Menu Card Reference</span>
         </button>
       </div>
 
@@ -174,7 +174,7 @@ export function RoyalMenuBoard({
         </div>
 
         {/* ---------------------------------------------------- */}
-        {/* 2. SECTION 1: PERFUME (50ml) — 13 ITEMS */}
+        {/* 2. SECTION 1: PERFUME PRODUCTS */}
         {/* ---------------------------------------------------- */}
         <div className="my-10">
           {/* Section Arch Header */}
@@ -184,7 +184,7 @@ export function RoyalMenuBoard({
                 PERFUME
               </h4>
               <span className="block font-mono text-xs tracking-widest text-white/70 -mt-0.5">
-                (50ml • Fancy bottle ₹50 extra per bottle)
+                50ml variants • confirm packaging options with the owner
               </span>
             </div>
           </div>
@@ -222,7 +222,7 @@ export function RoyalMenuBoard({
         </div>
 
         {/* ---------------------------------------------------- */}
-        {/* 3. SECTION 2: ATTAR (10ml) — 11 PURE OILS */}
+        {/* 3. SECTION 2: ATTAR PRODUCTS */}
         {/* ---------------------------------------------------- */}
         <div className="my-12 pt-8 border-t border-[#C5A059]/30">
           {/* Section Arch Header */}
@@ -232,12 +232,12 @@ export function RoyalMenuBoard({
                 ATTAR
               </h4>
               <span className="block font-mono text-xs tracking-widest text-white/70 -mt-0.5">
-                (10ml Concentrated Pure Oil • Fancy bottle ₹50 extra per bottle)
+                Check the listed format and ask the owner about packaging options.
               </span>
             </div>
           </div>
 
-          {/* Attar Flacons Gallery (11 Pure Oils) */}
+          {/* Attar Catalogue */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
             {orderedAttars.map((item) => (
               <AttarCell
@@ -282,7 +282,7 @@ export function RoyalMenuBoard({
             >
               <MessageCircle className="h-5 w-5 text-[#25D366]" />
               <div className="text-left">
-                <span className="block text-[10px] text-white/70 uppercase">WhatsApp Order</span>
+                <span className="block text-[10px] text-white/70 uppercase">WhatsApp Enquiry</span>
                 <span className="text-xs sm:text-sm font-bold text-[#25D366]">9825140115</span>
               </div>
             </a>
