@@ -503,7 +503,7 @@ export default function HomePage() {
 
                       <a
                         href={`https://wa.me/919825140115?text=${encodeURIComponent(
-                          `Hello Crown Perfume & Attar! I would like to order ${product.name} (50ml) for ${formatINR(price)}.`
+                          `Hello Crown Perfume & Attar! I would like to enquire about ${product.name} (${variants[0]?.title ?? variants[0]?.format ?? '50ml Perfume'}). Displayed price: ${formatINR(price)}. Please confirm current availability, final price and delivery options.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
