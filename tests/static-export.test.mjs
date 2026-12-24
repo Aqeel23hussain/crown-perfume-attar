@@ -46,7 +46,9 @@ test('featured motion stage and menu board do not resurrect retired offers or un
   assert.match(stage, /SIGNATURE_FRAGRANCES/);
   assert.doesNotMatch(stage, /Saudi Combo|Arabic Combo|Crown Mini|Sacred Trio|Auspicious Gift|Alcohol-free devotional|Buy any 3/);
   assert.doesNotMatch(menu, /Original Fragrance For Every Moment|Quality Checked|Premium Quality|Best Price|Trusted Brand|Authentic Menu Card|Pure Oils|Fancy bottle ₹50|100% Faithful Digital Twin|Order Combo Set/);
-  assert.doesNotMatch(home, /I would like to order|<span>Order<\\/span>|#combosection/);
+  assert.doesNotMatch(home, /I would like to order/);
+  assert.ok(!home.includes('<span>Order</span>'));
+  assert.ok(!home.includes('#combosection'));
   assert.equal((home.match(/id="combostudio"/g) ?? []).length, 1);
 });
 
