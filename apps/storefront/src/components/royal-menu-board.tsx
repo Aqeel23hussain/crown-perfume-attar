@@ -113,7 +113,6 @@ export function RoyalMenuBoard({
           </p>
         </div>
 
-/button>
       </div>
 
       {/* ======================================================== */}
