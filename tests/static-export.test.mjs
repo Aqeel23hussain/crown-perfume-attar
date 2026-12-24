@@ -41,10 +41,13 @@ test('unverified commerce rules and synthetic stock data are not reintroduced', 
 test('featured motion stage and menu board do not resurrect retired offers or unsupported claims', () => {
   const stage = read('apps/storefront/src/components/royal-motion-stage.tsx');
   const menu = read('apps/storefront/src/components/royal-menu-board.tsx');
+  const home = read('apps/storefront/src/app/page.tsx');
 
   assert.match(stage, /SIGNATURE_FRAGRANCES/);
   assert.doesNotMatch(stage, /Saudi Combo|Arabic Combo|Crown Mini|Sacred Trio|Auspicious Gift|Alcohol-free devotional|Buy any 3/);
-  assert.doesNotMatch(menu, /Original Fragrance For Every Moment|Quality Checked|Premium Quality|Best Price|Trusted Brand|Authentic Menu Card/);
+  assert.doesNotMatch(menu, /Original Fragrance For Every Moment|Quality Checked|Premium Quality|Best Price|Trusted Brand|Authentic Menu Card|Pure Oils|Fancy bottle ₹50|100% Faithful Digital Twin|Order Combo Set/);
+  assert.doesNotMatch(home, /I would like to order|<span>Order<\\/span>|#combosection/);
+  assert.equal((home.match(/id="combostudio"/g) ?? []).length, 1);
 });
 
 test('the public AEO endpoint is a build-time GET route only', () => {
