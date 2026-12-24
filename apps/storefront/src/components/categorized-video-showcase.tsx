@@ -1,3 +1,10 @@
+'use client';
+
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Play, Film, ExternalLink, MessageCircle, Sparkles, Crown } from 'lucide-react';
+import { ThreeDTiltCard } from './three-d-tilt-card';
+
 export type VideoCategory = 'all' | 'perfumes' | 'attars';
 
 export interface ProductReel {
