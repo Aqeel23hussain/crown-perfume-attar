@@ -9,7 +9,7 @@ Run this against an HTTPS Preview deployment built from the integrated static-ex
 - [ ] Launch from the home screen and confirm standalone display (no browser address bar).
 - [ ] Browse the home page and at least two product pages while online.
 - [ ] Reload the app and confirm it remains usable.
-- [ ] Switch to airplane mode and confirm the previously visited public pages load from cache.
+- [ ] Add one product to the enquiry bag, reload once while online, then switch to airplane mode and confirm the previously visited public pages load from cache and the enquiry bag still contains the selected item (localStorage is device/browser-local, not server-synced).
 - [ ] Visit an unvisited product page offline and confirm the offline fallback is shown rather than a broken or blank screen.
 - [ ] Restore connectivity and confirm WhatsApp enquiry links open correctly.
 - [ ] Deploy a new Preview build with a changed service-worker cache version; confirm the update prompt and that old cache versions are removed.
@@ -34,7 +34,7 @@ Use browser developer tools where available:
 
 ## Known limitations — do not sign off as complete
 
-- Offline enquiry-bag persistence is not implemented.
+- Enquiry-bag state persists in browser localStorage on that device; it is not synced across devices or to a server. Verify restoration offline on each supported browser.
 - WhatsApp handoff requires connectivity.
 - The app does not create or confirm orders.
 - A service-worker update can only be validated after deploying a new Preview build.
