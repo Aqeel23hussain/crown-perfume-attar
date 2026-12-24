@@ -38,7 +38,7 @@ export function RoyalMenuBoard({
   const [addedId, setAddedId] = useState<string | null>(null);
   const [showPosterScan, setShowPosterScan] = useState(false);
 
-  // Separate perfumes (50ml) and attars (10ml)
+  // Separate catalogue categories; actual formats come from each variant.
   const perfumes = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'perfume_50ml');
   const attars = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'attar_10ml');
   const comboOffer = SIGNATURE_FRAGRANCES.find((p) => p.product.category === 'combo_offer');
@@ -699,7 +699,7 @@ function PerfumeCell({
 }
 
 // ==============================================================
-// SUBCOMPONENT: ATTAR CELL (10ml)
+// SUBCOMPONENT: ATTAR CELL
 // ==============================================================
 function AttarCell({
   item,
@@ -780,7 +780,7 @@ function AttarCell({
 
           <a
             href={`https://wa.me/919825140115?text=${encodeURIComponent(
-              `Hello Crown Perfume & Attar! I would like to enquire about ${product.posterName} (10ml Attar) - Displayed price: ${formatPrice(price)}.`
+              `Hello Crown Perfume & Attar! I would like to enquire about ${product.posterName} (${variants[0]?.title ?? variants[0]?.format ?? 'Attar'}). Displayed price: ${formatPrice(price)}. Please confirm current availability, final price and delivery options.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
