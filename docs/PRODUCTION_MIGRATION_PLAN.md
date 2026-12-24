@@ -40,7 +40,7 @@ Public browsing must not call the API on every page view. WhatsApp handoff remai
 |---|---|
 | / | Static Pages asset |
 | /products/[slug] | Static generated product pages |
-| /design-system | Internal QA route; remove from public indexing/navigation |
+| /design-system | Removed from the public storefront |
 | /orders/[orderNumber] | Removed; no real order/enquiry tracking system exists |
 | /llms.txt | Build-time static text asset |
 | /api/aeo | Build-time static JSON asset if public content remains accurate |
