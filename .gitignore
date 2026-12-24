@@ -11,6 +11,7 @@ dist/
 
 # Cloudflare & Edge tooling
 .wrangler/
+.open-next/
 .cloudflare/
 
 # Environment and secrets (Strictly no secrets in source control)
