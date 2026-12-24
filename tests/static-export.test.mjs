@@ -60,6 +60,18 @@ test('the public AEO endpoint is a build-time GET route only', () => {
   assert.doesNotMatch(route, /export async function (POST|PUT|PATCH|DELETE)/);
 });
 
+test('retired menu and combo artwork is not shipped as public storefront media', () => {
+  for (const asset of [
+    'apps/storefront/public/brand/arabic-combo-786.jpg',
+    'apps/storefront/public/brand/crown-mini-399.jpg',
+    'apps/storefront/public/brand/islamic-attar-trio-550.jpg',
+    'apps/storefront/public/brand/client-authentic-menu-poster.jpg',
+    'apps/storefront/public/brand/crown-menu-poster.jpg',
+  ]) {
+    assert.equal(exists(asset), false, asset);
+  }
+});
+
 test('Cloudflare Pages response headers are present', () => {
   const headers = read('apps/storefront/public/_headers');
   for (const header of [
