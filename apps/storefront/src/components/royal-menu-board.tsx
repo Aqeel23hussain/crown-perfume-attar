@@ -9,7 +9,6 @@ import {
   Instagram, 
   Check, 
   Eye, 
-  X,
 } from 'lucide-react';
 import { SIGNATURE_FRAGRANCES, type SeedProductWithVariants } from '@crown/commerce-domain';
 import { useCart } from '../context/cart-context';
@@ -28,7 +27,6 @@ export function RoyalMenuBoard({
 }: RoyalMenuBoardProps) {
   const { addItem } = useCart();
   const [addedId, setAddedId] = useState<string | null>(null);
-  const [showPosterScan, setShowPosterScan] = useState(false);
 
   // Separate catalogue categories; actual formats come from each variant.
   const perfumes = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'perfume_50ml');
@@ -115,13 +113,7 @@ export function RoyalMenuBoard({
           </p>
         </div>
 
-        <button
-          onClick={() => setShowPosterScan(true)}
-          className="flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-black/60 px-4 py-1.5 text-xs font-semibold text-[#D4AF37] backdrop-blur-md hover:bg-[#D4AF37] hover:text-black transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)]"
-        >
-          <Eye className="h-3.5 w-3.5" />
-          <span>View Menu Card Reference</span>
-        </button>
+/button>
       </div>
 
       {/* ======================================================== */}
@@ -333,41 +325,7 @@ export function RoyalMenuBoard({
         </div>
       </div>
 
-      {/* ======================================================== */}
-      {/* MENU CARD REFERENCE */}
-      {/* ======================================================== */}
-      {showPosterScan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-xl">
-          <div className="relative max-w-2xl w-full rounded-2xl border-2 border-[#D4AF37] bg-[#020b08] p-5 shadow-[0_0_50px_rgba(212,175,55,0.4)]">
-            <button
-              onClick={() => setShowPosterScan(false)}
-              className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white/80 hover:text-white border border-[#C5A059]/40"
-            >
-              <X className="h-4 w-4" />
-            </button>
 
-            <div className="text-center mb-3">
-              <h4 className="font-serif text-lg font-bold text-gold-foil">
-                Crown Perfume & Attar Menu Card
-              </h4>
-              <p className="text-xs text-white/70">
-                Menu card reference shared for Crown Perfume & Attar.
-              </p>
-            </div>
-
-            <div className="max-h-[75vh] overflow-y-auto rounded-xl border border-[#C5A059]/30">
-              <img
-                src="/brand/client-authentic-menu-poster.jpg"
-                alt="Crown Perfume & Attar menu card reference"
-                className="w-full h-auto object-contain"
-                onError={(e) => {
-                  e.currentTarget.src = '/brand/crown-menu-poster.jpg';
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
