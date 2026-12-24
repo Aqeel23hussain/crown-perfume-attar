@@ -18,7 +18,9 @@ The website does not collect payment, create a confirmed order, reserve inventor
 There is no working admin dashboard or persistent CMS yet.
 
 The authoritative catalogue is currently stored in:
-- `packages/commerce-domain/src/index.ts` — product records, variants, prices, availability labels, WhatsApp message composition and enquiry discount registry.
+- `packages/commerce-domain/src/index.ts` — product records, variants, displayed prices and WhatsApp enquiry composition.
+
+Live stock is not tracked by the website. The owner confirms availability directly with each customer. The current site does not apply coupon discounts or calculate shipping.
 
 Changes to catalogue content currently require a source-code change, review, tests and a new static build. Do not expect browser-only admin edits to persist.
 
