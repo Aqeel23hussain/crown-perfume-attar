@@ -38,6 +38,15 @@ test('unverified commerce rules and synthetic stock data are not reintroduced', 
   assert.match(pincodeChecker, /We do not simulate courier coverage/);
 });
 
+test('featured motion stage and menu board do not resurrect retired offers or unsupported claims', () => {
+  const stage = read('apps/storefront/src/components/royal-motion-stage.tsx');
+  const menu = read('apps/storefront/src/components/royal-menu-board.tsx');
+
+  assert.match(stage, /SIGNATURE_FRAGRANCES/);
+  assert.doesNotMatch(stage, /Saudi Combo|Arabic Combo|Crown Mini|Sacred Trio|Auspicious Gift|Alcohol-free devotional|Buy any 3/);
+  assert.doesNotMatch(menu, /Original Fragrance For Every Moment|Quality Checked|Premium Quality|Best Price|Trusted Brand|Authentic Menu Card/);
+});
+
 test('the public AEO endpoint is a build-time GET route only', () => {
   const route = read('apps/storefront/src/app/api/aeo/route.ts');
   assert.match(route, /dynamic\s*=\s*'force-static'/);
