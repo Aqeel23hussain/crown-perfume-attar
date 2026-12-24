@@ -590,9 +590,12 @@ export function validateAttarComboSelection(productIds: string[]): boolean {
 
   return productIds.every((productId) => {
     const item = SIGNATURE_FRAGRANCES.find((entry) => entry.product.id === productId);
-    const priceInPaise = item?.variants[0]?.priceInPaise;
+    const variant = item?.variants[0];
+    const priceInPaise = variant?.priceInPaise;
+    const format = `${variant?.format ?? ''} ${variant?.title ?? ''}`.toLowerCase();
     return (
       item?.product.category === 'attar_10ml' &&
+      format.includes('10ml') &&
       typeof priceInPaise === 'number' &&
       priceInPaise <= ATTAR_COMBO_RULES.maxUnitPriceInPaise
     );
