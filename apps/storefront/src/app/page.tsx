@@ -398,7 +398,7 @@ export default function HomePage() {
                 </button>
 
                 <a
-                  href="#combosection"
+                  href="#combostudio"
                   onClick={() => soundFX.playChime(786)}
                   className="flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-all"
                 >
