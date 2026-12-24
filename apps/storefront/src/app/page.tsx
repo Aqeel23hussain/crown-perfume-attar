@@ -118,13 +118,13 @@ export default function HomePage() {
   ]);
   const [activeSlotToSelect, setActiveSlotToSelect] = useState<number>(0);
 
-  const formatINR = (paise: number) => {
+  function formatINR(paise: number): string {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
       maximumFractionDigits: 0,
     }).format(paise / 100);
-  };
+  }
 
   const toggleSound = () => {
     const next = !soundEnabled;
