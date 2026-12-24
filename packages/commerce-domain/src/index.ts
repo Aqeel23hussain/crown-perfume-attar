@@ -580,6 +580,25 @@ export const ATTAR_COMBO_RULES = {
   maxUnitPriceInPaise: 35000,
 } as const;
 
+export function validateAttarComboSelection(productIds: string[]): boolean {
+  if (
+    productIds.length !== ATTAR_COMBO_RULES.selectionCount ||
+    new Set(productIds).size !== ATTAR_COMBO_RULES.selectionCount
+  ) {
+    return false;
+  }
+
+  return productIds.every((productId) => {
+    const item = SIGNATURE_FRAGRANCES.find((entry) => entry.product.id === productId);
+    const priceInPaise = item?.variants[0]?.priceInPaise;
+    return (
+      item?.product.category === 'attar_10ml' &&
+      typeof priceInPaise === 'number' &&
+      priceInPaise <= ATTAR_COMBO_RULES.maxUnitPriceInPaise
+    );
+  });
+}
+
 // ── Enquiry Bag types (WhatsApp-first commerce) ──────────────
 export interface CartItemProps {
   productId?: string;
