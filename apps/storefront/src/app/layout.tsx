@@ -1,6 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { LayoutShell } from '../components/layout-shell';
+import { PwaInstallPrompt } from '../components/pwa-install-prompt';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://crown-perfume-attar.vercel.app'),
@@ -10,6 +11,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  manifest: '/manifest.webmanifest',
+  applicationName: 'Crown Perfume & Attar',
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Crown' },
+  formatDetection: { telephone: false },
   openGraph: {
     title: 'Attars & 50ml Perfumes | Crown Perfume & Attar',
     description:
@@ -39,6 +44,8 @@ export const metadata: Metadata = {
   ],
 };
 
+export const viewport: Viewport = { themeColor: '#041812' };
+
 export default function RootLayout({
   children,
 }: {
@@ -48,6 +55,8 @@ export default function RootLayout({
     <html lang="en" className="dark scroll-smooth">
       <head>
         <link rel="dns-prefetch" href="https://wa.me" />
+        <link rel="icon" href="/crown-pwa-icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/crown-pwa-icon-180.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -75,6 +84,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[var(--color-emerald)] text-[var(--color-ivory)] antialiased selection:bg-[var(--color-gold)]/30">
         <LayoutShell>{children}</LayoutShell>
+        <PwaInstallPrompt />
       </body>
     </html>
   );
