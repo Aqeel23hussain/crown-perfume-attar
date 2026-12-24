@@ -13,10 +13,10 @@ This fits the current WhatsApp-first business model. Product browsing should not
 - Monorepo contains one runnable application: apps/storefront. `apps/admin` and `apps/api` are documented boundaries only; neither is a runnable app yet.
 - Stack: Next.js 15.5.31, React 19.3.1, TypeScript, Tailwind 4, with shared commerce-domain, design-system and motion-system packages.
 - Product pages already use generateStaticParams and can be generated at build time.
-- Public routes include home, product detail, design system, `llms.txt` and a build-time AEO JSON asset.
+- Public routes include the home page, statically generated product details, `llms.txt` and a build-time AEO JSON asset. The internal design-system preview route has been removed.
 - The public storefront is configured for static export. Dynamic enquiry tracking, owner admin routes, analytics API and order API have been removed from this app.
-- On the main branch before this hardening PR, analytics used a process-local in-memory array, reset on cold starts, and exposed unauthenticated GET/POST handlers. This PR disables those handlers with 503 until the Worker API is secured.
-- On the main branch before this hardening PR, the admin layout treated the presence of ADMIN_AUTH_SECRET as authorization. That is not authentication. This PR makes the admin surface fail closed.
+- On the main branch before this hardening PR, analytics used a process-local in-memory array, reset on cold starts, and exposed unauthenticated GET/POST handlers. Those handlers have been removed from the static storefront; future analytics ingestion belongs in the separate Worker.
+- On the main branch before this hardening PR, the admin layout treated the presence of ADMIN_AUTH_SECRET as authorization. That is not authentication. The public admin routes have been removed; a private admin app is not implemented.
 - On the main branch, the admin orders page contained illustrative customer-like records and browser-only state changes. This PR removes those records and mutations.
 - Analytics approval actions were local UI state, not persisted approvals; they are not production workflow capabilities.
 - A legacy root wrangler.toml pointed main at a build directory instead of a Worker entry point and contained a placeholder D1 database ID. It has been removed; no deployable Cloudflare Worker configuration exists yet.
@@ -53,15 +53,15 @@ Public browsing must not call the API on every page view. WhatsApp handoff remai
 The blockers identified in the original audit have been addressed on `infra/static-storefront-export`:
 
 1. Removed the unbounded `/orders/[orderNumber]` route because no persistent order/enquiry tracking exists.
-2. Removed the disabled POST-capable analytics and orders handlers from the public app. Future analytics ingestion belongs in the Worker.
-3. Kept `/api/aeo` as a GET-only `force-static` route so it can be emitted as a static JSON asset.
+2. Removed the analytics and orders handlers from the public app. Future analytics ingestion belongs in the Worker.
+3. Kept `/api/aeo` as a GET-only `force-static` route so it is emitted as a static JSON asset.
 4. Enabled `output: 'export'` and removed unsupported `headers()` configuration.
 5. Set `images.unoptimized: true` for static hosting.
 6. Added Cloudflare Pages `_headers` for security headers, immutable Next static assets, safe image caching, service-worker revalidation and explicit content types for AEO JSON and `llms.txt`; added matching root `vercel.json` headers to preserve the same policy during the Vercel-to-Cloudflare transition.
-7. Removed the old public admin pages. The private owner console is reserved under `apps/admin`; no admin implementation is deployed.
-8. Added automated tests that fail if dynamic/private routes are reintroduced into the public storefront.
+7. Removed the old public admin pages and internal design-system preview route. The private owner console is reserved under `apps/admin`; no admin implementation is deployed.
+8. Added automated tests that fail if dynamic/private routes or unverified commerce rules are reintroduced into the public storefront.
 
-The static build still needs a green CI run on this branch and inspection of the generated `out/` artifacts before it is accepted for staging.
+The hardening branch passed GitHub Actions on commit `596dcec`: tests, TypeScript, production static build, generated-artifact checks, dependency audit and full-history Gitleaks scan. A staging deployment and browser/device inspection are still outstanding.
 
 Product route `/products/[slug]` already has `generateStaticParams()` and is the right static-generation pattern.
 
@@ -105,7 +105,7 @@ Before production, obtain owner approval for business identity/contact details, 
 
 ## PWA release gate
 
-Draft PR #1 now includes 192px and 512px raster icons, a 180px Apple touch icon, and a service worker that excludes private routes and responses marked private/no-store/no-cache. CI checks its syntax and icon assets. It still needs real Android/iOS installation, offline fallback, update lifecycle and cache-cleanup tests. Persistent offline enquiry-bag storage is not implemented. The enquiry bag must never be represented as a confirmed order.
+Draft PR #1 now includes 192px and 512px raster icons, a 180px Apple touch icon, and a service worker that excludes private routes and responses marked private/no-store/no-cache. CI checks its syntax and icon assets. It still needs real Android/iOS installation, offline fallback, update lifecycle and cache-cleanup tests. Persistent enquiry-bag state is already stored in browser localStorage by the storefront. That persistence is device/browser-local, not server-synced, and must be verified during real-device offline testing. The enquiry bag must never be represented as a confirmed order.
 
 ## Execution order
 
