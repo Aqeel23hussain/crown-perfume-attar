@@ -38,6 +38,27 @@ test('enquiry bag subtotal uses displayed item prices only', () => {
   assert.deepEqual(Object.keys(summary).sort(), ['itemCount', 'items', 'subtotalInPaise']);
 });
 
+test('enquiry bag rejects malformed persisted items and clamps quantities', () => {
+  const cart = new Cart([
+    sampleItem,
+    { ...sampleItem, variantId: 'negative-price', unitPriceInPaise: -1 },
+    { ...sampleItem, variantId: 'fractional-price', unitPriceInPaise: 10.5 },
+    { ...sampleItem, variantId: 'invalid-quantity', quantity: Number.NaN },
+    null,
+    'not-an-item',
+  ]);
+
+  const summary = cart.getSummary();
+  assert.equal(summary.items.length, 1);
+  assert.equal(summary.subtotalInPaise, 119800);
+
+  cart.addItem({ ...sampleItem, variantId: 'too-many', quantity: 500 });
+  assert.equal(cart.getSummary().items.find((item) => item.variantId === 'too-many')?.quantity, 99);
+
+  cart.addItem({ ...sampleItem, variantId: 'invalid-add', unitPriceInPaise: 0 });
+  assert.equal(cart.getSummary().items.some((item) => item.variantId === 'invalid-add'), false);
+});
+
 test('enquiry message does not invent shipping, discount or payable totals', () => {
   const message = composeEnquiryWhatsAppMessage(new Cart([sampleItem]).getSummary());
 
