@@ -3,21 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { 
-  Sparkles, 
   ShoppingBag, 
   MessageCircle, 
   Phone, 
   Instagram, 
-  Rotate3d, 
   Check, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Clock, 
-  Flame, 
   Eye, 
-  Sliders, 
   X,
-  Volume2
 } from 'lucide-react';
 import { SIGNATURE_FRAGRANCES, type SeedProductWithVariants } from '@crown/commerce-domain';
 import { useCart } from '../context/cart-context';
@@ -41,16 +33,6 @@ export function RoyalMenuBoard({
   // Separate catalogue categories; actual formats come from each variant.
   const perfumes = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'perfume_50ml');
   const attars = SIGNATURE_FRAGRANCES.filter((p) => p.product.category === 'attar_10ml');
-  const comboOffer = SIGNATURE_FRAGRANCES.find((p) => p.product.category === 'combo_offer');
-
-  // Combo Offer State: 3 selected attars for the ₹786 set
-  const [comboSelection, setComboSelection] = useState<string[]>([
-    'prod_zohrana',
-    'prod_hajre_aswad',
-    'prod_ameer_al_oud',
-  ]);
-  const [activeComboSlot, setActiveComboSlot] = useState<number>(0);
-
   // Organize perfumes in exact poster layout: Row 1 has 6, Row 2 has 5
   // Row 1: CR 7, Gucci Flora, Ultra Male, Musk Thara, Rave Now, Fresh Water
   const perfumeRow1Ids = [
@@ -118,36 +100,6 @@ export function RoyalMenuBoard({
     if (onAudioGong) onAudioGong();
     setTimeout(() => setAddedId(null), 2000);
   };
-
-  const handleComboAdd = () => {
-    if (!comboOffer || !comboOffer.variants[0]) return;
-    const v = comboOffer.variants[0];
-    const selectedNames = comboSelection
-      .map((id) => attars.find((a) => a.product.id === id)?.product.posterName)
-      .filter(Boolean)
-      .join(' + ');
-
-    addItem({
-      productId: comboOffer.product.id,
-      variantId: v.id,
-      productSlug: comboOffer.product.slug,
-      productName: `Combo Offer (3 Attar 10ml: ${selectedNames})`,
-      variantTitle: v.title,
-      format: v.format,
-      unitPriceInPaise: v.priceInPaise,
-      quantity: 1,
-    });
-    setAddedId(comboOffer.product.id);
-    if (onAudioGong) onAudioGong();
-    setTimeout(() => setAddedId(null), 2200);
-  };
-
-  // Calculate regular price of selected 3 attars
-  const comboRegularTotalPaise = comboSelection.reduce((acc, id) => {
-    const attar = attars.find((a) => a.product.id === id);
-    return acc + (attar?.variants[0]?.priceInPaise ?? 0);
-  }, 0);
-  const comboSavingsPaise = Math.max(0, comboRegularTotalPaise - 78600);
 
   return (
     <div className="relative mx-auto max-w-7xl">
@@ -298,171 +250,6 @@ export function RoyalMenuBoard({
                 onAudioChime={onAudioChime}
               />
             ))}
-          </div>
-        </div>
-
-        {/* ---------------------------------------------------- */}
-        {/* 4. SECTION 3: COMBO OFFER (3 Attar 10ml - ₹786) */}
-        {/* ---------------------------------------------------- */}
-        <div id="combosection" className="my-12 rounded-2xl border-2 border-[#D4AF37] bg-gradient-to-r from-[#06241a] via-[#02140d] to-[#06241a] p-5 sm:p-8 shadow-[0_0_40px_rgba(212,175,55,0.3)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Giant Golden Cartouche Offer Badge */}
-            <div className="lg:col-span-4 text-center lg:text-left">
-              <span className="inline-block rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#D4AF37] mb-2">
-                👑 Auspicious House Bundle
-              </span>
-              <h4 className="font-serif text-3xl sm:text-4xl font-extrabold text-gold-foil uppercase">
-                COMBO OFFER
-              </h4>
-              <p className="font-serif text-lg text-white/90">
-                3 Attar (10ml each)
-              </p>
-
-              {/* Huge Golden Price Cartouche */}
-              <div className="my-4 inline-block rounded-2xl border-2 border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C5A059] px-8 py-3 shadow-[0_0_30px_rgba(212,175,55,0.6)]">
-                <span className="font-serif text-4xl sm:text-5xl font-black text-black">
-                  ₹786
-                </span>
-              </div>
-
-              <p className="font-serif text-sm italic text-[#D4AF37]">
-                Same Fragrance • More Happiness
-              </p>
-              <p className="text-xs text-white/70 mt-1">
-                Regular Price: up to {formatPrice(comboRegularTotalPaise)} • Save {formatPrice(comboSavingsPaise)}!
-              </p>
-
-              {/* Combo Order Button */}
-              <div className="mt-5 flex flex-wrap gap-2.5 justify-center lg:justify-start">
-                <button
-                  onClick={handleComboAdd}
-                  className="flex items-center gap-2 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#D4AF37] to-[#C5A059] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg hover:brightness-110 hover:scale-105 transition-all"
-                >
-                  {addedId === comboOffer?.product.id ? (
-                    <>
-                      <Check className="h-4 w-4" />
-                      <span>Added to Bag!</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag className="h-4 w-4" />
-                      <span>Order Combo Set (₹786)</span>
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={`https://wa.me/919825140115?text=${encodeURIComponent(
-                    `Hello Crown Perfume & Attar! I would like to order the 3-Attar Combo Offer (₹786) with: ${comboSelection
-                      .map((id) => attars.find((a) => a.product.id === id)?.product.posterName)
-                      .join(', ')}.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded-full border border-[#25D366] bg-[#25D366]/20 px-4 py-2.5 text-xs font-bold text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all shadow-md"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>WhatsApp: 9825140115</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Middle: 3 Velvet Pedestals Displaying Chosen Bottles */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <span className="text-xs uppercase tracking-widest text-[#D4AF37] mb-3 font-semibold">
-                Tap an alcove to customize your trio:
-              </span>
-              <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full">
-                {[0, 1, 2].map((slotIdx) => {
-                  const selectedAttarId = comboSelection[slotIdx];
-                  const attarData = attars.find((a) => a.product.id === selectedAttarId);
-                  const isCurrentSlot = activeComboSlot === slotIdx;
-
-                  return (
-                    <button
-                      key={slotIdx}
-                      onClick={() => {
-                        setActiveComboSlot(slotIdx);
-                        if (onAudioChime) onAudioChime(880 + slotIdx * 100);
-                      }}
-                      className={`relative flex flex-col items-center justify-between rounded-xl border p-3 transition-all ${
-                        isCurrentSlot
-                          ? 'border-[#D4AF37] bg-[#D4AF37]/20 shadow-[0_0_20px_rgba(212,175,55,0.4)] scale-105'
-                          : 'border-[#C5A059]/30 bg-black/50 hover:border-[#D4AF37]/60'
-                      }`}
-                    >
-                      <span className="text-[10px] uppercase font-bold text-[#D4AF37] mb-1">
-                        Bottle {slotIdx + 1}
-                      </span>
-                      <div className="h-24 w-full flex items-center justify-center p-1">
-                        <img
-                          src={attarData?.product.imageUrl ?? '/products/crown-imperial-786.jpg'}
-                          alt={attarData?.product.posterName ?? 'Attar'}
-                          className="h-full object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
-                          onError={(e) => {
-                            e.currentTarget.src = '/products/crown-imperial-786.jpg';
-                          }}
-                        />
-                      </div>
-                      <span className="mt-2 text-xs font-serif font-bold text-white truncate max-w-full">
-                        {attarData?.product.posterName ?? 'Select'}
-                      </span>
-                      <span className="text-[10px] text-white/60">
-                        {attarData ? formatPrice(attarData.variants[0]?.priceInPaise ?? 0) : ''}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Right: Quick Selection Ribbon of all 9 Attars */}
-            <div className="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-[#C5A059]/30 pt-4 lg:pt-0 lg:pl-6">
-              <span className="block text-xs uppercase tracking-wider text-white/80 font-bold mb-2">
-                Choose for Bottle {activeComboSlot + 1}:
-              </span>
-              <div className="grid grid-cols-3 sm:grid-cols-3 gap-1.5 max-h-52 overflow-y-auto pr-1">
-                {orderedAttars.map((attar) => {
-                  const pricePaise = attar.variants[0]?.priceInPaise ?? 0;
-                  const isEligible = pricePaise <= 35000;
-                  const isSelectedForActiveSlot = comboSelection[activeComboSlot] === attar.product.id;
-                  const isPickedElsewhere = comboSelection.some(
-                    (id, idx) => idx !== activeComboSlot && id === attar.product.id
-                  );
-                  const isDisabled = !isEligible || isPickedElsewhere;
-                  return (
-                    <button
-                      key={attar.product.id}
-                      disabled={isDisabled}
-                      title={
-                        !isEligible
-                          ? 'Only ₹300–₹350 attars are eligible for the ₹786 combo'
-                          : isPickedElsewhere
-                            ? 'Already selected in another bottle — choose 3 different attars'
-                            : attar.product.posterName
-                      }
-                      onClick={() => {
-                        if (isDisabled) return;
-                        const next = [...comboSelection];
-                        next[activeComboSlot] = attar.product.id;
-                        setComboSelection(next);
-                        setActiveComboSlot((prev) => (prev + 1) % 3);
-                        if (onAudioChime) onAudioChime(950);
-                      }}
-                      className={`rounded-lg border px-2 py-1.5 text-[10px] font-semibold text-center transition-all truncate ${
-                        isSelectedForActiveSlot
-                          ? 'border-[#D4AF37] bg-[#D4AF37] text-black font-bold shadow'
-                          : isDisabled
-                            ? 'border-[#C5A059]/15 bg-black/20 text-white/35 cursor-not-allowed line-through'
-                            : 'border-[#C5A059]/30 bg-black/40 text-white/85 hover:border-[#D4AF37]'
-                      }`}
-                    >
-                      {attar.product.posterName}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         </div>
 
